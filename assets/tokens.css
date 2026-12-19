@@ -6,24 +6,25 @@
    ============================================================ */
 
 :root {
-  /* --- Core palette ------------------------------------------------- */
-  --graphite: #171B19;   /* deep graphite   — primary ink, dark ground      */
-  --surface:  #252B27;   /* dark secondary  — raised panels on graphite     */
-  --mineral:  #D9DDD7;   /* mineral grey    — filled panels on chalk        */
-  --chalk:    #F0F1EB;   /* chalk white     — page base                     */
+  /* --- Core palette -------------------------------------------------
+     Warmed to FinalPortfolio's ink-and-paper neutrals (v0.2.1).      */
+  --graphite: #131009;   /* warm ink        — primary ink, dark ground      */
+  --surface:  #221B12;   /* raised ink      — raised panels on graphite     */
+  --mineral:  #E8E4D8;   /* cream           — filled panels on paper        */
+  --chalk:    #F2EEE2;   /* paper           — page base                     */
   --signal:   #E4572E;   /* ember orange    — information signal ONLY:
                             entry markers, key phrases, live state, CTA;
-                            matches FinalPortfolio's accent               */
-  --structure:#858D86;   /* muted structural — rules, glyphs on dark, numerals */
+                            matches FinalPortfolio's accent                 */
+  --structure:#9C917C;   /* warm structural — rules, glyphs on dark · 6.1:1 on ink */
 
   /* --- Semantic roles: light context -------------------------------- */
   --bg-page: var(--chalk);
   --bg-fill: var(--mineral);
   --text-primary: var(--graphite);
-  --text-secondary: #4A514C;            /* body copy on chalk/mineral · 7.2:1 */
-  --text-label: #565D58;                /* mono labels on light   · ≥4.9:1    */
-  --rule-hairline: #C6CAC3;             /* minor structural line              */
-  --rule-on-fill: #C0C5BD;              /* minor line on mineral panels       */
+  --text-secondary: #4E4636;            /* body copy on paper · 8.0:1 */
+  --text-label: #5C5443;                /* mono labels on light · 6.5:1 */
+  --rule-hairline: #DBD4C2;             /* minor structural line              */
+  --rule-on-fill: #CFC8B4;              /* minor line on cream panels         */
   --rule-strong: var(--graphite);       /* key section line                   */
 
   /* --- Semantic roles: dark context --------------------------------- */
@@ -32,7 +33,7 @@
   --text-on-dark: var(--chalk);         /* 14.8:1 on graphite                 */
   --text-on-dark-secondary: var(--mineral);
   --text-on-dark-label: var(--structure); /* 5.3:1 on graphite                */
-  --rule-hairline-dark: #3A423C;
+  --rule-hairline-dark: #3E3423;
   --signal-bright: var(--signal);       /* signal may carry text/edge on dark */
   --signal-ink: var(--graphite);        /* ink when set ON a signal fill      */
 

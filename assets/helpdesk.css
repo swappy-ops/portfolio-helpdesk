@@ -10,6 +10,7 @@ main > section { scroll-margin-top: 80px; }
 
 /* --- S.01 · Hero -------------------------------------------------------- */
 .hero {
+  position: relative; /* anchors the village */
   padding: clamp(56px, 9vw, 104px) 0 clamp(52px, 7vw, 84px);
 }
 .hero-grid {
@@ -209,8 +210,8 @@ main > section { scroll-margin-top: 80px; }
 /* 03 · MAP — grid substrate + crosshair at the head */
 .way--03 {
   background-image:
-    linear-gradient(#DCE0D9 1px, transparent 1px),
-    linear-gradient(90deg, #DCE0D9 1px, transparent 1px);
+    linear-gradient(#DFD9C7 1px, transparent 1px),
+    linear-gradient(90deg, #DFD9C7 1px, transparent 1px);
   background-size: 46px 46px;
   background-position: -1px -1px;
 }

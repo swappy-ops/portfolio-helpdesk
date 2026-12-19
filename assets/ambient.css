@@ -26,8 +26,8 @@
   background: linear-gradient(
     100deg,
     transparent,
-    rgba(37, 43, 39, 0.055) 40%,
-    rgba(37, 43, 39, 0.055) 60%,
+    rgba(30, 24, 16, 0.055) 40%,
+    rgba(30, 24, 16, 0.055) 60%,
     transparent
   );
   transform: translateX(-160%);
@@ -38,8 +38,8 @@
   background: linear-gradient(
     100deg,
     transparent,
-    rgba(37, 43, 39, 0.04) 45%,
-    rgba(37, 43, 39, 0.04) 55%,
+    rgba(30, 24, 16, 0.04) 45%,
+    rgba(30, 24, 16, 0.04) 55%,
     transparent
   );
   animation-duration: 152s;
@@ -50,14 +50,17 @@
   to   { transform: translateX(460%); }
 }
 
-/* --- The village, bottom right, always just past the edge of reading --- */
+/* --- The village: now anchored to the hero itself (see helpdesk.css),
+       travelling with the page so passing panels can no longer blink it
+       in and out of existence. ------------------------------------------- */
 .amb-scene {
   position: absolute;
   right: max(1.2vw, 10px);
-  bottom: 5vh;
+  bottom: 10px;
   width: clamp(150px, 22vw, 300px);
   color: var(--structure);
   opacity: 0.45;
+  pointer-events: none;
 }
 .wm-spin {
   transform-box: view-box;
@@ -129,6 +132,64 @@
 }
 @keyframes amb-drift { to { transform: translate(var(--dx, 40px), var(--dy, 26px)); } }
 
+/* --- The dog: the village's dog, on the same horizon line, crossing the
+       full width and back at its own pace. -------------------------------- */
+.amb-dog {
+  position: absolute;
+  left: 0;
+  bottom: 24px;
+  width: 40px;
+  color: var(--structure);
+  opacity: 0;
+  animation: amb-dog-run 47s linear 4s infinite;
+}
+.amb-dog svg { animation: dog-bob 0.34s ease-in-out infinite alternate; }
+.amb-dog .lg-a { transform-box: view-box; animation: dog-stride-a 0.34s linear infinite alternate; }
+.amb-dog .lg-b { transform-box: view-box; animation: dog-stride-b 0.34s linear infinite alternate; }
+.amb-dog .tail { transform-box: view-box; animation: dog-tail 0.5s ease-in-out infinite alternate; }
+@keyframes dog-bob     { from { transform: translateY(0); } to { transform: translateY(-1.6px); } }
+@keyframes dog-stride-a { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+@keyframes dog-stride-b { from { transform: rotate(16deg); } to { transform: rotate(-16deg); } }
+@keyframes dog-tail    { from { transform: rotate(-14deg); } to { transform: rotate(10deg); } }
+@keyframes amb-dog-run {
+  0%   { transform: translateX(-8vw);   opacity: 0; }
+  2%   { opacity: 0.55; }
+  12%  { transform: translateX(74vw);   opacity: 0.55; }
+  14%  { transform: translateX(84vw);   opacity: 0; }
+  100% { transform: translateX(84vw);   opacity: 0; }
+}
+
+/* --- Migration: a loose flock crossing the lower right of the field,
+       diagonally, the way they only do it twice a year. ------------------- */
+.amb-flock {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50px;
+  height: 32px;
+  color: var(--graphite);
+  opacity: 0;
+  animation: amb-migrate 160s linear 30s infinite;
+}
+.amb-flock svg {
+  position: absolute;
+  left: var(--fx, 0);
+  top: var(--fy, 0);
+  width: 12px;
+  animation: amb-flap 1.5s ease-in-out infinite alternate;
+}
+.amb-flock svg:nth-child(2) { animation-delay: -0.4s; }
+.amb-flock svg:nth-child(3) { animation-delay: -0.9s; }
+.amb-flock svg:nth-child(4) { width: 10px; animation-delay: -0.2s; }
+.amb-flock svg:nth-child(5) { width: 10px; animation-delay: -1.1s; }
+@keyframes amb-migrate {
+  0%   { transform: translate(106vw, 44vh); opacity: 0; }
+  3%   { opacity: 0.4; }
+  38%  { transform: translate(-10vw, 8vh);  opacity: 0.4; }
+  40%  { transform: translate(-12vw, 6vh);  opacity: 0; }
+  100% { transform: translate(-12vw, 6vh);  opacity: 0; }
+}
+
 /* --- Signs of life on the desk -------------------------------------------
    The tracker light breathes; the terminal cursor blinks; the desk claims
    it is still manned. Slow, so the page reads occupied rather than noisy.  */
@@ -163,7 +224,8 @@
 
 /* --- Small screens: keep the village truly in the corner ------------------ */
 @media (max-width: 700px) {
-  .amb-scene { width: 140px; bottom: 3vh; opacity: 0.38; }
+  .amb-scene { width: 150px; bottom: 6px; opacity: 0.38; }
   .amb-bird--b { display: none; }
   .amb-dust i:nth-child(n + 9) { display: none; }
+  .amb-dog { width: 34px; bottom: 14px; animation-delay: 2s; }
 }

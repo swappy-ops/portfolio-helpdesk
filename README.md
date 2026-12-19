@@ -7,11 +7,15 @@ design system.
 The page is pure HTML/CSS with one progressive-enhancement script. No build
 step, no framework, GitHub Pages compatible.
 
-## Design system: Archive Language v0.2
+## Design system: Archive Language v0.2.1
 
 One archive with five interfaces. The styling is organised so another project
 (the portfolio, the gaming portfolio, developer docs) can inherit the system
 and re-compose only its own layouts.
+
+Since v0.2.1 the neutrals run warm — ink `#131009`, cream `#E8E4D8`, paper
+`#F2EEE2`, structure `#9C917C` — deliberately the FinalPortfolio's own
+materials, so the two sites read as one house.
 
 The mood of the implementation: a help desk in a remote village that few
 visitors reach. The file stays still; the world moves quietly around it.
@@ -21,7 +25,7 @@ visitors reach. The file stays still; the world moves quietly around it.
 | `assets/tokens.css` | Foundations | Colour roles, type families and scale, spacing, grid, borders, motion, breakpoints |
 | `assets/base.css` | Foundations | Reset, element defaults, `.shell`, `.tag`, hairlines, focus, reduced-motion |
 | `assets/components.css` | Components | Site header + section tracker, section head, perspective card (`.way`), numbered entry, disclosure, button, footer |
-| `assets/ambient.css` | Atmosphere | The village: windmill, hut with a lit window, crossing cloud shadows, drifting dust, occasional birds, terminal cursor and desk-status blinks |
+| `assets/ambient.css` | Atmosphere | The village: crossing dog, migrating flock, occasional birds, drifting dust, cloud shadows, terminal cursor and desk-status blinks. The windmill, hut and dog are anchored to the hero's own horizon, never behind passing panels |
 | `assets/helpdesk.css` | Compositions | Page-specific section layouts (hero, thesis, five ways in, lenses, start, faq, exit) |
 | `assets/system.js` | Behaviour | Header section tracker via IntersectionObserver; optional — the page is complete without JS |
 
