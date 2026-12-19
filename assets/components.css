@@ -1,5 +1,5 @@
 /* ============================================================
-   ARCHIVE LANGUAGE · v0.1 — component layer
+   ARCHIVE LANGUAGE · v0.2 — component layer
    Reusable parts. Components never hardcode colour or type:
    they consume tokens and, where a composition varies one,
    a documented variant class.
@@ -143,7 +143,9 @@
   margin-top: var(--space-5);
   position: relative;
   z-index: 1;
+  transition: transform var(--motion-base) var(--ease-structural);
 }
+.way:hover h3 { transform: translateX(5px); }
 
 .way p {
   color: var(--text-secondary);

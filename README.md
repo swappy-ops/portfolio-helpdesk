@@ -1,24 +1,28 @@
 # Portfolio Help Desk
 
-A lightweight, static orientation page explaining the four perspectives of the
+A lightweight, static orientation page explaining the five perspectives of the
 FinalPortfolio — and the first implementation of the **Archive Language**
 design system.
 
 The page is pure HTML/CSS with one progressive-enhancement script. No build
 step, no framework, GitHub Pages compatible.
 
-## Design system: Archive Language v0.1
+## Design system: Archive Language v0.2
 
-One archive with four interfaces. The styling is organised so another project
+One archive with five interfaces. The styling is organised so another project
 (the portfolio, the gaming portfolio, developer docs) can inherit the system
 and re-compose only its own layouts.
+
+The mood of the implementation: a help desk in a remote village that few
+visitors reach. The file stays still; the world moves quietly around it.
 
 | File | Layer | Contents |
 |---|---|---|
 | `assets/tokens.css` | Foundations | Colour roles, type families and scale, spacing, grid, borders, motion, breakpoints |
 | `assets/base.css` | Foundations | Reset, element defaults, `.shell`, `.tag`, hairlines, focus, reduced-motion |
 | `assets/components.css` | Components | Site header + section tracker, section head, perspective card (`.way`), numbered entry, disclosure, button, footer |
-| `assets/helpdesk.css` | Compositions | Page-specific section layouts (hero, thesis, four ways in, lenses, start, faq, exit) |
+| `assets/ambient.css` | Atmosphere | The village: windmill, hut with a lit window, crossing cloud shadows, drifting dust, occasional birds, terminal cursor and desk-status blinks |
+| `assets/helpdesk.css` | Compositions | Page-specific section layouts (hero, thesis, five ways in, lenses, start, faq, exit) |
 | `assets/system.js` | Behaviour | Header section tracker via IntersectionObserver; optional — the page is complete without JS |
 
 Typefaces: Space Grotesk (display), IBM Plex Sans (body), IBM Plex Mono
@@ -28,18 +32,28 @@ remains readable if the fonts fail to load.
 Rules of the language, in short:
 
 - Chartreuse `#C7E34B` is an information signal only (entry marker, key
-  phrase, live state, primary action) — never decoration.
+  phrase, live state, primary action, the lamp in the window) — never
+  decoration.
 - Metadata is mono and uppercase; headings are grotesk; nothing is serif and
   nothing is italic for effect.
-- Structure is expressed by hairline rules, indexes (`S.01…S.07`, `P.01…P.04`,
+- Structure is expressed by hairline rules, indexes (`S.01…S.07`, `P.01…P.05`,
   `Q.01…Q.04`) and asymmetric grids, not by shadows, rounded cards or
   gradients.
-- Motion is `120–180ms`, transform/border/colour only, and fully disabled
-  under `prefers-reduced-motion`.
+- UI motion is `120–180ms`, transform/border/colour only. Atmosphere is the
+  one sanctioned exception: it lives in `ambient.css`, runs at village speed
+  (`--motion-ambient: 64s` and slower), stays at the periphery behind the
+  content (page ground painted on `<html>`, atmosphere at `z-index: -1`),
+  animates only transform/opacity, carries zero interactivity
+  (`pointer-events: none`, `aria-hidden`), and is fully disabled under
+  `prefers-reduced-motion` — every ambient loop settles at a valid rest state.
+- The access system has five entries: Editorial (default narrative), Universe
+  (relationships), Map (structure), RPG (identity) and Terminal (the command
+  line for programmers). All five read `DATA: COMMON` — one archive, five
+  interfaces.
 
 To start a new implementation: copy `tokens.css`, `base.css`,
-`components.css` and `system.js`, then write a fresh composition stylesheet
-like `helpdesk.css`.
+`components.css`, `ambient.css` and `system.js`, then write a fresh
+composition stylesheet like `helpdesk.css`.
 
 ## Preview locally
 

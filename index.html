@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#171B19">
-  <meta name="description" content="A guide to understanding the four perspectives of Swapnil Karki's portfolio.">
+  <meta name="description" content="A guide to understanding the five perspectives of Swapnil Karki's portfolio.">
   <title>Confused? — How to read this portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,8 +13,67 @@
   <link rel="stylesheet" href="assets/base.css">
   <link rel="stylesheet" href="assets/components.css">
   <link rel="stylesheet" href="assets/helpdesk.css">
+  <link rel="stylesheet" href="assets/ambient.css">
 </head>
 <body>
+  <!-- Atmosphere layer: the desk sits somewhere remote. Everything here is
+       decoration-only — aria-hidden, pointer-transparent, parked behind the
+       file itself, and silenced entirely by prefers-reduced-motion. -->
+  <div class="ambient" aria-hidden="true">
+    <div class="amb-sweep amb-sweep--a"></div>
+    <div class="amb-sweep amb-sweep--b"></div>
+
+    <span class="amb-bird amb-bird--a">
+      <svg viewBox="0 0 16 6" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1 4.5 Q4.5 0.5 8 4.5 Q11.5 0.5 15 4.5"></path></svg>
+    </span>
+    <span class="amb-bird amb-bird--b">
+      <svg viewBox="0 0 16 6" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1 4.5 Q4.5 0.5 8 4.5 Q11.5 0.5 15 4.5"></path></svg>
+    </span>
+
+    <!-- The village on the horizon, bottom-right of the viewport -->
+    <svg class="amb-scene" viewBox="0 0 220 150" fill="none" stroke="currentColor" stroke-width="1.2">
+      <!-- ground -->
+      <path d="M2 138 H218"></path>
+      <!-- windmill -->
+      <path d="M104 138 L105.5 64 L110.5 64 L112 138 Z"></path>
+      <circle cx="108" cy="58" r="2"></circle>
+      <g class="wm-spin">
+        <path d="M108 58 L111 28 L108 21 L105 28 Z"></path>
+        <path d="M108 58 L111 28 L108 21 L105 28 Z" transform="rotate(90 108 58)"></path>
+        <path d="M108 58 L111 28 L108 21 L105 28 Z" transform="rotate(180 108 58)"></path>
+        <path d="M108 58 L111 28 L108 21 L105 28 Z" transform="rotate(270 108 58)"></path>
+      </g>
+      <!-- the desk: a small hut with one lit window -->
+      <path d="M152 138 V116 H188 V138"></path>
+      <path d="M148 116 L170 104 L192 116 Z"></path>
+      <rect class="wm-window" x="158" y="122" width="7" height="7" fill="currentColor" stroke="none"></rect>
+      <path d="M178 138 V126 H184 V138"></path>
+      <!-- water tank on legs -->
+      <path d="M20 110 H40 V118 H20 Z"></path>
+      <path d="M24 138 V118 M36 138 V118"></path>
+      <!-- fence -->
+      <path d="M50 138 V131 M60 138 V131 M70 138 V131 M80 138 V131 M48 133 H82"></path>
+      <!-- something small crossing the ground, taking its time -->
+      <circle class="wm-crawler" cx="6" cy="135.4" r="1.5" fill="currentColor" stroke="none"></circle>
+    </svg>
+
+    <!-- dust, mostly at the edges of the field of view -->
+    <div class="amb-dust">
+      <i style="--x:3%;--y:24%;--dx:46px;--dy:34px;--dur:47s;--del:-9s"></i>
+      <i style="--x:7%;--y:71%;--dx:62px;--dy:-40px;--dur:53s;--del:-21s;--s:3px;--o:.4"></i>
+      <i style="--x:12%;--y:42%;--dx:38px;--dy:48px;--dur:39s;--del:-3s;--o:.25"></i>
+      <i style="--x:16%;--y:88%;--dx:-30px;--dy:-52px;--dur:58s;--del:-33s"></i>
+      <i style="--x:90%;--y:22%;--dx:-54px;--dy:30px;--dur:44s;--del:-14s;--s:3px;--o:.4"></i>
+      <i style="--x:95%;--y:58%;--dx:-40px;--dy:-46px;--dur:61s;--del:-27s"></i>
+      <i style="--x:86%;--y:81%;--dx:34px;--dy:-30px;--dur:37s;--del:-6s;--o:.2"></i>
+      <i style="--x:81%;--y:38%;--dx:-48px;--dy:44px;--dur:49s;--del:-41s;--s:3px"></i>
+      <i style="--x:44%;--y:12%;--dx:56px;--dy:38px;--dur:64s;--del:-18s;--o:.2"></i>
+      <i style="--x:58%;--y:93%;--dx:-44px;--dy:-56px;--dur:43s;--del:-11s;--o:.2"></i>
+      <i style="--x:24%;--y:56%;--dx:30px;--dy:-26px;--dur:56s;--del:-47s;--o:.18"></i>
+      <i style="--x:73%;--y:66%;--dx:-36px;--dy:32px;--dur:41s;--del:-24s;--o:.18"></i>
+    </div>
+  </div>
+
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
@@ -41,11 +100,11 @@
         <div>
           <p class="tag"><span class="tag-box">S.01</span> A short orientation · Start here</p>
           <h1>Confused?<br><span class="hero-line-key">Good. Let's map it.</span></h1>
-          <p class="intro">This portfolio isn't four separate websites, and it isn't a collection of unrelated experiments. It's one body of work, organised once and expressed through different ways of seeing it.</p>
+          <p class="intro">This portfolio isn't five separate websites, and it isn't a collection of unrelated experiments. It's one body of work, organised once and expressed through different ways of seeing it.</p>
         </div>
         <p class="hero-note">
           <span class="tag"><span class="tag-box">FIG 01</span> Premise</span>
-          <strong>Think of it as one archive with four interfaces.</strong>
+          <strong>Think of it as one archive with five interfaces.</strong>
           <span class="note-body">The content stays connected. The perspective changes. Choose the one that makes the most sense to you.</span>
         </p>
       </div>
@@ -62,10 +121,10 @@
       </div>
     </section>
 
-    <section class="ways" data-section="S.03 · Four ways in">
+    <section class="ways" data-section="S.03 · Five ways in">
       <div class="shell">
         <div class="ways-title">
-          <h2>Four ways<br>in.</h2>
+          <h2>Five ways<br>in.</h2>
           <p class="ways-descriptor">Same information /<br>different perspective</p>
         </div>
         <div class="ways-grid">
@@ -147,16 +206,41 @@
             <div class="way-q"><span class="q-sigil">Q</span>What does this person carry, practise and build?</div>
             <div class="way-coord"><span>REF: P.04</span><span>DATA: COMMON</span></div>
           </article>
+
+          <article class="way way--05">
+            <div class="way-head">
+              <span class="way-id">05 / The command line</span>
+              <svg class="way-mark" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="3" y="4.5" width="20" height="17"></rect>
+                <polyline points="7,10 10,12.5 7,15"></polyline>
+                <line x1="12.5" y1="15.5" x2="17.5" y2="15.5"></line>
+              </svg>
+            </div>
+            <div class="way-main">
+              <div>
+                <h3>terminal<span class="term-cursor"></span></h3>
+                <p>The archive for programmers. No menus to learn — you speak to the data directly: list the work, open a project, read a note, search the whole collection the way you would in a shell.</p>
+                <div class="way-q"><span class="q-sigil">Q</span>What happens if I just start typing?</div>
+              </div>
+              <div class="term-demo">
+                <span class="t-in">$ whoami</span>
+                <span class="t-out">swapnil — one archive, five doors</span>
+                <span class="t-in">$ ls modes/</span>
+                <span class="t-out">editorial  universe  map  rpg  terminal<span class="term-cursor"></span></span>
+              </div>
+            </div>
+            <div class="way-coord"><span>REF: P.05</span><span>DATA: COMMON</span></div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="lenses" data-section="S.04 · Four lenses">
+    <section class="lenses" data-section="S.04 · Five lenses">
       <div class="shell lenses-grid">
-        <h2>Not four<br>versions.<br><span class="lens-stagger">Four lenses.</span></h2>
+        <h2>Not five<br>versions.<br><span class="lens-stagger">Five lenses.</span></h2>
         <div class="lenses-body">
-          <p>The distinction matters. Rebuilding the same portfolio four times would create four competing sources of truth. Here, the information is shared; the interface is what changes.</p>
-          <p>A project does not become a different project when you switch modes. It is being re-contextualised. A case study can read as a narrative in Editorial, sit among connected systems in Universe, occupy a position in Map, or become part of an inventory in RPG.</p>
+          <p>The distinction matters. Rebuilding the same portfolio five times would create five competing sources of truth. Here, the information is shared; the interface is what changes.</p>
+          <p>A project does not become a different project when you switch modes. It is being re-contextualised. A case study can read as a narrative in Editorial, sit among connected systems in Universe, occupy a position in Map, become part of an inventory in RPG, or answer to a single command in Terminal.</p>
           <p>The point is not to make every view equally familiar. It is to let different kinds of visitors approach the same material through the mental model that works for them.</p>
           <div class="lens-flow">
             <div class="flow-cell">
@@ -166,7 +250,7 @@
             </div>
             <div class="flow-cell">
               <span class="flow-num">C.02</span>
-              <b>Four lenses</b>
+              <b>Five lenses</b>
               <span class="flow-sub">Different ways to interpret it</span>
             </div>
             <div class="flow-cell">
@@ -207,6 +291,13 @@
                 <div>
                   <b>I want to understand the system.</b>
                   <p>Try Map for structure, or RPG for a more playful interpretation of skills and experience.</p>
+                </div>
+              </li>
+              <li class="entry">
+                <span class="entry-index">04</span>
+                <div>
+                  <b>I'm a programmer. I'd rather type than scroll.</b>
+                  <p>Open Terminal and address the archive the way you would address a machine.</p>
                 </div>
               </li>
             </ol>
@@ -255,7 +346,8 @@
   <footer class="site-footer">
     <div class="shell footer-grid">
       <span>Swapnil S. Karki</span>
-      <span>One archive · Four perspectives</span>
+      <span>One archive · Five perspectives</span>
+      <span class="desk-status">Desk status <span class="desk-live"><i></i>Manned</span></span>
       <span>Orientation / 2026</span>
     </div>
   </footer>

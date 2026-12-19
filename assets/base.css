@@ -1,15 +1,17 @@
 /* ============================================================
-   ARCHIVE LANGUAGE · v0.1 — base layer
+   ARCHIVE LANGUAGE · v0.2 — base layer
    Reset, document defaults, shared primitives (shell, tag, rule).
    ============================================================ */
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+/* Page ground lives on <html> so the atmosphere layer (z-index:-1)
+   stays visible between the plates of the file. */
+html { scroll-behavior: smooth; background: var(--bg-page); }
 
 body {
   margin: 0;
-  background: var(--bg-page);
+  background: transparent;
   color: var(--text-primary);
   font-family: var(--font-body);
   font-size: var(--text-body);

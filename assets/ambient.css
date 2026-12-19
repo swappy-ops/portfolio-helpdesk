@@ -1,0 +1,169 @@
+/* ============================================================
+   ARCHIVE LANGUAGE · v0.2 — atmosphere layer
+   The helpdesk sits in a remote village that few visitors reach.
+   The file itself stays still; the world moves quietly around it.
+   Everything here is peripheral: parked behind the content
+   (z-index: -1, page ground lives on <html>), pointer-transparent,
+   aria-hidden, and animated only in transform/opacity at glacial
+   speed. The base layer's prefers-reduced-motion guard settles
+   every animation at its rest state — the village simply stops.
+   ============================================================ */
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* --- Cloud shadows crossing the field --------------------------------- */
+.amb-sweep {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  width: 46%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(37, 43, 39, 0.055) 40%,
+    rgba(37, 43, 39, 0.055) 60%,
+    transparent
+  );
+  transform: translateX(-160%);
+  animation: amb-pass 96s linear 6s infinite;
+}
+.amb-sweep--b {
+  width: 30%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(37, 43, 39, 0.04) 45%,
+    rgba(37, 43, 39, 0.04) 55%,
+    transparent
+  );
+  animation-duration: 152s;
+  animation-delay: 44s;
+}
+@keyframes amb-pass {
+  from { transform: translateX(-160%); }
+  to   { transform: translateX(460%); }
+}
+
+/* --- The village, bottom right, always just past the edge of reading --- */
+.amb-scene {
+  position: absolute;
+  right: max(1.2vw, 10px);
+  bottom: 5vh;
+  width: clamp(150px, 22vw, 300px);
+  color: var(--structure);
+  opacity: 0.45;
+}
+.wm-spin {
+  transform-box: view-box;
+  transform-origin: 108px 58px;
+  animation: amb-turn var(--motion-ambient, 64s) linear infinite;
+}
+@keyframes amb-turn { to { transform: rotate(360deg); } }
+
+/* one window is lit; nobody is watching it */
+.wm-window {
+  color: var(--signal);
+  animation: amb-lamp 9s ease-in-out infinite;
+}
+@keyframes amb-lamp {
+  0%, 100% { opacity: 0.2; }
+  43%, 57% { opacity: 0.75; }
+  50%      { opacity: 0.4; }
+}
+
+/* something small crossing the ground, unhurried */
+.wm-crawler {
+  opacity: 0.5;
+  animation: amb-crawl 170s linear infinite;
+}
+@keyframes amb-crawl {
+  0%   { transform: translateX(0);      opacity: 0; }
+  4%   { opacity: 0.5; }
+  92%  { opacity: 0.5; }
+  100% { transform: translateX(208px);  opacity: 0; }
+}
+
+/* --- Birds, occasionally ----------------------------------------------- */
+.amb-bird {
+  position: absolute;
+  left: 0;
+  width: 18px;
+  color: var(--graphite);
+  opacity: 0;
+}
+.amb-bird svg { animation: amb-flap 1.1s ease-in-out infinite alternate; }
+.amb-bird--a { top: 12%; animation: amb-flight-a 88s linear 12s infinite; }
+.amb-bird--b { top: 21%; width: 13px; animation: amb-flight-b 131s linear 40s infinite; }
+@keyframes amb-flap { from { transform: scaleY(1); } to { transform: scaleY(0.55); } }
+@keyframes amb-flight-a {
+  0%   { transform: translate(-4vw, 0);     opacity: 0; }
+  4%   { opacity: 0.45; }
+  12%  { transform: translate(52vw, 3vh);   opacity: 0.45; }
+  16%  { transform: translate(72vw, -1vh);  opacity: 0; }
+  100% { transform: translate(72vw, -1vh);  opacity: 0; }
+}
+@keyframes amb-flight-b {
+  0%   { transform: translate(104vw, 0);    opacity: 0; }
+  3%   { opacity: 0.35; }
+  11%  { transform: translate(46vw, -2vh);  opacity: 0.35; }
+  15%  { transform: translate(26vw, 2vh);   opacity: 0; }
+  100% { transform: translate(26vw, 2vh);   opacity: 0; }
+}
+
+/* --- Dust, biased toward the periphery ---------------------------------- */
+.amb-dust i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s, 2px);
+  height: var(--s, 2px);
+  background: var(--structure);
+  opacity: var(--o, 0.3);
+  animation: amb-drift var(--dur, 46s) ease-in-out var(--del, 0s) infinite alternate;
+}
+@keyframes amb-drift { to { transform: translate(var(--dx, 40px), var(--dy, 26px)); } }
+
+/* --- Signs of life on the desk -------------------------------------------
+   The tracker light breathes; the terminal cursor blinks; the desk claims
+   it is still manned. Slow, so the page reads occupied rather than noisy.  */
+.site-header .tracker-dot { animation: amb-heartbeat 2.8s ease-in-out infinite; }
+@keyframes amb-heartbeat { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+.ways-descriptor::after { animation: amb-heartbeat 4.4s ease-in-out 0.9s infinite; }
+
+.term-cursor {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.9em;
+  margin-left: 8px;
+  background: var(--signal);
+  transform: translateY(0.05em);
+  animation: amb-cursor 1.4s steps(1) infinite;
+}
+@keyframes amb-cursor { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
+
+.desk-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-primary);
+}
+.desk-live i {
+  width: 5px;
+  height: 5px;
+  background: var(--signal);
+  animation: amb-cursor 2.4s steps(1) infinite;
+}
+
+/* --- Small screens: keep the village truly in the corner ------------------ */
+@media (max-width: 700px) {
+  .amb-scene { width: 140px; bottom: 3vh; opacity: 0.38; }
+  .amb-bird--b { display: none; }
+  .amb-dust i:nth-child(n + 9) { display: none; }
+}

@@ -1,5 +1,5 @@
 /* ============================================================
-   ARCHIVE LANGUAGE · v0.1 — page composition layer
+   ARCHIVE LANGUAGE · v0.2 — page composition layer
    Helpdesk implementation. Sections share tokens and components
    but each gets its own composition — no repeated layouts.
    Perspective variation in the entry grid is deliberate:
@@ -219,7 +219,10 @@ main > section { scroll-margin-top: 80px; }
   top: var(--space-4);
   right: 54px;
   color: var(--structure);
+  transition: transform var(--motion-base) var(--ease-structural),
+              color var(--motion-base) var(--ease-structural);
 }
+.way--03:hover .gm-cross { transform: rotate(90deg); color: var(--graphite); }
 
 /* 04 · RPG — index column reverses; hatch marks the corner */
 .way--04 .way-head { flex-direction: row-reverse; }
@@ -235,9 +238,11 @@ main > section { scroll-margin-top: 80px; }
     var(--rule-hairline) 0 1px,
     transparent 1px 8px
   );
-  transition: background var(--motion-base) var(--ease-structural);
+  transition: background var(--motion-base) var(--ease-structural),
+              transform var(--motion-base) var(--ease-structural);
 }
 .way--04:hover .gm-hatch {
+  transform: scaleX(-1);
   background: repeating-linear-gradient(
     -45deg,
     var(--structure) 0 1px,
@@ -245,7 +250,37 @@ main > section { scroll-margin-top: 80px; }
   );
 }
 
-/* --- S.04 · Not four versions. Four lenses. --------------------------------- */
+/* 05 · TERMINAL — the programmer's entry: full-width card, console on the right */
+.way--05 { border-top: 3px solid var(--graphite); grid-column: 1 / -1; }
+.way--05 .way-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(268px, 0.52fr);
+  gap: var(--gutter);
+  align-items: center;
+}
+.way--05 h3 {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-transform: lowercase;
+}
+.way--05 .term-demo {
+  justify-self: end;
+  background: var(--bg-dark);
+  border: 1px solid var(--rule-hairline-dark);
+  padding: 14px var(--space-4);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 2;
+  letter-spacing: 0.03em;
+}
+.term-demo > span { white-space: pre-wrap; } /* narrow screens wrap like a real console */
+.term-demo .t-in { display: block; color: var(--mineral); }
+.term-demo .t-out { display: block; color: var(--structure); }
+.term-demo .term-cursor { width: 0.7em; height: 0.85em; margin-left: 4px; }
+
+/* --- S.04 · Not five versions. Five lenses. -------------------------------- */
 .lenses {
   margin-bottom: clamp(72px, 10vw, 128px);
 }
@@ -364,6 +399,8 @@ main > section { scroll-margin-top: 80px; }
   .hero-note { transform: none; max-width: 560px; }
   .way--02 h3 { margin-left: 0; }
   .lens-stagger { margin-left: 28px; }
+  .way--05 .way-main { grid-template-columns: 1fr; }
+  .way--05 .term-demo { justify-self: start; margin-top: var(--space-3); }
 }
 
 @media (max-width: 700px) {
@@ -396,4 +433,5 @@ main > section { scroll-margin-top: 80px; }
   .way-id { font-size: 10px; letter-spacing: 0.1em; }
   .way-head { gap: var(--space-2); }
   .way--01 .head-side { gap: 8px; }
+  .way--05 .term-demo { font-size: 10px; padding: 10px var(--space-3); }
 }

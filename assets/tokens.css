@@ -1,5 +1,5 @@
 /* ============================================================
-   ARCHIVE LANGUAGE · v0.1
+   ARCHIVE LANGUAGE · v0.2
    Foundations — design tokens shared by every implementation.
    Copy this file + base.css + components.css into a new project
    and re-compose only the page layer. Same tokens. New material.
@@ -85,10 +85,13 @@
   --focus-ring-on-dark: var(--signal);
 
   /* --- Motion ------------------------------------------------------------
-     Motion communicates perspective change and state — never ambience.    */
+     UI motion communicates perspective change and state. Atmosphere is the
+     single sanctioned exception — it lives in ambient.css at village speed:
+     always slow, always faint, always at the edge of the field of view.    */
   --motion-fast: 120ms;
   --motion-base: 180ms;
   --motion-enter: 420ms;
+  --motion-ambient: 64s;               /* the village clock: one full turn */
   --ease-structural: cubic-bezier(0.2, 0.6, 0.3, 1);
 }
 
