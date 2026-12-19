@@ -11,8 +11,9 @@
   --surface:  #252B27;   /* dark secondary  — raised panels on graphite     */
   --mineral:  #D9DDD7;   /* mineral grey    — filled panels on chalk        */
   --chalk:    #F0F1EB;   /* chalk white     — page base                     */
-  --signal:   #C7E34B;   /* chartreuse      — information signal ONLY:
-                            entry markers, key phrases, live state, CTA     */
+  --signal:   #E4572E;   /* ember orange    — information signal ONLY:
+                            entry markers, key phrases, live state, CTA;
+                            matches FinalPortfolio's accent               */
   --structure:#858D86;   /* muted structural — rules, glyphs on dark, numerals */
 
   /* --- Semantic roles: light context -------------------------------- */

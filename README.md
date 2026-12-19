@@ -31,9 +31,10 @@ remains readable if the fonts fail to load.
 
 Rules of the language, in short:
 
-- Chartreuse `#C7E34B` is an information signal only (entry marker, key
+- Ember orange `#E4572E` is an information signal only (entry marker, key
   phrase, live state, primary action, the lamp in the window) — never
-  decoration.
+  decoration. It is deliberately the FinalPortfolio's own accent, so the
+  helpdesk reads as part of the same house.
 - Metadata is mono and uppercase; headings are grotesk; nothing is serif and
   nothing is italic for effect.
 - Structure is expressed by hairline rules, indexes (`S.01…S.07`, `P.01…P.05`,
