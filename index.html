@@ -9,11 +9,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/tokens.css?v=4">
-  <link rel="stylesheet" href="assets/base.css?v=4">
-  <link rel="stylesheet" href="assets/components.css?v=4">
-  <link rel="stylesheet" href="assets/helpdesk.css?v=4">
-  <link rel="stylesheet" href="assets/ambient.css?v=4">
+  <link rel="stylesheet" href="assets/tokens.css?v=5">
+  <link rel="stylesheet" href="assets/base.css?v=5">
+  <link rel="stylesheet" href="assets/components.css?v=5">
+  <link rel="stylesheet" href="assets/helpdesk.css?v=5">
+  <link rel="stylesheet" href="assets/ambient.css?v=5">
 </head>
 <body>
   <!-- Atmosphere layer: the desk sits somewhere remote. Everything here is
@@ -91,30 +91,84 @@
 
       <!-- The village: part of the landscape now, not of the light — it
            travels with the hero instead of hiding behind passing panels. -->
-      <svg class="amb-scene" viewBox="0 0 220 150" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+      <!-- The village: a windmill, a church, a well, sheep, hay, a tree
+           dropping leaves, a hut whose chimney smokes and whose flag lifts,
+           a lantern with a moth around it, a pole with perched birds. -->
+      <svg class="amb-scene" viewBox="0 0 320 168" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <!-- ground -->
-        <path d="M2 138 H218"></path>
-        <!-- windmill -->
-        <path d="M104 138 L105.5 64 L110.5 64 L112 138 Z"></path>
-        <circle cx="108" cy="58" r="2"></circle>
-        <g class="wm-spin">
-          <path d="M108 58 L111 28 L108 21 L105 28 Z"></path>
-          <path d="M108 58 L111 28 L108 21 L105 28 Z" transform="rotate(90 108 58)"></path>
-          <path d="M108 58 L111 28 L108 21 L105 28 Z" transform="rotate(180 108 58)"></path>
-          <path d="M108 58 L111 28 L108 21 L105 28 Z" transform="rotate(270 108 58)"></path>
-        </g>
-        <!-- the desk: a small hut with one lit window -->
-        <path d="M152 138 V116 H188 V138"></path>
-        <path d="M148 116 L170 104 L192 116 Z"></path>
-        <rect class="wm-window" x="158" y="122" width="7" height="7" fill="currentColor" stroke="none"></rect>
-        <path d="M178 138 V126 H184 V138"></path>
+        <path d="M2 156 H318"></path>
         <!-- water tank on legs -->
-        <path d="M20 110 H40 V118 H20 Z"></path>
-        <path d="M24 138 V118 M36 138 V118"></path>
+        <path d="M12 118 H30 V126 H12 Z"></path>
+        <path d="M16 156 V126 M27 156 V126"></path>
         <!-- fence -->
-        <path d="M50 138 V131 M60 138 V131 M70 138 V131 M80 138 V131 M48 133 H82"></path>
+        <path d="M36 156 V149 M44 156 V149 M52 156 V149 M34 151 H54"></path>
+        <!-- church -->
+        <path d="M58 156 V128 H84 V156"></path>
+        <path d="M58 128 L71 108 L84 128"></path>
+        <path d="M71 108 V100 M67 104 H75"></path>
+        <path d="M66 156 V141 H74 V156"></path>
+        <!-- well with a swinging bucket -->
+        <path d="M88 156 V148 H104 V156"></path>
+        <path d="M90 148 V138 M102 148 V138 M90 138 H102 M96 138 V142"></path>
+        <rect class="wm-bucket" x="93.5" y="142" width="5" height="4"></rect>
+        <!-- windmill -->
+        <path d="M118 156 L120 70 L125 70 L127 156 Z"></path>
+        <circle cx="122.5" cy="64" r="2"></circle>
+        <g class="wm-spin">
+          <path d="M122.5 64 L125.5 34 L122.5 27 L119.5 34 Z"></path>
+          <path d="M122.5 64 L125.5 34 L122.5 27 L119.5 34 Z" transform="rotate(90 122.5 64)"></path>
+          <path d="M122.5 64 L125.5 34 L122.5 27 L119.5 34 Z" transform="rotate(180 122.5 64)"></path>
+          <path d="M122.5 64 L125.5 34 L122.5 27 L119.5 34 Z" transform="rotate(270 122.5 64)"></path>
+        </g>
+        <!-- two sheep, grazing -->
+        <g class="wm-sheep wm-sheep--a">
+          <circle cx="137" cy="150" r="4"></circle>
+          <circle cx="142" cy="149" r="3.4"></circle>
+          <circle cx="133" cy="149.5" r="3"></circle>
+          <circle cx="145.5" cy="151.5" r="1.6" fill="currentColor" stroke="none"></circle>
+        </g>
+        <g class="wm-sheep wm-sheep--b">
+          <circle cx="153" cy="152" r="3.6"></circle>
+          <circle cx="158" cy="151" r="3"></circle>
+          <circle cx="161.5" cy="152.8" r="1.4" fill="currentColor" stroke="none"></circle>
+        </g>
+        <!-- haystacks -->
+        <path d="M164 156 L169 147 L174 156 M174 156 L178 150 L182 156"></path>
+        <!-- the far pyramids, older than all of this -->
+        <path d="M184 156 L200 128 L216 156 Z M200 128 L194 156"></path>
+        <!-- the tree, occasionally letting something go -->
+        <path d="M224 156 V144"></path>
+        <path class="wm-tree" d="M217 145 Q215 132 224 130 Q233 128 233 140 Q234 146 224 146 Z"></path>
+        <path class="wm-leaf" d="M229 143 l3 2"></path>
+        <!-- the desk: hut, chimney smoke, flag, lantern, moth -->
+        <path d="M236 156 V132 H272 V156"></path>
+        <path d="M232 132 L254 118 L276 132 Z"></path>
+        <path d="M264 127 V114 H269 V130"></path>
+        <circle class="wm-smoke wm-smoke--1" cx="266.5" cy="111" r="1.6"></circle>
+        <circle class="wm-smoke wm-smoke--2" cx="266.5" cy="111" r="1.4"></circle>
+        <circle class="wm-smoke wm-smoke--3" cx="266.5" cy="111" r="1.2"></circle>
+        <rect class="wm-window" x="242" y="137" width="7" height="7" fill="currentColor" stroke="none"></rect>
+        <path d="M262 156 V142 H268 V156"></path>
+        <path d="M254 118 V102"></path>
+        <path class="wm-flag" d="M254 102 Q260 104 266 102 L266 108 Q260 110 254 108 Z"></path>
+        <path d="M272 140 H278"></path>
+        <circle cx="281" cy="143" r="2.5" class="wm-lantern-glow"></circle>
+        <g class="wm-moth">
+          <path d="M279 135 Q280 133.6 281 135 Q282 133.6 283 135"></path>
+        </g>
+        <!-- the pole, its wire and two birds sitting on it -->
+        <path d="M300 156 V120 M294 124 H306"></path>
+        <path d="M276 128 Q288 136 300 122"></path>
+        <g class="wm-perch">
+          <circle cx="286" cy="131.5" r="1.3" fill="currentColor" stroke="none"></circle>
+          <path d="M287.5 131.5 L289.5 132.8"></path>
+        </g>
+        <g class="wm-perch wm-perch--b">
+          <circle cx="293" cy="127.5" r="1.3" fill="currentColor" stroke="none"></circle>
+          <path d="M291.6 127.5 L289.6 128.8"></path>
+        </g>
         <!-- something small crossing the ground, taking its time -->
-        <circle class="wm-crawler" cx="6" cy="135.4" r="1.5" fill="currentColor" stroke="none"></circle>
+        <circle class="wm-crawler" cx="6" cy="153.4" r="1.5" fill="currentColor" stroke="none"></circle>
       </svg>
 
       <!-- the dog: same horizon as the village, so passing panels can
@@ -133,6 +187,41 @@
           <line class="lg-a" style="transform-origin:11.5px 15.4px" x1="11.5" y1="15.4" x2="13" y2="20"></line>
         </svg>
       </span>
+
+      <!-- FIG 02 · the wonders, archived: a ledger of coordinates that never
+           stopped being relevant, drifting past at walking pace -->
+      <div class="wonders-strip" aria-hidden="true">
+        <span class="wonders-cap">FIG 02 · Wonders, archived</span>
+        <div class="wonders-viewport">
+          <div class="wonders-track">
+            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M2 20 L11 6 L20 20 Z M11 6 L8 20"></path><path d="M18 20 L24 11 L30 20" transform="translate(-2 0)"></path></svg>GIZA</span>
+            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M4 20 V16 H24 V20 M6 16 V12 H22 V16 M9 12 V8 H19 V12 M12 8 V4 H16 V8"></path></svg>BABYLON</span>
+            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M3 20 H25 M5 20 V8 M23 20 V8 M5 8 L14 3 L23 8 M8 20 V11 M12 20 V11 M16 20 V11 M20 20 V11"></path></svg>OLYMPIA</span>
+            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M2 18 L8 12 L14 16 L20 9 L26 14 M2 20 L8 14 L14 18 L20 11 L26 16"></path></svg>GREAT WALL</span>
+            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M7 20 V7 H21 V20 M7 7 L14 3 L21 7 M12 20 V12 H16 V20 M9 9 H12 V11 H9 Z M16 9 H19 V11 H16 Z"></path></svg>PETRA</span>
+            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M3 20 H25 M6 20 V16 H22 V20 M8 16 V12 H20 V16 M10 12 V8 H18 V12 M12 8 V4 H16 V8"></path></svg>CHICHEN</span>
+            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M4 20 V9 M24 20 V9 M4 9 Q14 4 24 9 M4 20 H24 M8 20 V12 M12 20 V12 M16 20 V12 M20 20 V12 M4 9 V6 M24 9 V6"></path></svg>COLOSSEUM</span>
+            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M2 20 L9 8 L15 15 L20 6 L26 20 Z M9 20 V16 H15 V20"></path><path d="M20 20 V17"></path></svg>MACHU PICCHU</span>
+            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M6 20 V11 Q6 5 14 3 Q22 5 22 11 V20 Z M14 3 V0.5 M10 20 V13 Q10 10 14 9.5 Q18 10 18 13 V20 M3 20 V13 M25 20 V13"></path></svg>TAJ</span>
+            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M14 3 V9 M10 6 H18 M14 9 V15 M9 15 H19 M11 15 V20 M17 15 V20 M9 20 H19"></path></svg>REDEEMER</span>
+            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M14 2 L18 20 H10 Z M12.5 12 H15.5 M11.5 16 H16.5 M8 20 H20 M14 2 V0"></path></svg>EIFFEL</span>
+            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M10 20 V6 L14 2 L18 6 V20 M10 6 H18 M11.5 20 V10 H16.5 V20 M12.5 8 H16.5"></path><path d="M6 20 H22"></path></svg>BIG BEN</span>
+            <!-- duplicate pass, so the drift never shows its seam -->
+            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M2 20 L11 6 L20 20 Z M11 6 L8 20"></path><path d="M18 20 L24 11 L30 20" transform="translate(-2 0)"></path></svg>GIZA</span>
+            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M4 20 V16 H24 V20 M6 16 V12 H22 V16 M9 12 V8 H19 V12 M12 8 V4 H16 V8"></path></svg>BABYLON</span>
+            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M3 20 H25 M5 20 V8 M23 20 V8 M5 8 L14 3 L23 8 M8 20 V11 M12 20 V11 M16 20 V11 M20 20 V11"></path></svg>OLYMPIA</span>
+            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M2 18 L8 12 L14 16 L20 9 L26 14 M2 20 L8 14 L14 18 L20 11 L26 16"></path></svg>GREAT WALL</span>
+            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M7 20 V7 H21 V20 M7 7 L14 3 L21 7 M12 20 V12 H16 V20 M9 9 H12 V11 H9 Z M16 9 H19 V11 H16 Z"></path></svg>PETRA</span>
+            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M3 20 H25 M6 20 V16 H22 V20 M8 16 V12 H20 V16 M10 12 V8 H18 V12 M12 8 V4 H16 V8"></path></svg>CHICHEN</span>
+            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M4 20 V9 M24 20 V9 M4 9 Q14 4 24 9 M4 20 H24 M8 20 V12 M12 20 V12 M16 20 V12 M20 20 V12 M4 9 V6 M24 9 V6"></path></svg>COLOSSEUM</span>
+            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M2 20 L9 8 L15 15 L20 6 L26 20 Z M9 20 V16 H15 V20"></path><path d="M20 20 V17"></path></svg>MACHU PICCHU</span>
+            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M6 20 V11 Q6 5 14 3 Q22 5 22 11 V20 Z M14 3 V0.5 M10 20 V13 Q10 10 14 9.5 Q18 10 18 13 V20 M3 20 V13 M25 20 V13"></path></svg>TAJ</span>
+            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M14 3 V9 M10 6 H18 M14 9 V15 M9 15 H19 M11 15 V20 M17 15 V20 M9 20 H19"></path></svg>REDEEMER</span>
+            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M14 2 L18 20 H10 Z M12.5 12 H15.5 M11.5 16 H16.5 M8 20 H20 M14 2 V0"></path></svg>EIFFEL</span>
+            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M10 20 V6 L14 2 L18 6 V20 M10 6 H18 M11.5 20 V10 H16.5 V20 M12.5 8 H16.5"></path><path d="M6 20 H22"></path></svg>BIG BEN</span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="thesis" data-section="S.02 · Central idea">
@@ -142,6 +231,72 @@
             <p class="tag"><span class="tag-box">S.02</span> The central idea</p>
             <p class="thesis-statement">All layers are built upon the <span class="mark-key">same data</span>. They visualise and interpret that data through different perspectives, giving a material representation to an otherwise intangible viewpoint.</p>
           </div>
+
+          <!-- the plate also keeps other skies: myth and fandom as
+               constellations, each drawn in its own motion grammar -->
+          <svg class="amb-myth" viewBox="0 0 560 220" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <!-- the field of stars, twinkling out of step -->
+            <g class="wm-stars" fill="currentColor" stroke="none">
+              <circle class="st" style="--tw:3.1s;--td:0s" cx="30" cy="25" r="1"></circle>
+              <circle class="st" style="--tw:4.3s;--td:-1.4s" cx="70" cy="60" r="0.9"></circle>
+              <circle class="st" style="--tw:3.6s;--td:-2.2s" cx="120" cy="18" r="1"></circle>
+              <circle class="st" style="--tw:5.1s;--td:-0.6s" cx="200" cy="40" r="0.8"></circle>
+              <circle class="st" style="--tw:4s;--td:-3.1s" cx="260" cy="70" r="1"></circle>
+              <circle class="st" style="--tw:3.4s;--td:-1.9s" cx="330" cy="22" r="0.9"></circle>
+              <circle class="st" style="--tw:4.8s;--td:-2.7s" cx="410" cy="50" r="1"></circle>
+              <circle class="st" style="--tw:3.9s;--td:-0.9s" cx="470" cy="28" r="0.8"></circle>
+              <circle class="st" style="--tw:4.6s;--td:-3.4s" cx="520" cy="66" r="1"></circle>
+              <circle class="st" style="--tw:3.2s;--td:-1.1s" cx="150" cy="95" r="0.8"></circle>
+              <circle class="st" style="--tw:5.4s;--td:-4.2s" cx="350" cy="100" r="0.9"></circle>
+              <circle class="st" style="--tw:4.1s;--td:-2.6s" cx="500" cy="120" r="0.8"></circle>
+            </g>
+            <!-- one of them always leaving -->
+            <g class="wm-shooting">
+              <path d="M0 0 L16 7"></path>
+              <circle cx="17" cy="7.4" r="1.1" fill="currentColor" stroke="none"></circle>
+            </g>
+            <!-- the northern dipper, just sitting there -->
+            <g class="wm-dipper">
+              <path d="M350 100 L364 94 L380 98 L390 108 M390 108 L402 112 L408 100 L398 96 L390 108"></path>
+            </g>
+            <!-- the bolt: Zeus', borrowed ever since by a demigod -->
+            <path class="wm-bolt" d="M60 110 L76 110 L69 128 L83 128 L64 152 L71 134 L58 134 Z"></path>
+            <!-- the trident, swaying like it is held, bubbles from the sea -->
+            <g class="wm-trident">
+              <path d="M520 132 V164"></path>
+              <path d="M512 132 V118 M520 132 V114 M528 132 V118"></path>
+              <path d="M512 126 Q520 136 528 126"></path>
+            </g>
+            <g class="wm-bubbles" fill="none">
+              <circle class="bub" style="--bd:0s" cx="516" cy="172" r="1.5"></circle>
+              <circle class="bub" style="--bd:-2.6s" cx="522" cy="174" r="1.2"></circle>
+              <circle class="bub" style="--bd:-5.1s" cx="527" cy="172" r="1.5"></circle>
+            </g>
+            <!-- the Deathly Hallows, breathing -->
+            <g class="wm-hallows">
+              <path d="M250 132 L236 158 L264 158 Z"></path>
+              <circle cx="250" cy="149" r="7.5"></circle>
+              <path d="M250 134 V158"></path>
+            </g>
+            <!-- the snitch, in orbit around nothing in particular -->
+            <circle cx="330" cy="55" r="1.2" fill="currentColor" stroke="none"></circle>
+            <g class="wm-snitch">
+              <circle cx="330" cy="38" r="2"></circle>
+              <path class="wing" d="M327.5 36 L323.5 31.5 M332.5 36 L336.5 31.5"></path>
+            </g>
+            <!-- six stones, one orbit: the whole saga, one rotation -->
+            <circle cx="120" cy="150" r="1" fill="currentColor" stroke="none"></circle>
+            <g class="wm-stones">
+              <circle cx="120" cy="124" r="2" fill="currentColor" stroke="none"></circle>
+              <circle cx="142" cy="137" r="1.6" fill="currentColor" stroke="none"></circle>
+              <circle cx="142" cy="163" r="2.2" fill="currentColor" stroke="none"></circle>
+              <circle cx="120" cy="176" r="1.4" fill="currentColor" stroke="none"></circle>
+              <circle cx="98" cy="163" r="2" fill="currentColor" stroke="none"></circle>
+              <circle cx="98" cy="137" r="1.7" fill="currentColor" stroke="none"></circle>
+            </g>
+            <!-- the bat: on, off, on -->
+            <path class="wm-bat" d="M495 46 Q498 39 503.5 42 Q505 37.5 506.5 42 Q512 39 515 46 Q508.5 43.5 505 48.5 Q501.5 43.5 495 46 Z" fill="currentColor" stroke="none"></path>
+          </svg>
         </div>
       </div>
     </section>
@@ -170,6 +325,7 @@
             <p>A familiar, human-readable portfolio. Work, experience, writing and projects are presented as a considered story. Start here if you want to understand the person and the work without learning a new interface.</p>
             <div class="way-q"><span class="q-sigil">Q</span>What has this person done, and how do they think?</div>
             <div class="way-coord"><span>REF: P.01</span><span>DATA: COMMON</span></div>
+            <svg class="wm-scribe" viewBox="0 0 220 3" preserveAspectRatio="none" aria-hidden="true"><path d="M1 1.5 H219"></path></svg>
           </article>
 
           <article class="way way--02">
@@ -195,6 +351,13 @@
               <line x1="5.4" y1="24.6" x2="24.6" y2="15.4"></line>
               <line x1="27.4" y1="12.6" x2="46.6" y2="5.4"></line>
             </svg>
+            <svg class="wm-moon-orbit" viewBox="0 0 60 60" fill="none" stroke="currentColor" aria-hidden="true">
+              <circle class="orbit-line" cx="30" cy="30" r="21" stroke-dasharray="1 3"></circle>
+              <circle cx="30" cy="30" r="1.4" fill="currentColor" stroke="none"></circle>
+              <g class="orbit-run">
+                <circle cx="30" cy="9" r="2.4" fill="currentColor" stroke="none"></circle>
+              </g>
+            </svg>
           </article>
 
           <article class="way way--03">
@@ -215,6 +378,9 @@
             <p>An explorable view of the information architecture underneath the portfolio. It makes the organisation and relationships between parts of the archive more visible.</p>
             <div class="way-q"><span class="q-sigil">Q</span>How is all this information organised?</div>
             <div class="way-coord"><span>REF: P.03</span><span>DATA: COMMON</span></div>
+            <svg class="wm-maze" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+              <path d="M28 28 H34 V20 H20 V38 H44 V12 H12 V48 H50"></path>
+            </svg>
           </article>
 
           <article class="way way--04">
@@ -230,6 +396,11 @@
             <p>A character-sheet interpretation of the same archive. Skills, inventory, quests and experience become a playful model for looking at a person's evolving capabilities and work.</p>
             <div class="way-q"><span class="q-sigil">Q</span>What does this person carry, practise and build?</div>
             <div class="way-coord"><span>REF: P.04</span><span>DATA: COMMON</span></div>
+            <svg class="wm-ball" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+              <circle cx="8" cy="8" r="7"></circle>
+              <path d="M1 8 H6 M10 8 H15"></path>
+              <circle cx="8" cy="8" r="2.2"></circle>
+            </svg>
           </article>
 
           <article class="way way--05">
@@ -284,8 +455,25 @@
               <span class="flow-sub">Multiple material representations</span>
             </div>
           </div>
+          <!-- the fiction ledger: every coordinate the archive owes a debt to -->
+          <div class="ledger" aria-hidden="true">
+            <span class="ledger-cap">Cross-ref · Fiction ledger</span>
+            <div class="ledger-viewport">
+              <div class="ledger-track">
+                <span>OLYMPUS · TARTARUS · MINOS' LABYRINTH · THE TROJAN PLAINS · CAMP HALF-BLOOD · ATLANTIS · ASGARD · THE BIFROST · XAVIER'S SCHOOL · WAKANDA · TITAN · THE ARC REACTOR · GOTHAM · METROPOLIS · THE BAT-SIGNAL · THEMISCYRA · THE SILENT MAJORITY · HOGWARTS · DIAGON ALLEY · GODRIC'S HOLLOW · AZKABAN · THE SNITCH · KANTO · JOHTO · HOENN · SINNOH · VIRIDIAN FOREST · PAL TOWN · </span>
+                <span>OLYMPUS · TARTARUS · MINOS' LABYRINTH · THE TROJAN PLAINS · CAMP HALF-BLOOD · ATLANTIS · ASGARD · THE BIFROST · XAVIER'S SCHOOL · WAKANDA · TITAN · THE ARC REACTOR · GOTHAM · METROPOLIS · THE BAT-SIGNAL · THEMISCYRA · THE SILENT MAJORITY · HOGWARTS · DIAGON ALLEY · GODRIC'S HOLLOW · AZKABAN · THE SNITCH · KANTO · JOHTO · HOENN · SINNOH · VIRIDIAN FOREST · PAL TOWN · </span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
+      <!-- one snitch, passing through, in a hurry for no one -->
+      <span class="lens-snitch" aria-hidden="true">
+        <svg viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.1">
+          <circle cx="7" cy="6.5" r="2.6" fill="currentColor" stroke="none"></circle>
+          <path class="wing" d="M4.8 5 Q3 1.5 5.6 2.2 M9.2 5 Q11 1.5 8.4 2.2"></path>
+        </svg>
+      </span>
     </section>
 
     <section class="start" data-section="S.05 · Where to start">
@@ -327,6 +515,11 @@
               </li>
             </ol>
           </div>
+          <!-- the signal hangs in the corner of the panel, on and off -->
+          <svg class="start-signal" viewBox="0 0 140 120" aria-hidden="true">
+            <path class="beam" d="M8 116 L74 26 L104 60 Z" fill="currentColor" stroke="none"></path>
+            <path class="bat" d="M78 38 Q84 27 94 33 Q98 24 102 33 Q112 27 118 38 Q105 34 98 45 Q91 34 78 38 Z" fill="currentColor" stroke="none"></path>
+          </svg>
         </div>
       </div>
     </section>
@@ -335,6 +528,12 @@
       <div class="shell">
         <div class="section-head">
           <h2>Things worth knowing</h2>
+          <svg class="faq-glasses" viewBox="0 0 52 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <circle cx="12" cy="12" r="6.5"></circle>
+            <circle cx="32" cy="12" r="6.5"></circle>
+            <path d="M18.5 10.5 Q22 7 25.5 10.5"></path>
+            <path d="M38.5 10 L42 4 L44.5 9 L48 3"></path>
+          </svg>
           <p class="tag"><span class="tag-box">S.06</span> Quick clarification</p>
         </div>
         <details class="disclosure">
@@ -357,6 +556,56 @@
     </section>
 
     <section class="exit on-dark" data-section="S.07 · Return">
+      <!-- the world outside the desk: wonders and a city, chalk on graphite,
+           with windows going off one by one as the night gets old -->
+      <svg class="exit-skyline" viewBox="0 0 1200 96" preserveAspectRatio="xMidYMax slice" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <!-- eiffel -->
+        <path d="M40 96 L60 40 L80 96 M52 68 H68 M60 40 V28 M56 33 H64"></path>
+        <!-- block with lit windows -->
+        <path d="M100 96 V58 H150 V96 M125 58 V48"></path>
+        <rect class="win" style="--wd:0s" x="108" y="66" width="6" height="7" fill="currentColor" stroke="none"></rect>
+        <rect class="win" style="--wd:-4.1s" x="122" y="66" width="6" height="7" fill="currentColor" stroke="none"></rect>
+        <rect class="win" style="--wd:-1.8s" x="136" y="66" width="6" height="7" fill="currentColor" stroke="none"></rect>
+        <rect class="win" style="--wd:-6.3s" x="108" y="80" width="6" height="7" fill="currentColor" stroke="none"></rect>
+        <rect class="win" style="--wd:-2.9s" x="122" y="80" width="6" height="7" fill="currentColor" stroke="none"></rect>
+        <!-- pyramids, again, always -->
+        <path d="M180 96 L205 58 L230 96 M205 58 L196 96"></path>
+        <!-- taj -->
+        <path d="M285 96 V78 Q285 66 300 61 Q315 66 315 78 V96 M300 61 V55 M282 96 H318 M276 96 V74 M273 74 H279 M324 96 V74 M321 74 H327"></path>
+        <!-- parthenon -->
+        <path d="M380 96 V72 H430 V96 M376 72 L405 58 L434 72 M388 96 V74 M398 96 V74 M408 96 V74 M418 96 V74"></path>
+        <!-- colosseum, broken at the top -->
+        <path d="M475 96 V66 M525 96 V66 M475 66 Q500 56 525 66 M475 66 V57 M485 96 V82 Q490 76 495 82 V96 M505 96 V82 Q510 76 515 82 V96 M479 96 H521"></path>
+        <!-- chichen -->
+        <path d="M575 96 H625 M580 96 V88 H620 V96 M586 88 V80 H614 V88 M592 80 V72 H608 V80 M597 72 V64 H603 V72"></path>
+        <!-- big ben -->
+        <path d="M690 96 V36 L697 22 L704 36 V96 M692 42 H702 M697 22 V14 M690 96 H704"></path>
+        <circle cx="697" cy="47" r="3.4"></circle>
+        <!-- more blocks, more windows -->
+        <path d="M740 96 V54 H780 V96 M760 54 V46"></path>
+        <rect class="win" style="--wd:-5.2s" x="747" y="62" width="6" height="7" fill="currentColor" stroke="none"></rect>
+        <rect class="win" style="--wd:-1.1s" x="761" y="62" width="6" height="7" fill="currentColor" stroke="none"></rect>
+        <rect class="win" style="--wd:-3.6s" x="747" y="76" width="6" height="7" fill="currentColor" stroke="none"></rect>
+        <rect class="win" style="--wd:-7.4s" x="761" y="76" width="6" height="7" fill="currentColor" stroke="none"></rect>
+        <!-- the redeemer, arms open, on its pedestal -->
+        <path d="M844 96 V82 H856 V96 M850 82 V68 M840 72 H860"></path>
+        <circle cx="850" cy="64" r="3"></circle>
+        <!-- minaret -->
+        <path d="M908 96 V50 L920 36 L932 50 V96 M912 56 H928 M917 33 Q920 28 923 33"></path>
+        <!-- great wall, zigzagging out of frame -->
+        <path d="M960 96 L985 76 L1010 88 L1035 68 L1060 80 M960 92 L985 72 L1010 84 L1035 64 L1060 76"></path>
+        <!-- final block -->
+        <path d="M1080 96 V60 H1120 V96"></path>
+        <rect class="win" style="--wd:-2.4s" x="1088" y="68" width="6" height="7" fill="currentColor" stroke="none"></rect>
+        <rect class="win" style="--wd:-6.8s" x="1104" y="68" width="6" height="7" fill="currentColor" stroke="none"></rect>
+        <rect class="win" style="--wd:-0.7s" x="1088" y="82" width="6" height="7" fill="currentColor" stroke="none"></rect>
+        <!-- the moon, arriving late as always -->
+        <g class="moon">
+          <circle cx="1160" cy="30" r="11"></circle>
+          <circle cx="1156" cy="27" r="1.6" fill="currentColor" stroke="none"></circle>
+          <circle cx="1163" cy="34" r="1.1" fill="currentColor" stroke="none"></circle>
+        </g>
+      </svg>
       <div class="shell exit-inner">
         <div>
           <p class="tag exit-tag"><span class="tag-box">S.07</span> Exit vector</p>
@@ -377,6 +626,6 @@
     </div>
   </footer>
 
-  <script src="assets/system.js?v=4" defer></script>
+  <script src="assets/system.js?v=5" defer></script>
 </body>
 </html>

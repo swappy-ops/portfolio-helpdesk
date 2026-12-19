@@ -7,7 +7,7 @@ design system.
 The page is pure HTML/CSS with one progressive-enhancement script. No build
 step, no framework, GitHub Pages compatible.
 
-## Design system: Archive Language v0.2.1
+## Design system: Archive Language v0.3
 
 One archive with five interfaces. The styling is organised so another project
 (the portfolio, the gaming portfolio, developer docs) can inherit the system
@@ -25,7 +25,7 @@ visitors reach. The file stays still; the world moves quietly around it.
 | `assets/tokens.css` | Foundations | Colour roles, type families and scale, spacing, grid, borders, motion, breakpoints |
 | `assets/base.css` | Foundations | Reset, element defaults, `.shell`, `.tag`, hairlines, focus, reduced-motion |
 | `assets/components.css` | Components | Site header + section tracker, section head, perspective card (`.way`), numbered entry, disclosure, button, footer |
-| `assets/ambient.css` | Atmosphere | The village: crossing dog, migrating flock, occasional birds, drifting dust, cloud shadows, terminal cursor and desk-status blinks. The windmill, hut and dog are anchored to the hero's own horizon, never behind passing panels |
+| `assets/ambient.css` | Atmosphere | The world: village (windmill, hut, chimney smoke, flag, well with swinging bucket, church, tree dropping a leaf, sheep, lantern with an orbiting moth, birds on a wire, a dog on the horizon), a wonders frieze (Giza to Eiffel), myth-and-fandom constellations on the dark plate (Zeus' bolt, Poseidon' trident, Deathly Hallows, a snitch in orbit, six infinity stones, the bat sign), a fiction-ledger ticker, a city skyline with going-out windows and a rising moon on the exit. Each animation has its own grammar (rot, blink, twinkle, drift, swing, march, draw, flash, rise, tumble, flutter, sway, bob, breathe, fall, scan, marquee, wiggle); no two share a cadence |
 | `assets/helpdesk.css` | Compositions | Page-specific section layouts (hero, thesis, five ways in, lenses, start, faq, exit) |
 | `assets/system.js` | Behaviour | Header section tracker via IntersectionObserver; optional — the page is complete without JS |
 

@@ -59,6 +59,7 @@ main > section { scroll-margin-top: 80px; }
 
 /* Annotation panel — a note taped to the entry of the file */
 .hero-note {
+  background: var(--bg-page);
   border: var(--border-key);
   padding: var(--space-4);
   margin: 0;
@@ -375,7 +376,7 @@ main > section { scroll-margin-top: 80px; }
   justify-content: space-between;
   align-items: flex-end;
   gap: var(--gutter);
-  padding: clamp(48px, 7vw, 84px) 0;
+  padding: clamp(112px, 12vw, 156px) 0 clamp(48px, 7vw, 84px);
 }
 .exit-tag { margin-bottom: 18px; }
 .exit h2 {
