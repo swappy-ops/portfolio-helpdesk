@@ -1,0 +1,101 @@
+/* ============================================================
+   ARCHIVE LANGUAGE · v0.1
+   Foundations — design tokens shared by every implementation.
+   Copy this file + base.css + components.css into a new project
+   and re-compose only the page layer. Same tokens. New material.
+   ============================================================ */
+
+:root {
+  /* --- Core palette ------------------------------------------------- */
+  --graphite: #171B19;   /* deep graphite   — primary ink, dark ground      */
+  --surface:  #252B27;   /* dark secondary  — raised panels on graphite     */
+  --mineral:  #D9DDD7;   /* mineral grey    — filled panels on chalk        */
+  --chalk:    #F0F1EB;   /* chalk white     — page base                     */
+  --signal:   #C7E34B;   /* chartreuse      — information signal ONLY:
+                            entry markers, key phrases, live state, CTA     */
+  --structure:#858D86;   /* muted structural — rules, glyphs on dark, numerals */
+
+  /* --- Semantic roles: light context -------------------------------- */
+  --bg-page: var(--chalk);
+  --bg-fill: var(--mineral);
+  --text-primary: var(--graphite);
+  --text-secondary: #4A514C;            /* body copy on chalk/mineral · 7.2:1 */
+  --text-label: #565D58;                /* mono labels on light   · ≥4.9:1    */
+  --rule-hairline: #C6CAC3;             /* minor structural line              */
+  --rule-on-fill: #C0C5BD;              /* minor line on mineral panels       */
+  --rule-strong: var(--graphite);       /* key section line                   */
+
+  /* --- Semantic roles: dark context --------------------------------- */
+  --bg-dark: var(--graphite);
+  --bg-dark-raised: var(--surface);
+  --text-on-dark: var(--chalk);         /* 14.8:1 on graphite                 */
+  --text-on-dark-secondary: var(--mineral);
+  --text-on-dark-label: var(--structure); /* 5.3:1 on graphite                */
+  --rule-hairline-dark: #3A423C;
+  --signal-bright: var(--signal);       /* signal may carry text/edge on dark */
+  --signal-ink: var(--graphite);        /* ink when set ON a signal fill      */
+
+  /* --- Typography: display / body / metadata ------------------------ */
+  --font-display: "Space Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --tracking-display: -0.035em;
+  --tracking-headline: -0.025em;
+  --tracking-label: 0.14em;
+
+  --text-hero: clamp(52px, 8.2vw, 104px);
+  --text-title: clamp(40px, 5.6vw, 72px);
+  --text-statement: clamp(24px, 3.4vw, 40px);
+  --text-panel: clamp(30px, 3.2vw, 42px);
+  --text-section: clamp(30px, 3.4vw, 44px);
+  --text-body-lg: clamp(16px, 1.4vw, 18px);
+  --text-body: 15px;
+  --text-small: 14px;
+  --text-label-size: 11px;
+
+  --lh-body: 1.6;
+  --lh-display: 0.98;
+  --lh-heading: 1.04;
+
+  /* --- Spacing scale ------------------------------------------------- */
+  --space-1: 6px;
+  --space-2: 12px;
+  --space-3: 18px;
+  --space-4: 26px;
+  --space-5: 38px;
+  --space-6: 56px;
+  --space-7: 80px;
+  --space-8: 112px;
+
+  /* --- Grid / shell --------------------------------------------------- */
+  --shell-max: 1180px;
+  --shell-pad: clamp(20px, 4.4vw, 44px);
+  --gutter: clamp(22px, 3.2vw, 46px);
+  --bp-collapse: 1024px;
+  --bp-mobile: 700px;
+
+  /* --- Borders / geometry --------------------------------------------- */
+  --border-hair: 1px solid var(--rule-hairline);
+  --border-key: 1px solid var(--rule-strong);
+  --radius: 0px;                        /* constructed, not decorated        */
+
+  /* --- Focus ------------------------------------------------------------ */
+  --focus-ring: var(--graphite);
+  --focus-ring-on-dark: var(--signal);
+
+  /* --- Motion ------------------------------------------------------------
+     Motion communicates perspective change and state — never ambience.    */
+  --motion-fast: 120ms;
+  --motion-base: 180ms;
+  --motion-enter: 420ms;
+  --ease-structural: cubic-bezier(0.2, 0.6, 0.3, 1);
+}
+
+/* Any dark context opts its focus ring into signal */
+.on-dark {
+  --focus-ring: var(--focus-ring-on-dark);
+  --rule-hairline: var(--rule-hairline-dark);
+  --text-label: var(--text-on-dark-label);
+  --text-secondary: var(--text-on-dark-secondary);
+}

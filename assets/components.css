@@ -1,0 +1,346 @@
+/* ============================================================
+   ARCHIVE LANGUAGE · v0.1 — component layer
+   Reusable parts. Components never hardcode colour or type:
+   they consume tokens and, where a composition varies one,
+   a documented variant class.
+   ============================================================ */
+
+/* --- Site header -------------------------------------------------------- */
+.site-header {
+  border-bottom: var(--border-key);
+  background: var(--bg-page);
+}
+
+.header-grid {
+  height: 64px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--text-label-size);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.brand-mark { width: 18px; height: 18px; flex: none; }
+.brand-name { color: var(--text-primary); font-weight: 500; }
+.brand-role { color: var(--text-label); }
+
+/* Live section identifier — the interface records the current vantage */
+.section-tracker {
+  justify-self: center;
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  color: var(--text-label);
+  min-width: 0;
+}
+.section-tracker .tracker-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--signal);
+  align-self: center;
+  flex: none;
+}
+.section-tracker .tracker-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.back-link {
+  color: var(--text-label);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--motion-fast) var(--ease-structural);
+}
+.back-link:hover { color: var(--text-primary); }
+
+/* --- Section head --------------------------------------------------------
+   h2 left, descriptor right, key rule underneath: the archive's chapter bar. */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+  border-bottom: var(--border-key);
+  padding-bottom: 14px;
+  margin-bottom: var(--space-5);
+}
+.section-head h2 {
+  font-size: var(--text-section);
+  font-weight: 700;
+  letter-spacing: var(--tracking-display);
+}
+.section-head .tag { flex: none; }
+
+/* --- Perspective card ------------------------------------------------------
+   One entry of the access system. Shared skeleton; the composition layer
+   (helpdesk.css) applies the controlled per-panel variations.               */
+.way {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-page);
+  border: var(--border-hair);
+  padding: var(--space-4) var(--space-4) var(--space-3);
+  min-height: 300px;
+  overflow: hidden;
+  transition: border-color var(--motion-base) var(--ease-structural);
+}
+.way:hover { border-color: var(--rule-strong); }
+
+.way-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+/* Catalogue index: oversized numeral + category, joined by a hairline */
+.way-id {
+  font-family: var(--font-mono);
+  font-size: var(--text-label-size);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-label);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+}
+.way-id::after {
+  content: "";
+  width: 28px;
+  border-top: 1px solid var(--rule-hairline);
+  transform: translateY(-3px);
+}
+
+/* Geometric identifier (inline SVG, drawn in currentColor) */
+.way-mark {
+  width: 26px;
+  height: 26px;
+  color: var(--structure);
+  flex: none;
+  transition: color var(--motion-base) var(--ease-structural);
+}
+.way:hover .way-mark { color: var(--graphite); }
+
+.way h3 {
+  font-size: var(--text-panel);
+  font-weight: 700;
+  letter-spacing: var(--tracking-display);
+  margin-top: var(--space-5);
+  position: relative;
+  z-index: 1;
+}
+
+.way p {
+  color: var(--text-secondary);
+  font-size: var(--text-small);
+  max-width: 430px;
+  margin-top: var(--space-2);
+  position: relative;
+  z-index: 1;
+}
+
+/* Guiding question row: mono Q sigil + the question, after a hairline */
+.way-q {
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: var(--border-hair);
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-primary);
+  position: relative;
+  z-index: 1;
+}
+.way-q .q-sigil {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--text-label);
+  border: 1px solid var(--rule-hairline);
+  padding: 2px 5px;
+  line-height: 1;
+  flex: none;
+}
+
+/* Annotation line at the very foot of an entry (coordinates of the archive) */
+.way-coord {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-label);
+  margin-top: var(--space-2);
+  display: flex;
+  gap: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Numbered item (start-list rows) -------------------------------------- */
+.entry {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: var(--border-hair);
+  align-items: baseline;
+}
+.entry-index {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  color: var(--text-label);
+  transform: translateY(2px);
+}
+.entry b {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 17px;
+  letter-spacing: var(--tracking-headline);
+  margin-bottom: 6px;
+}
+.entry p {
+  color: var(--text-secondary);
+  font-size: var(--text-small);
+  max-width: 56ch;
+}
+
+/* --- Disclosure (progressive disclosure rows) ------------------------------ */
+.disclosure { border-top: var(--border-hair); }
+.disclosure:last-of-type { border-bottom: var(--border-hair); }
+
+.disclosure summary {
+  cursor: pointer;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 58px 1fr auto;
+  gap: var(--space-3);
+  align-items: baseline;
+  padding: 18px 0;
+}
+.disclosure summary::-webkit-details-marker { display: none; }
+
+.disclosure .q-idx {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--text-label);
+  border: 1px solid var(--rule-hairline);
+  padding: 3px 6px;
+  line-height: 1;
+  justify-self: start;
+  transition: background var(--motion-fast) var(--ease-structural),
+              color var(--motion-fast) var(--ease-structural),
+              border-color var(--motion-fast) var(--ease-structural);
+}
+.disclosure[open] .q-idx {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--signal-ink);
+}
+
+.disclosure .q-text {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 17px;
+  letter-spacing: var(--tracking-headline);
+}
+
+/* Plus/minus drawn as construction lines, not an icon font */
+.q-sign { position: relative; width: 14px; height: 14px; flex: none; align-self: center; }
+.q-sign::before, .q-sign::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  background: var(--text-primary);
+  transition: transform var(--motion-base) var(--ease-structural);
+}
+.q-sign::before { width: 14px; height: 1px; }
+.q-sign::after  { width: 1px; height: 14px; }
+.disclosure[open] .q-sign::after { transform: rotate(90deg); }
+
+.disclosure .a-body {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: var(--space-3);
+  padding: 0 0 22px;
+}
+.disclosure .a-rule { border-left: 2px solid var(--signal); }
+.disclosure .a-body p {
+  color: var(--text-secondary);
+  font-size: var(--text-small);
+  max-width: 720px;
+  padding-left: var(--space-3);
+}
+
+/* --- Button ----------------------------------------------------------------- */
+.btn-signal {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--signal);
+  color: var(--signal-ink);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-label-size);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 16px 22px;
+  border-radius: var(--radius);
+  transition: transform var(--motion-fast) var(--ease-structural),
+              outline-color var(--motion-fast) var(--ease-structural);
+  outline: 1px solid transparent;
+  outline-offset: 5px;
+}
+.btn-signal:hover {
+  transform: translate(-2px, -2px);
+  outline-color: var(--focus-ring-on-dark);
+}
+.btn-signal:active { transform: translate(0, 0); }
+
+/* --- Signal underline (key phrase marker; never italic, never serif) ---------- */
+.mark-key {
+  text-decoration: underline;
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+/* --- Footer --------------------------------------------------------------------- */
+.site-footer {
+  border-top: var(--border-key);
+}
+.footer-grid {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 22px 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-label);
+  flex-wrap: wrap;
+}

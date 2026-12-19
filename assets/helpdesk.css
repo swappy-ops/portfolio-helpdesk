@@ -1,0 +1,399 @@
+/* ============================================================
+   ARCHIVE LANGUAGE · v0.1 — page composition layer
+   Helpdesk implementation. Sections share tokens and components
+   but each gets its own composition — no repeated layouts.
+   Perspective variation in the entry grid is deliberate:
+   four access points, one system, not four clones.
+   ============================================================ */
+
+main > section { scroll-margin-top: 80px; }
+
+/* --- S.01 · Hero -------------------------------------------------------- */
+.hero {
+  padding: clamp(56px, 9vw, 104px) 0 clamp(52px, 7vw, 84px);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(280px, 0.78fr);
+  gap: var(--gutter);
+  align-items: end;
+}
+
+.hero h1 {
+  font-size: var(--text-hero);
+  font-weight: 700;
+  letter-spacing: var(--tracking-display);
+  line-height: var(--lh-display);
+  margin: 20px 0 26px;
+  max-width: 12ch;
+}
+/* The operative line of the premise: plate it, once, on arrival */
+.hero-line-key {
+  display: inline-block;
+  position: relative;
+  color: var(--text-primary);
+}
+.hero-line-key::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 9px;
+  background: var(--signal);
+  transform-origin: left;
+  z-index: -1;
+  animation: plate-in var(--motion-enter) var(--ease-structural) 120ms both;
+}
+@keyframes plate-in {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+.intro {
+  font-size: var(--text-body-lg);
+  color: var(--text-secondary);
+  max-width: 58ch;
+}
+
+/* Annotation panel — a note taped to the entry of the file */
+.hero-note {
+  border: var(--border-key);
+  padding: var(--space-4);
+  margin: 0;
+  position: relative;
+  transform: translate(-10px, 10px);
+}
+/* corner ticks: the frame is registered, not floating */
+.hero-note::before, .hero-note::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 0 solid var(--signal);
+}
+.hero-note::before { top: -1px; right: -1px; border-top-width: 2px; border-right-width: 2px; }
+.hero-note::after  { bottom: -1px; left: -1px; border-bottom-width: 2px; border-left-width: 2px; }
+
+.hero-note .tag { margin-bottom: 14px; }
+.hero-note strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 21px;
+  line-height: 1.25;
+  letter-spacing: var(--tracking-headline);
+  margin-bottom: 12px;
+}
+.hero-note .note-body {
+  display: block;
+  font-size: var(--text-small);
+  color: var(--text-secondary);
+  max-width: 40ch;
+}
+
+/* --- S.02 · Thesis (dark ground) ----------------------------------------- */
+.thesis {
+  margin-bottom: clamp(64px, 9vw, 112px);
+}
+.thesis-block {
+  background: var(--bg-dark);
+  padding: clamp(30px, 4.4vw, 52px) clamp(26px, 4.4vw, 56px);
+  position: relative;
+}
+/* inner registration frame — an archived plate */
+.thesis-block::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid var(--rule-hairline-dark);
+  pointer-events: none;
+}
+.thesis-grid {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: var(--gutter);
+  align-items: start;
+  position: relative;
+}
+.thesis-statement {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-statement);
+  line-height: 1.22;
+  letter-spacing: var(--tracking-headline);
+  color: var(--text-on-dark);
+  max-width: 24ch;
+}
+.thesis-statement .mark-key { text-decoration-thickness: 4px; text-underline-offset: 8px; white-space: nowrap; }
+
+/* --- S.03 · Four ways in — the signature pattern --------------------------- */
+.ways {
+  margin-bottom: clamp(72px, 10vw, 128px);
+}
+
+.ways-title {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--gutter);
+  border-bottom: var(--border-key);
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+.ways-title h2 {
+  font-size: clamp(52px, 7vw, 92px);
+  font-weight: 700;
+  letter-spacing: var(--tracking-display);
+  line-height: 0.94;
+  text-transform: uppercase;
+}
+.ways-descriptor {
+  font-family: var(--font-mono);
+  font-size: var(--text-label-size);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-label);
+  text-align: right;
+  padding-bottom: 8px;
+  position: relative;
+}
+/* the descriptor is pinned to the rule with a signal node */
+.ways-descriptor::after {
+  content: "";
+  position: absolute;
+  right: -22px;
+  bottom: 0;
+  width: 7px;
+  height: 7px;
+  background: var(--signal);
+}
+
+.ways-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* --- Controlled differences between the four entries -----------------------
+   All four share the .way skeleton. Each variant offsets one element so the
+   grid reads as four coordinates of one system, not four clones.             */
+
+/* 01 · EDITORIAL — the default entry: signal edge + status tag */
+.way--01 .head-side { display: flex; align-items: flex-start; gap: 12px; }
+.way--01 { border-top: 3px solid var(--signal); }
+.way--01 .way-default {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--signal-ink);
+  background: var(--signal);
+  padding: 2px 7px;
+  line-height: 1;
+}
+
+/* 02 · UNIVERSE — title drifts off the margin; nodes bottom-right */
+.way--02 h3 { margin-left: clamp(0px, 3vw, 54px); }
+.way--02 .gm-nodes {
+  position: absolute;
+  right: var(--space-4);
+  bottom: calc(var(--space-4) + 26px);
+  color: var(--rule-hairline);
+  transition: color var(--motion-base) var(--ease-structural);
+}
+.way--02:hover .gm-nodes { color: var(--structure); }
+
+/* 03 · MAP — grid substrate + crosshair at the head */
+.way--03 {
+  background-image:
+    linear-gradient(#DCE0D9 1px, transparent 1px),
+    linear-gradient(90deg, #DCE0D9 1px, transparent 1px);
+  background-size: 46px 46px;
+  background-position: -1px -1px;
+}
+.way--03 .gm-cross {
+  position: absolute;
+  top: var(--space-4);
+  right: 54px;
+  color: var(--structure);
+}
+
+/* 04 · RPG — index column reverses; hatch marks the corner */
+.way--04 .way-head { flex-direction: row-reverse; }
+.way--04 .way-id::after { display: none; }
+.way--04 .gm-hatch {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 58px;
+  height: 58px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--rule-hairline) 0 1px,
+    transparent 1px 8px
+  );
+  transition: background var(--motion-base) var(--ease-structural);
+}
+.way--04:hover .gm-hatch {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--structure) 0 1px,
+    transparent 1px 8px
+  );
+}
+
+/* --- S.04 · Not four versions. Four lenses. --------------------------------- */
+.lenses {
+  margin-bottom: clamp(72px, 10vw, 128px);
+}
+.lenses-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: var(--gutter);
+  align-items: start;
+}
+.lenses-grid h2 {
+  font-size: var(--text-title);
+  font-weight: 700;
+  letter-spacing: var(--tracking-display);
+  line-height: 1.02;
+}
+/* deliberate alignment shift: the answer sits off the axis of the claim */
+.lens-stagger { display: inline-block; margin-left: clamp(0px, 4.6vw, 84px); }
+
+.lenses-body > p {
+  color: var(--text-secondary);
+  font-size: var(--text-body-lg);
+  max-width: 62ch;
+}
+.lenses-body > p + p { margin-top: 16px; }
+
+/* The three constants: a table row, not three cards */
+.lens-flow {
+  margin-top: var(--space-5);
+  border-top: var(--border-key);
+  border-bottom: var(--border-hair);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.flow-cell {
+  padding: 18px var(--space-3) 20px;
+}
+.flow-cell + .flow-cell { border-left: var(--border-hair); }
+.flow-num {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--text-label);
+  display: block;
+  margin-bottom: 8px;
+}
+.flow-cell b {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(22px, 2.4vw, 30px);
+  letter-spacing: var(--tracking-headline);
+  display: block;
+  line-height: 1;
+}
+.flow-cell span.flow-sub {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* --- S.05 · Where should you start? ------------------------------------------ */
+.start {
+  margin-bottom: clamp(72px, 10vw, 128px);
+}
+.start-band {
+  background: var(--bg-fill);
+  padding: clamp(30px, 4.6vw, 56px);
+}
+.start-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr);
+  gap: var(--gutter);
+  align-items: start;
+}
+.start-band h2 {
+  font-size: var(--text-section);
+  font-weight: 700;
+  letter-spacing: var(--tracking-display);
+  margin-top: 14px;
+}
+.start-list { list-style: none; margin: 0; padding: 0; }
+.start-list .entry { border-top-color: var(--rule-on-fill); }
+
+/* --- S.06 · Things worth knowing ------------------------------------------------ */
+.faq { margin-bottom: clamp(72px, 10vw, 128px); }
+
+/* --- S.07 · Closing navigation (dark ground) ---------------------------------------- */
+.exit { background: var(--bg-dark); }
+.exit-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--gutter);
+  padding: clamp(48px, 7vw, 84px) 0;
+}
+.exit-tag { margin-bottom: 18px; }
+.exit h2 {
+  font-size: clamp(32px, 4.6vw, 56px);
+  font-weight: 700;
+  letter-spacing: var(--tracking-display);
+  color: var(--text-on-dark);
+  max-width: 16ch;
+}
+.exit-sub {
+  color: var(--text-on-dark-secondary);
+  font-size: var(--text-small);
+  margin-top: 12px;
+  max-width: 46ch;
+}
+.exit .btn-signal { flex: none; }
+
+/* --- Responsive compositions ------------------------------------------------------ */
+@media (max-width: 1024px) {
+  .lenses-grid, .start-grid { grid-template-columns: 1fr; gap: var(--space-4); }
+  .hero-grid { grid-template-columns: 1fr; gap: var(--space-5); }
+  .hero-note { transform: none; max-width: 560px; }
+  .way--02 h3 { margin-left: 0; }
+  .lens-stagger { margin-left: 28px; }
+}
+
+@media (max-width: 700px) {
+  .header-grid { grid-template-columns: 1fr auto; height: 58px; gap: 14px; }
+  .section-tracker { display: none; }
+  .brand-role { display: none; }
+
+  .hero { padding-top: 46px; }
+  .ways-title { grid-template-columns: 1fr; gap: 14px; }
+  .ways-descriptor { text-align: left; padding-bottom: 0; }
+  .ways-descriptor::after { display: none; }
+  .ways-grid { grid-template-columns: 1fr; }
+  .way { min-height: 240px; }
+  .way--01 .way-id::after { display: none; }
+
+  .thesis-grid { grid-template-columns: 1fr; gap: var(--space-3); }
+  .lens-flow { grid-template-columns: 1fr; }
+  .flow-cell + .flow-cell { border-left: 0; border-top: var(--border-hair); }
+
+  .entry { grid-template-columns: 52px 1fr; }
+  .disclosure summary, .disclosure .a-body { grid-template-columns: 48px 1fr; }
+  .disclosure .q-sign { align-self: center; }
+  .a-body > .a-rule { grid-row: 1; }
+
+  .exit-inner { flex-direction: column; align-items: flex-start; }
+  .footer-grid { flex-direction: column; gap: 8px; }
+}
+
+@media (max-width: 420px) {
+  .way-id { font-size: 10px; letter-spacing: 0.1em; }
+  .way-head { gap: var(--space-2); }
+  .way--01 .head-side { gap: 8px; }
+}

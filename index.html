@@ -3,131 +3,263 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#101114">
+  <meta name="theme-color" content="#171B19">
   <meta name="description" content="A guide to understanding the four perspectives of Swapnil Karki's portfolio.">
   <title>Confused? — How to read this portfolio</title>
-  <style>
-    
-    :root{--bg:#f3f0e9;--ink:#191a1c;--muted:#696a68;--line:#d8d4cb;--accent:#e45b37;--paper:#faf8f3;--dark:#17191c;--darkmuted:#a5a7a5}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.55}
-    a{color:inherit}button{font:inherit}.shell{max-width:1120px;margin:auto;padding:0 34px}
-    .top{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font:11px Helvetica,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}
-    .brand{display:flex;gap:11px;align-items:center}.mark{width:22px;height:22px;background:var(--accent);position:relative}.mark:after{content:"";position:absolute;width:4px;height:16px;background:var(--bg);left:9px;top:3px}.top a{text-decoration:none}.back{color:var(--muted)}
-    .hero{padding:86px 0 74px;display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:end}
-    .eyebrow,.mono{font:11px Helvetica,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-    h1{font:clamp(58px,8vw,100px)/.91 Garamond,"Times New Roman",serif;font-weight:400;letter-spacing:-.045em;margin:22px 0 24px;max-width:700px}
-    h1 em{color:var(--accent);font-weight:400}.intro{font-size:18px;line-height:1.65;max-width:600px;color:#444642;margin:0}
-    .hero-note{border-left:1px solid var(--accent);padding:6px 0 6px 22px;color:#555650;font-size:14px;max-width:300px;margin:0 0 8px auto}
-    .hero-note strong{display:block;color:var(--ink);font:italic 27px/1.15 Garamond,"Times New Roman",serif;margin-bottom:12px;font-weight:400}
-    .thesis{background:var(--dark);color:#f5f1e9;padding:38px 42px;margin-bottom:94px;display:grid;grid-template-columns:150px 1fr;gap:35px;align-items:start}
-    .thesis .mono{color:#a5a7a5}.thesis p{font:clamp(22px,3vw,34px)/1.3 Garamond,"Times New Roman",serif;margin:0;max-width:760px}.thesis em{color:#f18a68}
-    .section-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:13px;margin-bottom:26px}
-    .section-head h2{font:38px Garamond,"Times New Roman",serif;font-weight:400;margin:0}.section-head span{font:10px Helvetica,Arial,sans-serif;color:var(--muted);text-transform:uppercase}
-    .modes{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-    .mode{background:var(--paper);border:1px solid var(--line);padding:25px 26px 24px;min-height:250px;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
-    .mode:hover{transform:translateY(-3px);border-color:var(--accent)}
-    .mode-top{display:flex;justify-content:space-between;align-items:center}.num{font:11px Helvetica,Arial,sans-serif;color:var(--muted)}.symbol{font:24px Garamond,"Times New Roman",serif;color:var(--accent)}
-    .mode h3{font:34px Garamond,"Times New Roman",serif;font-weight:400;margin:20px 0 8px}.mode p{margin:0;color:#555650;font-size:14px;max-width:430px}
-    .mode .question{font:italic 18px Garamond,"Times New Roman",serif;margin-top:auto;padding-top:25px;color:var(--ink)}
-    .principle{margin:100px 0 90px;display:grid;grid-template-columns:.7fr 1.3fr;gap:60px}
-    .principle h2{font:42px/1.05 Garamond,"Times New Roman",serif;font-weight:400;margin:0}.principle-copy p{margin:0 0 16px;color:#4e504c;max-width:620px}
-    .flow{border-top:1px solid var(--line);margin-top:30px;padding-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-    .flow div{font:11px Helvetica,Arial,sans-serif;color:var(--muted)}.flow b{display:block;font:20px Garamond,"Times New Roman",serif;color:var(--ink);margin-bottom:4px}
-    .choose{background:#e8e4dc;padding:42px;margin-bottom:90px}.choose h2{font:40px Garamond,"Times New Roman",serif;font-weight:400;margin:0 0 24px}
-    .choices{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.choice{border-top:1px solid #aaa69e;padding-top:14px}.choice b{font-size:14px;display:block;margin-bottom:7px}.choice p{font-size:13px;color:#555650;margin:0}
-    .faq{margin-bottom:100px}.faq details{border-top:1px solid var(--line);padding:18px 0}.faq details:last-child{border-bottom:1px solid var(--line)}summary{cursor:pointer;list-style:none;font-size:16px;font-weight:600;display:flex;justify-content:space-between}summary:after{content:"+";font:22px Garamond,"Times New Roman",serif;color:var(--accent)}details[open] summary:after{content:"−"}.faq details p{font-size:14px;color:#555650;max-width:720px;margin:12px 0 2px}
-    .end{background:var(--dark);color:#f5f1e9;padding:55px 0}.end-inner{display:flex;justify-content:space-between;align-items:center;gap:30px}.end h2{font:40px Garamond,"Times New Roman",serif;font-weight:400;margin:0 0 8px}.end p{color:var(--darkmuted);font-size:13px;margin:0}.cta{display:inline-block;text-decoration:none;background:var(--accent);color:#fff;padding:14px 20px;font:11px Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em}.foot{padding:20px 0;display:flex;justify-content:space-between;color:var(--muted);font:10px Helvetica,Arial,sans-serif;text-transform:uppercase}
-    @media(max-width:700px){.shell{padding:0 20px}.top{font-size:10px;letter-spacing:.04em}.hero{grid-template-columns:1fr;gap:30px;padding:58px 0 50px}.hero-note{margin:0}.thesis{grid-template-columns:1fr;gap:16px;padding:27px 24px;margin-bottom:68px}.modes{grid-template-columns:1fr}.mode{min-height:220px}.principle{grid-template-columns:1fr;gap:24px;margin:70px 0}.choices{grid-template-columns:1fr}.choose{padding:28px 23px;margin-bottom:70px}.end-inner{align-items:flex-start;flex-direction:column}.foot{gap:12px;flex-wrap:wrap}.section-head h2{font-size:32px}}
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/helpdesk.css">
 </head>
 <body>
-  <header class="shell top">
-    <a class="brand" href="https://swappy-ops.github.io/FinalPortfolio/"><span class="mark"></span><span>Swapnil Karki / Portfolio guide</span></a>
-    <a class="back" href="https://swappy-ops.github.io/FinalPortfolio/">← Back to portfolio</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="shell header-grid">
+      <a class="brand" href="https://swappy-ops.github.io/FinalPortfolio/">
+        <svg class="brand-mark" viewBox="0 0 18 18" aria-hidden="true">
+          <rect width="18" height="18" fill="#171B19"></rect>
+          <rect x="10.5" y="3" width="4.5" height="4.5" fill="#C7E34B"></rect>
+        </svg>
+        <span class="brand-name">Swapnil Karki</span>
+        <span class="brand-role">/ Portfolio guide</span>
+      </a>
+      <div class="section-tracker" aria-live="polite">
+        <span class="tracker-dot" aria-hidden="true"></span>
+        <span class="tracker-label" data-tracker>S.01 · Orientation</span>
+      </div>
+      <a class="back-link" href="https://swappy-ops.github.io/FinalPortfolio/">← Back to portfolio</a>
+    </div>
   </header>
-  <main>
-    <section class="shell hero">
-      <div>
-        <div class="eyebrow">A short orientation · Start here</div>
-        <h1>Confused?<br><em>Good. Let's map it.</em></h1>
-        <p class="intro">This portfolio isn't four separate websites, and it isn't a collection of unrelated experiments. It's one body of work, organised once and expressed through different ways of seeing it.</p>
-      </div>
-      <p class="hero-note"><strong>Think of it as one archive with four interfaces.</strong>The content stays connected. The perspective changes. Choose the one that makes the most sense to you.</p>
-    </section>
 
-    <section class="shell thesis">
-      <div class="mono">The central idea</div>
-      <p>All layers are built upon the <em>same data</em>. They visualise and interpret that data through different perspectives, giving a material representation to an otherwise intangible viewpoint.</p>
-    </section>
-
-    <section class="shell">
-      <div class="section-head"><h2>Four ways in</h2><span>Same information / different perspective</span></div>
-      <div class="modes">
-        <article class="mode">
-          <div class="mode-top"><span class="num">01 / THE NARRATIVE</span><span class="symbol">Aa</span></div>
-          <h3>Editorial</h3>
-          <p>A familiar, human-readable portfolio. Work, experience, writing and projects are presented as a considered story. Start here if you want to understand the person and the work without learning a new interface.</p>
-          <div class="question">“What has this person done, and how do they think?”</div>
-        </article>
-        <article class="mode">
-          <div class="mode-top"><span class="num">02 / THE RELATIONSHIPS</span><span class="symbol">✳</span></div>
-          <h3>Universe</h3>
-          <p>A wider view of the archive. Projects, systems and artefacts become connected parts of a larger structure. Explore how different interests and bodies of work relate to one another.</p>
-          <div class="question">“What connects these ideas and projects?”</div>
-        </article>
-        <article class="mode">
-          <div class="mode-top"><span class="num">03 / THE STRUCTURE</span><span class="symbol">⌘</span></div>
-          <h3>Map</h3>
-          <p>An explorable view of the information architecture underneath the portfolio. It makes the organisation and relationships between parts of the archive more visible.</p>
-          <div class="question">“How is all this information organised?”</div>
-        </article>
-        <article class="mode">
-          <div class="mode-top"><span class="num">04 / THE IDENTITY</span><span class="symbol">▣</span></div>
-          <h3>RPG</h3>
-          <p>A character-sheet interpretation of the same archive. Skills, inventory, quests and experience become a playful model for looking at a person's evolving capabilities and work.</p>
-          <div class="question">“What does this person carry, practise and build?”</div>
-        </article>
+  <main id="main">
+    <section class="hero" data-section="S.01 · Orientation">
+      <div class="shell hero-grid">
+        <div>
+          <p class="tag"><span class="tag-box">S.01</span> A short orientation · Start here</p>
+          <h1>Confused?<br><span class="hero-line-key">Good. Let's map it.</span></h1>
+          <p class="intro">This portfolio isn't four separate websites, and it isn't a collection of unrelated experiments. It's one body of work, organised once and expressed through different ways of seeing it.</p>
+        </div>
+        <p class="hero-note">
+          <span class="tag"><span class="tag-box">FIG 01</span> Premise</span>
+          <strong>Think of it as one archive with four interfaces.</strong>
+          <span class="note-body">The content stays connected. The perspective changes. Choose the one that makes the most sense to you.</span>
+        </p>
       </div>
     </section>
 
-    <section class="shell principle">
-      <h2>Not four versions.<br>Four lenses.</h2>
-      <div class="principle-copy">
-        <p>The distinction matters. Rebuilding the same portfolio four times would create four competing sources of truth. Here, the information is shared; the interface is what changes.</p>
-        <p>A project does not become a different project when you switch modes. It is being re-contextualised. A case study can read as a narrative in Editorial, sit among connected systems in Universe, occupy a position in Map, or become part of an inventory in RPG.</p>
-        <p>The point is not to make every view equally familiar. It is to let different kinds of visitors approach the same material through the mental model that works for them.</p>
-        <div class="flow">
-          <div><b>One archive</b>Shared underlying information</div>
-          <div><b>Four lenses</b>Different ways to interpret it</div>
-          <div><b>One person</b>Multiple material representations</div>
+    <section class="thesis" data-section="S.02 · Central idea">
+      <div class="shell">
+        <div class="thesis-block on-dark">
+          <div class="thesis-grid">
+            <p class="tag"><span class="tag-box">S.02</span> The central idea</p>
+            <p class="thesis-statement">All layers are built upon the <span class="mark-key">same data</span>. They visualise and interpret that data through different perspectives, giving a material representation to an otherwise intangible viewpoint.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="shell choose">
-      <h2>Where should you start?</h2>
-      <div class="choices">
-        <div class="choice"><b>I want the straightforward overview.</b><p>Open Editorial. It is the default entry point and the clearest route through the work.</p></div>
-        <div class="choice"><b>I'm interested in connections.</b><p>Try Universe to see projects and ideas as parts of a wider network.</p></div>
-        <div class="choice"><b>I want to understand the system.</b><p>Try Map for structure, or RPG for a more playful interpretation of skills and experience.</p></div>
+    <section class="ways" data-section="S.03 · Four ways in">
+      <div class="shell">
+        <div class="ways-title">
+          <h2>Four ways<br>in.</h2>
+          <p class="ways-descriptor">Same information /<br>different perspective</p>
+        </div>
+        <div class="ways-grid">
+          <article class="way way--01">
+            <div class="way-head">
+              <span class="way-id">01 / The narrative</span>
+              <span class="head-side">
+                <span class="way-default">Default</span>
+                <svg class="way-mark" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <line x1="3" y1="6" x2="23" y2="6"></line>
+                  <line x1="3" y1="11" x2="23" y2="11"></line>
+                  <line x1="3" y1="16" x2="23" y2="16"></line>
+                  <line x1="3" y1="21" x2="14" y2="21"></line>
+                </svg>
+              </span>
+            </div>
+            <h3>Editorial</h3>
+            <p>A familiar, human-readable portfolio. Work, experience, writing and projects are presented as a considered story. Start here if you want to understand the person and the work without learning a new interface.</p>
+            <div class="way-q"><span class="q-sigil">Q</span>What has this person done, and how do they think?</div>
+            <div class="way-coord"><span>REF: P.01</span><span>DATA: COMMON</span></div>
+          </article>
+
+          <article class="way way--02">
+            <div class="way-head">
+              <span class="way-id">02 / The relationships</span>
+              <svg class="way-mark" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <circle cx="6" cy="18" r="2.4"></circle>
+                <circle cx="14.5" cy="6.5" r="2.4"></circle>
+                <circle cx="21.5" cy="16" r="2.4"></circle>
+                <line x1="7.4" y1="16.1" x2="13.2" y2="8.4"></line>
+                <line x1="16.4" y1="8" x2="20.3" y2="14"></line>
+                <line x1="8.4" y1="18" x2="19.1" y2="16.8"></line>
+              </svg>
+            </div>
+            <h3>Universe</h3>
+            <p>A wider view of the archive. Projects, systems and artefacts become connected parts of a larger structure. Explore how different interests and bodies of work relate to one another.</p>
+            <div class="way-q"><span class="q-sigil">Q</span>What connects these ideas and projects?</div>
+            <div class="way-coord"><span>REF: P.02</span><span>DATA: COMMON</span></div>
+            <svg class="gm-nodes" width="52" height="30" viewBox="0 0 52 30" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+              <circle cx="4" cy="26" r="1.8"></circle>
+              <circle cx="26" cy="14" r="1.8"></circle>
+              <circle cx="48" cy="4" r="1.8"></circle>
+              <line x1="5.4" y1="24.6" x2="24.6" y2="15.4"></line>
+              <line x1="27.4" y1="12.6" x2="46.6" y2="5.4"></line>
+            </svg>
+          </article>
+
+          <article class="way way--03">
+            <div class="way-head">
+              <span class="way-id">03 / The structure</span>
+              <svg class="way-mark" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <rect x="4" y="4" width="18" height="18"></rect>
+                <line x1="13" y1="4" x2="13" y2="22"></line>
+                <line x1="4" y1="13" x2="22" y2="13"></line>
+              </svg>
+            </div>
+            <svg class="gm-cross" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+              <line x1="9" y1="0" x2="9" y2="18"></line>
+              <line x1="0" y1="9" x2="18" y2="9"></line>
+              <circle cx="9" cy="9" r="3.2"></circle>
+            </svg>
+            <h3>Map</h3>
+            <p>An explorable view of the information architecture underneath the portfolio. It makes the organisation and relationships between parts of the archive more visible.</p>
+            <div class="way-q"><span class="q-sigil">Q</span>How is all this information organised?</div>
+            <div class="way-coord"><span>REF: P.03</span><span>DATA: COMMON</span></div>
+          </article>
+
+          <article class="way way--04">
+            <div class="gm-hatch" aria-hidden="true"></div>
+            <div class="way-head">
+              <span class="way-id">04 / The identity</span>
+              <svg class="way-mark" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <rect x="3.5" y="3.5" width="19" height="19"></rect>
+                <rect x="9" y="9" width="8" height="8" fill="currentColor" stroke="none"></rect>
+              </svg>
+            </div>
+            <h3>RPG</h3>
+            <p>A character-sheet interpretation of the same archive. Skills, inventory, quests and experience become a playful model for looking at a person's evolving capabilities and work.</p>
+            <div class="way-q"><span class="q-sigil">Q</span>What does this person carry, practise and build?</div>
+            <div class="way-coord"><span>REF: P.04</span><span>DATA: COMMON</span></div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="shell faq">
-      <div class="section-head"><h2>Things worth knowing</h2><span>Quick clarification</span></div>
-      <details><summary>Do I need to explore every mode?</summary><p>No. Each mode is an alternative entry point, not a required step. Use one, switch when curious, or stay with the one that communicates best to you.</p></details>
-      <details><summary>Does switching modes change the information?</summary><p>The underlying information is shared. What changes is its presentation, emphasis and the relationships made visible by that interface.</p></details>
-      <details><summary>Which mode is the “real” portfolio?</summary><p>None is more real than the others. Editorial is the default and most conventional reading experience; the other modes expose different aspects of the same archive.</p></details>
-      <details><summary>Why build it this way?</summary><p>Because a person's work and thinking cannot always be represented well by one fixed format. This is an attempt to make an intangible viewpoint navigable without splitting the underlying information into disconnected versions.</p></details>
+    <section class="lenses" data-section="S.04 · Four lenses">
+      <div class="shell lenses-grid">
+        <h2>Not four<br>versions.<br><span class="lens-stagger">Four lenses.</span></h2>
+        <div class="lenses-body">
+          <p>The distinction matters. Rebuilding the same portfolio four times would create four competing sources of truth. Here, the information is shared; the interface is what changes.</p>
+          <p>A project does not become a different project when you switch modes. It is being re-contextualised. A case study can read as a narrative in Editorial, sit among connected systems in Universe, occupy a position in Map, or become part of an inventory in RPG.</p>
+          <p>The point is not to make every view equally familiar. It is to let different kinds of visitors approach the same material through the mental model that works for them.</p>
+          <div class="lens-flow">
+            <div class="flow-cell">
+              <span class="flow-num">C.01</span>
+              <b>One archive</b>
+              <span class="flow-sub">Shared underlying information</span>
+            </div>
+            <div class="flow-cell">
+              <span class="flow-num">C.02</span>
+              <b>Four lenses</b>
+              <span class="flow-sub">Different ways to interpret it</span>
+            </div>
+            <div class="flow-cell">
+              <span class="flow-num">C.03</span>
+              <b>One person</b>
+              <span class="flow-sub">Multiple material representations</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="end">
-      <div class="shell end-inner">
-        <div><h2>Now that the map makes sense:</h2><p>Go back in and explore the portfolio from whichever perspective you prefer.</p></div>
-        <a class="cta" href="https://swappy-ops.github.io/FinalPortfolio/">Return to the portfolio ↗</a>
+    <section class="start" data-section="S.05 · Where to start">
+      <div class="shell">
+        <div class="start-band">
+          <div class="start-grid">
+            <div>
+              <p class="tag"><span class="tag-box">S.05</span> Routing</p>
+              <h2>Where should you start?</h2>
+            </div>
+            <ol class="start-list">
+              <li class="entry">
+                <span class="entry-index">01</span>
+                <div>
+                  <b>I want the straightforward overview.</b>
+                  <p>Open Editorial. It is the default entry point and the clearest route through the work.</p>
+                </div>
+              </li>
+              <li class="entry">
+                <span class="entry-index">02</span>
+                <div>
+                  <b>I'm interested in connections.</b>
+                  <p>Try Universe to see projects and ideas as parts of a wider network.</p>
+                </div>
+              </li>
+              <li class="entry">
+                <span class="entry-index">03</span>
+                <div>
+                  <b>I want to understand the system.</b>
+                  <p>Try Map for structure, or RPG for a more playful interpretation of skills and experience.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" data-section="S.06 · Worth knowing">
+      <div class="shell">
+        <div class="section-head">
+          <h2>Things worth knowing</h2>
+          <p class="tag"><span class="tag-box">S.06</span> Quick clarification</p>
+        </div>
+        <details class="disclosure">
+          <summary><span class="q-idx">Q.01</span><span class="q-text">Do I need to explore every mode?</span><span class="q-sign" aria-hidden="true"></span></summary>
+          <div class="a-body"><span class="a-rule"></span><p>No. Each mode is an alternative entry point, not a required step. Use one, switch when curious, or stay with the one that communicates best to you.</p></div>
+        </details>
+        <details class="disclosure">
+          <summary><span class="q-idx">Q.02</span><span class="q-text">Does switching modes change the information?</span><span class="q-sign" aria-hidden="true"></span></summary>
+          <div class="a-body"><span class="a-rule"></span><p>The underlying information is shared. What changes is its presentation, emphasis and the relationships made visible by that interface.</p></div>
+        </details>
+        <details class="disclosure">
+          <summary><span class="q-idx">Q.03</span><span class="q-text">Which mode is the "real" portfolio?</span><span class="q-sign" aria-hidden="true"></span></summary>
+          <div class="a-body"><span class="a-rule"></span><p>None is more real than the others. Editorial is the default and most conventional reading experience; the other modes expose different aspects of the same archive.</p></div>
+        </details>
+        <details class="disclosure">
+          <summary><span class="q-idx">Q.04</span><span class="q-text">Why build it this way?</span><span class="q-sign" aria-hidden="true"></span></summary>
+          <div class="a-body"><span class="a-rule"></span><p>Because a person's work and thinking cannot always be represented well by one fixed format. This is an attempt to make an intangible viewpoint navigable without splitting the underlying information into disconnected versions.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="exit on-dark" data-section="S.07 · Return">
+      <div class="shell exit-inner">
+        <div>
+          <p class="tag exit-tag"><span class="tag-box">S.07</span> Exit vector</p>
+          <h2>Now that the map makes sense:</h2>
+          <p class="exit-sub">Go back in and explore the portfolio from whichever perspective you prefer.</p>
+        </div>
+        <a class="btn-signal" href="https://swappy-ops.github.io/FinalPortfolio/">Return to the portfolio ↗</a>
       </div>
     </section>
   </main>
-  <footer class="shell foot"><span>Swapnil S. Karki</span><span>One archive · Four perspectives</span><span>Orientation / 2026</span></footer>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <span>Swapnil S. Karki</span>
+      <span>One archive · Four perspectives</span>
+      <span>Orientation / 2026</span>
+    </div>
+  </footer>
+
+  <script src="assets/system.js" defer></script>
 </body>
 </html>

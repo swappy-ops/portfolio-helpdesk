@@ -1,0 +1,111 @@
+/* ============================================================
+   ARCHIVE LANGUAGE · v0.1 — base layer
+   Reset, document defaults, shared primitives (shell, tag, rule).
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, p { margin: 0; }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: var(--tracking-headline);
+  line-height: var(--lh-heading);
+}
+
+a { color: inherit; }
+
+img, svg { display: block; }
+
+button, summary { font: inherit; }
+
+/* --- Layout shell ------------------------------------------------------ */
+.shell {
+  max-width: var(--shell-max);
+  margin-inline: auto;
+  padding-inline: var(--shell-pad);
+}
+
+/* --- The tag: the system's metadata atom -------------------------------
+   Mono, uppercase, bracketed index. Every section announces itself.      */
+.tag {
+  font-family: var(--font-mono);
+  font-size: var(--text-label-size);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-label);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tag-box {
+  display: inline-block;
+  border: 1px solid currentColor;
+  padding: 2px 7px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+
+/* Signal variant: an index that carries live/selected meaning */
+.tag-box--signal {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--signal-ink);
+}
+
+/* --- Hairline rules ---------------------------------------------------- */
+.rule { border: 0; border-top: var(--border-hair); margin: 0; }
+
+.rule--key { border-top-color: var(--rule-strong); }
+
+/* --- Skip link ---------------------------------------------------------- */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--graphite);
+  color: var(--chalk);
+  font-family: var(--font-mono);
+  font-size: var(--text-label-size);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  padding: 12px 18px;
+  text-decoration: none;
+}
+.skip-link:focus { left: 12px; top: 12px; }
+
+/* --- Focus ---------------------------------------------------------------- */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------------------
+   Reduced motion: everything stays fully usable; transitions simply arrive.
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
