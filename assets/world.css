@@ -45,7 +45,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 30px;
+  bottom: calc(var(--scene-b) + 0.03 * var(--scene-w) + 10px);
   z-index: 0;
   height: clamp(112px, 13vw, 168px);
   width: 100%;
@@ -254,9 +254,9 @@
   opacity: 0;
   pointer-events: none;
 }
-.st-farmer { bottom: 22px; width: 24px; animation: amb-walk-across 266s linear 28s infinite; }
-.st-cycle  { bottom: 20px; width: 30px; animation: amb-ride-across 168s linear 63s infinite; }
-.st-cart   { bottom: 22px; width: 36px; animation: amb-cart-across 392s linear 126s infinite; }
+.st-farmer { bottom: calc(var(--scene-b) + 0.03 * var(--scene-w) - 3px); width: 24px; animation: amb-walk-across 266s linear 28s infinite; }
+.st-cycle  { bottom: calc(var(--scene-b) + 0.03 * var(--scene-w) - 5px); width: 30px; animation: amb-ride-across 168s linear 63s infinite; }
+.st-cart   { bottom: calc(var(--scene-b) + 0.03 * var(--scene-w) - 4px); width: 36px; animation: amb-cart-across 392s linear 126s infinite; }
 @keyframes amb-walk-across {
   0%   { transform: translateX(-8vw);  opacity: 0; }
   1.5% { opacity: 0.6; }
@@ -664,7 +664,7 @@ html:not(.world-live) .rd-boulder { animation-play-state: paused; }
 
 /* --- small screens: thinner world, same rules -------------------------------- */
 @media (max-width: 700px) {
-  .amb-ridge { opacity: 0.3; height: 96px; bottom: 26px; }
+  .amb-ridge { opacity: 0.3; height: 96px; bottom: calc(var(--scene-b) + 0.03 * var(--scene-w) + 8px); }
   .rd-sail, .wm-icarus, .wm-portal, .wm-charon { display: none; }
   .st-farmer, .st-cart { display: none; }
   .st-cycle { width: 24px; }

@@ -72,15 +72,19 @@
 }
 
 /* --- The village, anchored to the hero's own ground ---------------------
-   Darker than before: it is ink drawing on paper, not a watermark. It sits
-   behind the hero's text plate, so blades never cross glyphs.              */
+   Ink drawing on paper, not a watermark. It sits behind the hero's text
+   plate, scaled to stand up into the hero's right-hand white space: the
+   settlement occupies the sky beside the heading, the note rests on its
+   foreground. --scene-w / --scene-b on .hero are shared by everything
+   that walks on its ground line (dog, farmer, cyclist, cart, ridge).    */
+.hero { --scene-w: clamp(300px, 46vw, 660px); --scene-b: 20px; }
 .hero-grid { position: relative; z-index: 1; }
 .amb-scene {
   position: absolute;
   z-index: 0;
-  right: max(1.2vw, 10px);
-  bottom: 10px;
-  width: clamp(180px, 30vw, 460px);
+  right: 0;
+  bottom: var(--scene-b);
+  width: var(--scene-w);
   color: var(--text-secondary);
   opacity: 0.62;
   pointer-events: none;
@@ -271,7 +275,7 @@
 .amb-dog {
   position: absolute;
   left: 0;
-  bottom: 24px;
+  bottom: calc(var(--scene-b, 16px) + 0.03 * var(--scene-w, 560px));
   z-index: 0;
   width: 40px;
   color: var(--text-secondary);
@@ -736,10 +740,11 @@
 
 /* --- Small screens: fewer creatures, same world ---------------------------- */
 @media (max-width: 700px) {
-  .amb-scene { width: 190px; bottom: 6px; }
+  .hero { --scene-w: 216px; --scene-b: 6px; }
+  .amb-scene { opacity: 0.5; }
   .amb-bird--b { display: none; }
   .amb-dust i:nth-child(n + 9) { display: none; }
-  .amb-dog { width: 34px; bottom: 16px; animation-delay: 2s; }
+  .amb-dog { width: 34px; animation-delay: 2s; }
   .wonders-strip { display: none; }
   .lens-snitch { display: none; }
   .wm-shooting, .wm-dipper { display: none; }
