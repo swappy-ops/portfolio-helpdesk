@@ -1,5 +1,5 @@
 /* ============================================================
-   ARCHIVE LANGUAGE · v0.3 — atmosphere layer
+   ARCHIVE LANGUAGE · v0.4 — atmosphere layer
    The helpdesk sits in a remote village that few visitors reach,
    and the village has become a world: wonders, myths, fandoms, a
    city at night. Everything here is decoration-only — aria-hidden,
@@ -77,7 +77,7 @@
   z-index: 0;
   right: max(1.2vw, 10px);
   bottom: 10px;
-  width: clamp(170px, 26vw, 360px);
+  width: clamp(180px, 30vw, 460px);
   color: var(--text-secondary);
   opacity: 0.62;
   pointer-events: none;

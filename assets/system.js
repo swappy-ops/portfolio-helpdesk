@@ -1,4 +1,4 @@
-/* ARCHIVE LANGUAGE · v0.2 — system behaviour
+/* ARCHIVE LANGUAGE · v0.4 — system behaviour
    One interaction: the header records the current vantage point as you
    move through the file. Pure enhancement — the page is complete without
    it, and no motion is introduced that CSS doesn't gate behind

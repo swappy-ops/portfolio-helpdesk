@@ -1,5 +1,5 @@
 /* ============================================================
-   ARCHIVE LANGUAGE · v0.2 — page composition layer
+   ARCHIVE LANGUAGE · v0.4 — page composition layer
    Helpdesk implementation. Sections share tokens and components
    but each gets its own composition — no repeated layouts.
    Perspective variation in the entry grid is deliberate:

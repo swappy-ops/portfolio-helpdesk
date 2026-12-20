@@ -1,0 +1,647 @@
+/* ============================================================
+   ARCHIVE LANGUAGE · v0.4 — world layer
+   The settlement grows past one illustration: depth bands in the
+   hero (ridge behind, village on the ground line, street in front
+   of it), the city rebuilt denser and darker, the myth plate
+   extended with Styx, Olympus weather, Icarus, a portal and a
+   spider. geography first, references second.
+
+   This file carries GEOMETRY AND MOTION ONLY. Behaviour schedules
+   (which event fires when, whether it may fire at all) live in
+   environment.js. Everything here rests safely at its start state.
+
+   Motion families added over ambient.css's eighteen:
+     mechanical   beacon · ring-swing · hinge · crane-slew · signal-cycle
+                  train-run · drip
+     organic      roll (Sisyphus, up slow / down in a hurry)
+                  glow-lit · storm-flash · sail-drift
+     animal       walk-gait · pedal · cart-clip · flap-carry (owl)
+                  fall-slow (Icarus) · peek (cat) · dangle (spider)
+                  perch-land (card bird) · scurry (mouse) · ped-stride
+     urban        traffic-run · headlight beam · neon-buzz · beacon-blink
+                  streak (speed force, one second, then nobody saw it)
+     atmospheric  shadow-pass (a cloud reading over a panel)
+                  page-tumble (a loose sheet in the foreground)
+     interface    notice-swap (the board changes on its own schedule)
+   ============================================================ */
+
+/* --- S.01 · depth bands -----------------------------------------------------
+   The ridge is behind the village; the street people walk in front of it.
+   All three are anchored inside the hero's own ground.                     */
+.amb-ridge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 30px;
+  z-index: 0;
+  height: clamp(112px, 13vw, 168px);
+  width: 100%;
+  color: var(--structure);
+  opacity: 0.48;
+  pointer-events: none;
+}
+.rd-hill { stroke-width: 1; }
+.rd-hill--far { opacity: 0.55; }
+.rd-water { stroke-width: 1; opacity: 0.7; }
+
+/* the sail, forgetting it is in a hurry — drift, longer than everything */
+.rd-sail { animation: amb-sail 64s var(--ease-sine) infinite alternate; }
+@keyframes amb-sail { to { transform: translate(26px, -1.5px); } }
+
+/* the lighthouse: two sweeps of the beam per turn — beacon */
+.rd-beam {
+  transform-box: view-box;
+  transform-origin: 111px 76px;
+  fill: var(--signal);
+  stroke: none;
+  opacity: 0;
+  animation: amb-beacon 7.2s linear infinite;
+}
+@keyframes amb-beacon {
+  0%   { transform: rotate(-6deg); opacity: 0; }
+  4%   { opacity: 0.5; }
+  13%  { transform: rotate(16deg); opacity: 0; }
+  62%  { transform: rotate(16deg) scaleX(-1); opacity: 0; }
+  66%  { opacity: 0.34; }
+  75%  { transform: rotate(-6deg) scaleX(-1); opacity: 0; }
+  100% { transform: rotate(-6deg); opacity: 0; }
+}
+.rd-lamp { fill: var(--signal); stroke: none; animation: amb-lamp 7.2s linear infinite; }
+
+/* the 09:40 to nowhere — train-run, fired by environment.js */
+.rd-train {
+  transform-box: view-box;
+  transform: translate(980px, 0);
+  opacity: 0;
+}
+.rd-train.run { animation: amb-train 23s linear both; }
+@keyframes amb-train {
+  0%   { transform: translate(980px, 0);  opacity: 0.85; }
+  2%   { opacity: 0.85; }
+  96%  { opacity: 0.85; }
+  100% { transform: translate(-150px, 0); opacity: 0.85; }
+}
+.rd-train .rd-smoke { opacity: 0; transform-box: fill-box; animation: amb-smoke 6s linear infinite; }
+.rd-train .rd-smoke--2 { animation-duration: 7.4s; animation-delay: -2.6s; }
+
+/* Mount Olympus, weathering — storm-flash, fired by environment.js */
+.rd-cloud { animation: amb-breathe 9s var(--ease-sine) infinite alternate; }
+.rd-bolt {
+  stroke-dasharray: 96;
+  stroke-dashoffset: 96;
+  opacity: 0;
+}
+.rd-olympus.flash .rd-bolt { animation: amb-storm 2.4s linear both; }
+.rd-olympus.flash .rd-cloud { animation: amb-storm-cloud 2.4s linear both; }
+@keyframes amb-storm {
+  0%   { stroke-dashoffset: 96; opacity: 0; }
+  24%  { stroke-dashoffset: 96; opacity: 0; }
+  46%  { stroke-dashoffset: 0;  opacity: 0.95; }
+  52%  { opacity: 0.15; }
+  58%  { opacity: 0.8; }
+  74%  { opacity: 0; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes amb-storm-cloud {
+  0%, 20% { opacity: 0.7; }
+  46% { opacity: 1; }
+  58% { opacity: 0.7; }
+  100% { opacity: 0.7; }
+}
+
+/* Sisyphus, on the hill behind the village — roll: all day, every day */
+.rd-boulder {
+  transform-box: view-box;
+  transform-origin: 779px 120px;
+  animation: amb-roll 26s var(--ease-sine) infinite;
+}
+@keyframes amb-roll {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  55%  { transform: translate(28px, -19px) rotate(430deg); }
+  58%  { transform: translate(27px, -18px) rotate(450deg); }
+  72%  { transform: translate(1px, -1px) rotate(-210deg); animation-timing-function: var(--ease-sine); }
+  78%  { transform: translate(6px, -4px) rotate(-300deg); }
+  86%, 100% { transform: translate(0, 0) rotate(-324deg); }
+}
+
+/* --- the village proper: new residents -------------------------------------- */
+/* a cottage replaces the old fence line; the fence moves to the yard */
+.wm-winlit {
+  fill: currentColor;
+  stroke: none;
+  opacity: 0.18;
+}
+.wm-winlit.lit { animation: amb-glowlit 5.4s var(--ease-structural) both; }
+@keyframes amb-glowlit {
+  0%   { fill: var(--structure); opacity: 0.18; }
+  9%   { fill: var(--signal); opacity: 0.85; }
+  11%  { opacity: 0.4; }
+  13%  { opacity: 0.9; }
+  78%  { fill: var(--signal); opacity: 0.9; }
+  86%  { opacity: 0.3; }
+  100% { fill: var(--structure); opacity: 0.18; }
+}
+
+/* the church bell, rung by nobody you can see — ring-swing */
+.wm-bell {
+  transform-box: view-box;
+  transform-origin: 71px 110px;
+}
+.wm-bell.ring { animation: amb-ring 3.6s var(--ease-sine) both; }
+@keyframes amb-ring {
+  0%   { transform: rotate(0); }
+  12%  { transform: rotate(-19deg); }
+  30%  { transform: rotate(15deg); }
+  48%  { transform: rotate(-9deg); }
+  66%  { transform: rotate(5deg); }
+  84%  { transform: rotate(-2deg); }
+  100% { transform: rotate(0); }
+}
+
+/* the desk's door — hinge: opens a hand-width, thinks about it, closes */
+.wm-door {
+  transform-box: view-box;
+  transform-origin: 262px 156px;
+}
+.wm-door.open { animation: amb-hinge 5.2s var(--ease-structural) both; }
+@keyframes amb-hinge {
+  0%, 100% { transform: scaleX(1); }
+  14%  { transform: scaleX(0.3); }
+  22%  { transform: scaleX(0.38); }
+  72%  { transform: scaleX(0.3); }
+  90%  { transform: scaleX(1.04); }
+}
+
+/* the cat, occasionally — peek */
+.wm-cat { opacity: 0; }
+.wm-cat.show { animation: amb-peek 10s ease-in-out both; }
+.wm-cat .tail {
+  transform-box: view-box;
+  transform-origin: 344px 128.5px;
+}
+.wm-cat.show .tail { animation: amb-tail 2.1s var(--ease-sine) 1.4s 3 alternate; }
+@keyframes amb-peek {
+  0%, 8%   { opacity: 0; }
+  16%  { opacity: 0.85; }
+  84%  { opacity: 0.85; }
+  96%, 100% { opacity: 0; }
+}
+@keyframes amb-tail { from { transform: rotate(-16deg); } to { transform: rotate(14deg); } }
+
+/* the market awning lifts a little more than the flag does */
+.wm-awning {
+  transform-box: view-box;
+  transform-origin: 365px 147px;
+  animation: amb-awn 4.8s var(--ease-sine) infinite alternate;
+}
+@keyframes amb-awn { from { transform: rotate(0) scaleY(1); } to { transform: rotate(1.6deg) scaleY(1.06); } }
+
+/* a fourth chimney clock, slower than the desk's three */
+.wm-smoke--4 { animation-duration: 15s; animation-delay: -9.5s; }
+
+/* the noticeboard: one paper lit at a time, changed by environment.js */
+.nb-paper { fill: currentColor; stroke: none; opacity: 0.2; transition: opacity var(--motion-base) linear; }
+.nb-paper.on { opacity: 0.85; }
+.nb-post, .nb-frame { stroke-width: 1; }
+
+/* the crossing lamp — double blink, then patience */
+.wm-xlamp {
+  fill: var(--signal);
+  stroke: none;
+  animation: amb-xlamp 4.4s steps(1) infinite;
+}
+@keyframes amb-xlamp {
+  0%, 4%   { opacity: 0.9; }
+  5%, 9%   { opacity: 0.08; }
+  10%, 14% { opacity: 0.9; }
+  15%, 100% { opacity: 0.08; }
+}
+
+/* the water tower sweats — drip */
+.wm-drip {
+  fill: currentColor;
+  stroke: none;
+  transform-box: fill-box;
+  animation: amb-drip 6.8s var(--ease-fall) infinite;
+}
+@keyframes amb-drip {
+  0%, 80% { transform: translateY(0); opacity: 0; }
+  84% { opacity: 0.8; }
+  100% { transform: translateY(8px); opacity: 0; }
+}
+
+/* --- the street: people in front of the village ----------------------------
+   Same horizon discipline as the dog: anchored in the hero, never fixed.   */
+.st-farmer, .st-cycle, .st-cart {
+  position: absolute;
+  left: 0;
+  z-index: 0;
+  color: var(--text-secondary);
+  opacity: 0;
+  pointer-events: none;
+}
+.st-farmer { bottom: 22px; width: 24px; animation: amb-walk-across 268s linear 26s infinite; }
+.st-cycle  { bottom: 20px; width: 30px; animation: amb-ride-across 176s linear 61s infinite; }
+.st-cart   { bottom: 22px; width: 36px; animation: amb-cart-across 383s linear 120s infinite; }
+@keyframes amb-walk-across {
+  0%   { transform: translateX(-8vw);  opacity: 0; }
+  1.5% { opacity: 0.6; }
+  10%  { transform: translateX(102vw); opacity: 0.6; }
+  10.5% { opacity: 0; }
+  100% { transform: translateX(102vw); opacity: 0; }
+}
+@keyframes amb-ride-across {
+  0%   { transform: translateX(106vw); opacity: 0; }
+  2%   { opacity: 0.65; }
+  12%  { transform: translateX(-10vw); opacity: 0.65; }
+  12.6% { opacity: 0; }
+  100% { transform: translateX(-10vw); opacity: 0; }
+}
+@keyframes amb-cart-across {
+  0%   { transform: translateX(-10vw); opacity: 0; }
+  1%   { opacity: 0.5; }
+  11%  { transform: translateX(104vw); opacity: 0.5; }
+  11.8% { opacity: 0; }
+  100% { transform: translateX(104vw); opacity: 0; }
+}
+/* the gaits, each its own tempo: walk 1.05s, pedal 0.42s, cart clip 1.6s */
+.st-farmer .lg-a, .st-farmer .lg-b { transform-box: view-box; transform-origin: 10px 14px; }
+.st-cycle .wheel { transform-box: view-box; transform-origin: 7px 14px; }
+.st-cycle .wheel--b { transform-origin: 23px 14px; }
+.st-cart .wheel { transform-box: view-box; }
+.st-cart .wheel--a { transform-origin: 13px 16px; }
+.st-cart .wheel--b { transform-origin: 23px 16px; }
+.st-farmer .lg-a { animation: farmer-a 1.05s var(--ease-sine) infinite alternate; }
+.st-farmer .lg-b { animation: farmer-b 1.05s var(--ease-sine) infinite alternate; }
+.st-farmer svg   { animation: farmer-bob 0.53s var(--ease-sine) infinite alternate; }
+@keyframes farmer-a { from { transform: rotate(-20deg); } to { transform: rotate(22deg); } }
+@keyframes farmer-b { from { transform: rotate(22deg); } to { transform: rotate(-20deg); } }
+@keyframes farmer-bob { from { transform: translateY(0); } to { transform: translateY(-1px); } }
+.st-cycle .wheel { animation: amb-turn 0.42s linear infinite; }
+.st-cycle .wheel--b { animation-duration: 0.42s; }
+.st-cycle svg { animation: cycle-lean 4.2s var(--ease-sine) infinite alternate; }
+@keyframes cycle-lean { from { transform: rotate(-1deg); } to { transform: rotate(1.2deg); } }
+.st-cart .wheel { animation: amb-turn 2.3s linear infinite; }
+.st-cart svg { animation: cart-clip 1.6s var(--ease-sine) infinite alternate; }
+@keyframes cart-clip { from { transform: translateY(0) rotate(0); } to { transform: translateY(-1.2px) rotate(-1deg); } }
+.st-cart .cargo { animation: cart-clip 1.6s var(--ease-sine) -0.24s infinite alternate; }
+
+/* the wire extends; a third bird joins the queue */
+.wm-perch--c { animation-delay: -6.7s; }
+
+/* two friezes now, two eras, two directions */
+.wonders-rows { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+.wonders-row { display: flex; align-items: center; gap: var(--space-4); }
+.wonders-cap { width: 130px; }
+.wonders-track--ancient { animation-duration: 128s; }
+.wonders-track--modern { animation: amb-march-rev 96s linear infinite; }
+/* the Alexandria beacon, the only ancient wonder still standing duty */
+.wl-flash { animation: amb-wl 5.6s steps(1) infinite; }
+@keyframes amb-wl {
+  0%, 4%    { opacity: 1; }
+  5%, 9%    { opacity: 0.12; }
+  10%, 14%  { opacity: 1; }
+  15%, 100% { opacity: 0.12; }
+}
+
+/* --- S.02 · the plate, extended ------------------------------------------- */
+/* the Styx, with its ferrymaker — march at death's pace, once a while */
+.wm-charon { opacity: 0; animation: amb-ferry 170s linear infinite; }
+.wm-charon .boat {
+  transform-box: view-box;
+  transform-origin: 68px 202px;
+  animation: amb-ferry-rock 5.6s var(--ease-sine) infinite alternate;
+}
+@keyframes amb-ferry {
+  0%   { transform: translate(0, 0);       opacity: 0; }
+  30%  { transform: translate(30px, 0);    opacity: 0; }
+  32%  { opacity: 0.8; }
+  58%  { opacity: 0.8; }
+  60%  { transform: translate(240px, 1px); opacity: 0; }
+  100% { transform: translate(240px, 1px); opacity: 0; }
+}
+@keyframes amb-ferry-rock { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+
+/* Icarus, passing through, falling the whole way — fall-slow */
+.wm-icarus { opacity: 0; animation: amb-icarus 230s linear infinite; }
+@keyframes amb-icarus {
+  0%, 33%  { transform: translate(50px, -18px) rotate(6deg); opacity: 0; }
+  35%  { opacity: 0.75; }
+  46%  { transform: translate(280px, 130px) rotate(24deg); opacity: 0.75; }
+  52%  { transform: translate(420px, 236px) rotate(40deg); opacity: 0; }
+  100% { transform: translate(420px, 236px) rotate(40deg); opacity: 0; }
+}
+.wm-icarus .wing {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: amb-flutter 0.21s ease-in-out infinite alternate;
+}
+
+/* the sanctum door opens on nothing — dissipate */
+.wm-portal {
+  transform-box: view-box;
+  transform-origin: 452px 96px;
+  opacity: 0;
+  animation: amb-portal 96s linear infinite;
+}
+@keyframes amb-portal {
+  0%, 86% { transform: rotate(0) scale(0.15);   opacity: 0; }
+  89% { transform: rotate(40deg) scale(1);  opacity: 0.85; }
+  94% { transform: rotate(210deg) scale(1); opacity: 0.85; }
+  97% { transform: rotate(280deg) scale(1.35); opacity: 0; }
+  100% { transform: rotate(280deg) scale(1.35); opacity: 0; }
+}
+.wm-portal .spark { fill: var(--signal); stroke: none; }
+
+/* the spider under the eave of the sky — dangle */
+.wm-spider { opacity: 0; animation: amb-dangle 130s linear infinite; }
+@keyframes amb-dangle {
+  0%, 52% { transform: translate(0, 0);     opacity: 0; }
+  55% { opacity: 0.8; }
+  63% { transform: translate(-3px, 42px); opacity: 0.8; }
+  70% { transform: translate(-2px, 38px); opacity: 0.8; }
+  80% { transform: translate(0, 0);       opacity: 0.8; }
+  83% { opacity: 0; }
+  100% { transform: translate(0, 0); opacity: 0; }
+}
+.wm-web { opacity: 0.4; }
+.wm-mjolnir { opacity: 0.45; }
+
+/* --- S.03 · the cards get visitors ----------------------------------------- */
+.ways { position: relative; overflow: hidden; }
+/* one cloud, reading the panels on its way past — shadow-pass */
+.ways-shadow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 34%;
+  background: linear-gradient(97deg, transparent, rgba(30, 24, 16, 0.05) 45%, rgba(30, 24, 16, 0.05) 55%, transparent);
+  transform: translateX(-140%);
+  animation: amb-shadowpass 84s linear 20s infinite;
+  pointer-events: none;
+}
+@keyframes amb-shadowpass { to { transform: translateX(380%); } }
+
+/* the bird that lands on a random card — perch-land, moved by environment.js */
+.fly-bird {
+  position: absolute;
+  width: 15px;
+  color: var(--text-secondary);
+  opacity: 0;
+  pointer-events: none;
+}
+.fly-bird.perch { animation: amb-land 7.4s var(--ease-sine) both; }
+@keyframes amb-land {
+  0%   { transform: translate(0, -34px) scale(0.9); opacity: 0; }
+  8%   { transform: translate(0, -8px) scale(1);    opacity: 0.85; }
+  12%  { transform: translate(0, 0); }
+  16%  { transform: translate(0, 2px); }
+  22%, 78% { transform: translate(0, 0); opacity: 0.85; }
+  84%  { transform: translate(4px, -18px); opacity: 0.85; }
+  92%, 100% { transform: translate(14px, -44px); opacity: 0; }
+}
+.fly-bird .wing {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: amb-flutter 0.3s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+.fly-bird.perch .wing { animation-play-state: running; }
+.fly-bird.perch { /* wings fold while sitting */ }
+.fly-bird.perch .wing { animation-duration: 0.3s; }
+
+/* the terminal mouse — scurry, twice a season */
+.term-mouse {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  width: 12px;
+  color: var(--structure);
+  opacity: 0;
+  pointer-events: none;
+  animation: amb-scurry 210s linear 44s infinite;
+}
+@keyframes amb-scurry {
+  0%, 40%  { transform: translateX(0);      opacity: 0; }
+  41%  { opacity: 0.8; }
+  44%  { transform: translateX(-56px) translateY(-2px); }
+  46%  { transform: translateX(-40px); }
+  49%  { transform: translateX(-96px); }
+  51%  { opacity: 0; transform: translateX(-110px); }
+  100% { opacity: 0; transform: translateX(-110px); }
+}
+
+/* --- S.04 · the owl post ----------------------------------------------------- */
+.lens-owl {
+  position: absolute;
+  left: 0;
+  top: 34%;
+  width: 26px;
+  color: var(--text-secondary);
+  opacity: 0;
+  pointer-events: none;
+  animation: amb-owl 190s linear 24s infinite;
+}
+@keyframes amb-owl {
+  0%, 3%  { transform: translate(-6vw, 12px);  opacity: 0; }
+  5%   { opacity: 0.7; }
+  9%   { transform: translate(40vw, -14px); opacity: 0.7; }
+  14%  { transform: translate(106vw, 18px); opacity: 0.7; }
+  15%  { opacity: 0; }
+  100% { transform: translate(106vw, 18px); opacity: 0; }
+}
+.lens-owl .wing {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: amb-owl-flap 0.62s var(--ease-sine) infinite alternate;
+}
+@keyframes amb-owl-flap { from { transform: scaleY(1) scaleX(1); } to { transform: scaleY(0.5) scaleX(1.12); } }
+.lens-owl svg { animation: amb-bob 2.4s var(--ease-sine) infinite alternate; }
+
+/* --- S.07 · the city, rebuilt denser and darker ---------------------------- */
+.exit-skyline { height: 148px; }
+.exit-inner { position: relative; padding-top: max(clamp(112px, 12vw, 156px), 176px); }
+
+.city-far { opacity: 0.3; }
+.city-near { color: var(--structure); }
+.city-near .tower {
+  fill: var(--surface);
+  stroke: var(--structure);
+}
+.city-near .win { fill: var(--structure); stroke: none; opacity: 0.55; }
+@keyframes amb-win {
+  0%, 55% { opacity: 0.55; }
+  56%, 60% { opacity: 0.08; }
+  61%, 100% { opacity: 0.55; }
+}
+.city-near .road { stroke-width: 1; opacity: 0.5; }
+
+/* aviation beacons, out of step — beacon-blink */
+.cy-beacon { fill: var(--signal); stroke: none; animation: amb-bcn 3.7s steps(1) infinite; }
+.cy-beacon--b { animation-duration: 5.3s; animation-delay: -2.2s; }
+@keyframes amb-bcn {
+  0%, 6%  { opacity: 0.95; }
+  7%, 46% { opacity: 0.08; }
+  47%, 52% { opacity: 0.95; }
+  53%, 100% { opacity: 0.08; }
+}
+
+/* the crane slews two degrees an hour — crane-slew */
+.cy-crane {
+  transform-box: view-box;
+  transform-origin: 237px 66px;
+  animation: amb-crane 74s var(--ease-sine) infinite alternate;
+}
+@keyframes amb-crane { from { transform: rotate(-3deg); } to { transform: rotate(4deg); } }
+
+/* the intersection keeps its own time — signal-cycle */
+.cy-tl circle { fill: var(--structure); opacity: 0.16; animation: amb-sig 16s steps(1) infinite; }
+.cy-tl .a { animation-delay: -5.33s; }
+.cy-tl .b { animation-delay: -10.66s; }
+@keyframes amb-sig { 0%, 30% { opacity: 0.95; } 31%, 100% { opacity: 0.16; } }
+
+/* one car, later than it should be — traffic-run */
+.cy-car { opacity: 0; animation: amb-traffic 58s linear infinite; }
+@keyframes amb-traffic {
+  0%, 62% { transform: translateX(-40px); opacity: 0; }
+  63% { opacity: 0.9; }
+  88% { opacity: 0.9; }
+  90% { transform: translateX(1250px); opacity: 0; }
+  100% { transform: translateX(1250px); opacity: 0; }
+}
+.cy-car .beam { fill: var(--signal); stroke: none; opacity: 0.16; }
+.cy-car .head { fill: var(--signal); stroke: none; }
+
+/* a pedestrian who means it — ped-stride */
+.cy-ped { opacity: 0; animation: amb-ped 118s linear -30s infinite; }
+@keyframes amb-ped {
+  0%, 30% { transform: translateX(60px); opacity: 0; }
+  31% { opacity: 0.8; }
+  58% { opacity: 0.8; }
+  60% { transform: translateX(1140px); opacity: 0; }
+  100% { transform: translateX(1140px); opacity: 0; }
+}
+.cy-ped .leg-a, .cy-ped .leg-b { transform-box: view-box; transform-origin: 0px 140px; }
+.cy-ped .leg-a { animation: farmer-a 0.9s var(--ease-sine) infinite alternate; }
+.cy-ped .leg-b { animation: farmer-b 0.9s var(--ease-sine) infinite alternate; }
+
+/* the sign that has worked since 1984 — neon-buzz */
+.cy-neon { stroke: var(--signal); fill: none; opacity: 0; animation: amb-neon 12s steps(1) infinite; }
+@keyframes amb-neon {
+  0%, 18% { opacity: 0; }
+  19%  { opacity: 0.7; }
+  20%  { opacity: 0; }
+  22%  { opacity: 0.7; }
+  23%  { opacity: 0.15; }
+  24%, 64% { opacity: 0.7; }
+  65%, 70% { opacity: 0; }
+  71%, 96% { opacity: 0.7; }
+  97%, 100% { opacity: 0; }
+}
+.cy-neon-glyph { stroke: var(--signal); fill: none; opacity: 0; animation: amb-neon 12s steps(1) 0.06s infinite; }
+
+/* the thing that was there for one second — streak */
+.cy-streak { stroke: var(--signal); stroke-width: 1.6; opacity: 0; transform-box: view-box; transform-origin: 300px 141px; animation: amb-streak 137s linear infinite; }
+@keyframes amb-streak {
+  0%, 92% { transform: scaleX(0);    opacity: 0; }
+  93% { transform: scaleX(0.4); opacity: 0.85; }
+  94.2% { transform: scaleX(1);   opacity: 0.85; }
+  95.4% { transform: scaleX(1);   opacity: 0; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+/* the industrial two, their own smoke clock */
+.cy-smoke { opacity: 0; transform-box: fill-box; animation: amb-smoke 14s linear infinite; }
+.cy-smoke--2 { animation-duration: 17s; animation-delay: -6s; }
+/* the cat in the window, who does not move, and you saw it — quiet */
+.cy-cat { fill: var(--graphite); stroke: none; }
+
+/* --- the foreground: things in front of everything -------------------------- */
+.amb-highbird {
+  position: absolute;
+  left: 0;
+  top: 7%;
+  width: 26px;
+  color: var(--graphite);
+  opacity: 0;
+  animation: amb-high 214s linear 34s infinite;
+}
+.amb-highbird svg { animation: amb-flap 1.7s ease-in-out infinite alternate; }
+@keyframes amb-high {
+  0%   { transform: translate(-8vw, 3vh) scale(1);   opacity: 0; }
+  3%   { opacity: 0.5; }
+  9%   { transform: translate(52vw, -2vh) scale(1.1); opacity: 0.5; }
+  13%  { transform: translate(80vw, 4vh) scale(0.95); opacity: 0.4; }
+  14.4% { transform: translate(90vw, 2vh); opacity: 0; }
+  100% { transform: translate(90vw, 2vh); opacity: 0; }
+}
+
+/* a page came loose from the file — page-tumble */
+.amb-page {
+  position: absolute;
+  top: 0;
+  left: 78%;
+  width: 11px;
+  height: 14px;
+  border: 1px solid var(--structure);
+  background: var(--mineral);
+  opacity: 0;
+  transform-origin: center;
+  animation: amb-paper 176s linear 66s infinite;
+}
+.amb-page::after { content: ""; position: absolute; top: 0; right: 0; border: 3px solid transparent; border-top-color: var(--chalk); border-right-color: var(--chalk); }
+@keyframes amb-paper {
+  0%, 64% { transform: translate(0, -4vh) rotate(0); opacity: 0; }
+  65% { opacity: 0.7; }
+  69% { transform: translate(-16vw, 34vh) rotate(160deg); opacity: 0.7; }
+  72% { transform: translate(-9vw, 58vh) rotate(290deg); }
+  76% { transform: translate(-22vw, 104vh) rotate(520deg); opacity: 0; }
+  100% { transform: translate(-22vw, 104vh) rotate(520deg); opacity: 0; }
+}
+
+/* --- the ambience switch (footer) ------------------------------------------- */
+.amb-sound {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: none;
+  border: 1px solid var(--rule-hairline);
+  padding: 5px 10px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-label);
+  cursor: pointer;
+  border-radius: var(--radius);
+  transition: color var(--motion-fast) var(--ease-structural),
+              border-color var(--motion-fast) var(--ease-structural);
+}
+.amb-sound:hover { color: var(--text-primary); border-color: var(--rule-strong); }
+.amb-sound i { width: 5px; height: 5px; background: var(--rule-hairline); flex: none; }
+.amb-sound[aria-pressed="true"] { color: var(--text-primary); border-color: var(--signal); }
+.amb-sound[aria-pressed="true"] i { background: var(--signal); animation: amb-cursor 2.4s steps(1) infinite; }
+
+/* --- the visitor rule: the world idles when nobody's region is up ------------ */
+html:not(.world-live) .amb-dog,
+html:not(.world-live) .amb-flock,
+html:not(.world-live) .amb-bird,
+html:not(.world-live) .st-farmer,
+html:not(.world-live) .st-cycle,
+html:not(.world-live) .st-cart,
+html:not(.world-live) .rd-sail,
+html:not(.world-live) .rd-boulder { animation-play-state: paused; }
+
+/* --- small screens: thinner world, same rules -------------------------------- */
+@media (max-width: 700px) {
+  .amb-ridge { opacity: 0.3; height: 96px; bottom: 26px; }
+  .rd-sail, .wm-icarus, .wm-portal, .wm-charon { display: none; }
+  .st-farmer, .st-cart { display: none; }
+  .st-cycle { width: 24px; }
+  .fly-bird, .amb-page { display: none; }
+  .lens-owl { display: none; }
+  .city-far { display: none; }
+  .cy-ped, .cy-car { display: none; }
+  .exit-skyline { height: 118px; }
+  .exit-inner { padding-top: max(clamp(96px, 10vw, 120px), 138px); }
+}

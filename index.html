@@ -9,11 +9,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/tokens.css?v=5">
-  <link rel="stylesheet" href="assets/base.css?v=5">
-  <link rel="stylesheet" href="assets/components.css?v=5">
-  <link rel="stylesheet" href="assets/helpdesk.css?v=5">
-  <link rel="stylesheet" href="assets/ambient.css?v=5">
+  <link rel="stylesheet" href="assets/tokens.css?v=6">
+  <link rel="stylesheet" href="assets/base.css?v=6">
+  <link rel="stylesheet" href="assets/components.css?v=6">
+  <link rel="stylesheet" href="assets/helpdesk.css?v=6">
+  <link rel="stylesheet" href="assets/ambient.css?v=6">
+  <link rel="stylesheet" href="assets/world.css?v=6">
 </head>
 <body>
   <!-- Atmosphere layer: the desk sits somewhere remote. Everything here is
@@ -52,6 +53,12 @@
       <i style="--x:24%;--y:56%;--dx:30px;--dy:-26px;--dur:56s;--del:-47s;--o:.18"></i>
       <i style="--x:73%;--y:66%;--dx:-36px;--dy:32px;--dur:41s;--del:-24s;--o:.18"></i>
     </div>
+
+    <!-- foreground, in front of everything: one high bird, one loose page -->
+    <span class="amb-highbird">
+      <svg viewBox="0 0 16 6" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 4.5 Q4.5 0.5 8 4.5 Q11.5 0.5 15 4.5"></path></svg>
+    </span>
+    <span class="amb-page" aria-hidden="true"></span>
   </div>
 
   <a class="skip-link" href="#main">Skip to content</a>
@@ -91,26 +98,69 @@
 
       <!-- The village: part of the landscape now, not of the light — it
            travels with the hero instead of hiding behind passing panels. -->
-      <!-- The village: a windmill, a church, a well, sheep, hay, a tree
-           dropping leaves, a hut whose chimney smokes and whose flag lifts,
-           a lantern with a moth around it, a pole with perched birds. -->
-      <svg class="amb-scene" viewBox="0 0 320 168" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <!-- Depth band 1 · the ridge: hills, a cove with a sail, the lighthouse,
+           a distant settlement, the railway, Olympus weathering, Sisyphus. -->
+      <svg class="amb-ridge" viewBox="0 0 900 140" preserveAspectRatio="xMidYMax slice" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path class="rd-hill rd-hill--far" d="M-10 112 Q110 84 240 106 T470 98 T700 108 T910 96"></path>
+        <path class="rd-hill" d="M-10 126 Q140 104 300 122 T560 116 T910 126"></path>
+        <!-- the cove, and the one boat it keeps -->
+        <path class="rd-water" d="M18 132 Q48 129 78 132 T150 132"></path>
+        <g class="rd-sail">
+          <path d="M58 131 H82 L78 135 H62 Z"></path>
+          <path d="M70 131 V118 M70 118 L82 129 H70 Z"></path>
+        </g>
+        <!-- the lighthouse, still watching nothing in particular -->
+        <path d="M96 128 Q108 120 122 128"></path>
+        <path d="M106 128 L108 82 H114 L116 128 M105 82 H117"></path>
+        <circle class="rd-lamp" cx="111" cy="78" r="2" fill="currentColor" stroke="none"></circle>
+        <path class="rd-beam" d="M111 76 L152 63 L152 89 Z" stroke="none"></path>
+        <!-- a settlement so far away it is only a rumour of rooftops -->
+        <path d="M350 120 V112 H364 V120 M350 112 L357 106 L364 112 M368 120 V114 H378 V120 M368 114 L373 109 L378 114 M382 120 V104 L385 97 L388 104 V120"></path>
+        <!-- the railway along the far ground; the 09:40 passes when it feels like it -->
+        <path d="M470 120 H908" stroke-dasharray="5 3" opacity="0.65"></path>
+        <g class="rd-train">
+          <path d="M0 118 V106 H26 V118 M6 106 V100 H16 V106 M18 108 H24 V113 H18 Z M30 118 V109 H50 V118 M54 118 V109 H74 V118 M78 118 V110 H90 V118 M28 113 H30 M52 113 H54 M76 113 H78"></path>
+          <circle class="rd-smoke" cx="11" cy="96" r="2.2"></circle>
+          <circle class="rd-smoke rd-smoke--2" cx="11" cy="96" r="1.7"></circle>
+        </g>
+        <!-- Olympus, weathering -->
+        <g class="rd-olympus">
+          <path d="M620 112 L672 40 L724 112 M688 112 L712 70 L736 112"></path>
+          <path class="rd-cloud" d="M650 54 Q664 48 678 54 Q688 50 696 56"></path>
+          <path class="rd-bolt" d="M668 62 L676 62 L670 74 L679 74 L664 92 L670 78 L661 78 Z"></path>
+        </g>
+        <!-- Sisyphus's hill, on the village's own skyline, because of course -->
+        <path d="M766 126 Q798 100 830 126"></path>
+        <path d="M781 121 L784 114 L787 121 M784 114 L782 111" stroke-width="1"></path>
+        <circle class="rd-boulder" cx="779" cy="120" r="4"></circle>
+      </svg>
+
+      <!-- Depth band 2 · the village: windmill, church with a bell, cottages,
+           a barn with a cat on the silo, a well, a market stall, the desk hut,
+           a noticeboard nobody reads, a level crossing, sheep, hay, wires. -->
+      <svg class="amb-scene" viewBox="0 0 400 168" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <!-- ground -->
-        <path d="M2 156 H318"></path>
-        <!-- water tank on legs -->
+        <path d="M2 156 H398"></path>
+        <!-- water tank on legs, sweating -->
         <path d="M12 118 H30 V126 H12 Z"></path>
-        <path d="M16 156 V126 M27 156 V126"></path>
-        <!-- fence -->
-        <path d="M36 156 V149 M44 156 V149 M52 156 V149 M34 151 H54"></path>
-        <!-- church -->
+        <path d="M16 156 V126 M27 156 V126 M21 126 V129"></path>
+        <circle class="wm-drip" cx="21" cy="130" r="0.9"></circle>
+        <!-- the first cottage: chimney, lit window, the cat's usual rooftop -->
+        <path d="M36 156 V141 H50 V156 M33 141 L43 132 L53 141 M48 138 V131 H51 V136 M44 156 V147 H48 V156"></path>
+        <circle class="wm-smoke wm-smoke--4" cx="49.5" cy="128" r="1.3"></circle>
+        <rect class="wm-winlit" x="37.5" y="144" width="4.5" height="4.5"></rect>
+        <!-- church, with a bell that rings on no posted schedule -->
         <path d="M58 156 V128 H84 V156"></path>
         <path d="M58 128 L71 108 L84 128"></path>
         <path d="M71 108 V100 M67 104 H75"></path>
         <path d="M66 156 V141 H74 V156"></path>
+        <path class="wm-bell" d="M68.5 114 Q71 108.5 73.5 114 L74.5 118 H67.5 Z"></path>
         <!-- well with a swinging bucket -->
         <path d="M88 156 V148 H104 V156"></path>
         <path d="M90 148 V138 M102 148 V138 M90 138 H102 M96 138 V142"></path>
         <rect class="wm-bucket" x="93.5" y="142" width="5" height="4"></rect>
+        <!-- the yard fence, moved out of the way of progress -->
+        <path d="M106 151 H117 M108 156 V149 M114 156 V149"></path>
         <!-- windmill -->
         <path d="M118 156 L120 70 L125 70 L127 156 Z"></path>
         <circle cx="122.5" cy="64" r="2"></circle>
@@ -148,7 +198,7 @@
         <circle class="wm-smoke wm-smoke--2" cx="266.5" cy="111" r="1.4"></circle>
         <circle class="wm-smoke wm-smoke--3" cx="266.5" cy="111" r="1.2"></circle>
         <rect class="wm-window" x="242" y="137" width="7" height="7" fill="currentColor" stroke="none"></rect>
-        <path d="M262 156 V142 H268 V156"></path>
+        <path class="wm-door" d="M262 156 V142 H268 V156"></path>
         <path d="M254 118 V102"></path>
         <path class="wm-flag" d="M254 102 Q260 104 266 102 L266 108 Q260 110 254 108 Z"></path>
         <path d="M272 140 H278"></path>
@@ -159,6 +209,7 @@
         <!-- the pole, its wire and two birds sitting on it -->
         <path d="M300 156 V120 M294 124 H306"></path>
         <path d="M276 128 Q288 136 300 122"></path>
+        <path d="M300 122 Q322 132 342 130"></path>
         <g class="wm-perch">
           <circle cx="286" cy="131.5" r="1.3" fill="currentColor" stroke="none"></circle>
           <path d="M287.5 131.5 L289.5 132.8"></path>
@@ -167,9 +218,66 @@
           <circle cx="293" cy="127.5" r="1.3" fill="currentColor" stroke="none"></circle>
           <path d="M291.6 127.5 L289.6 128.8"></path>
         </g>
+        <g class="wm-perch wm-perch--c">
+          <circle cx="322" cy="129" r="1.3" fill="currentColor" stroke="none"></circle>
+          <path d="M323.5 129 L325.5 130.3"></path>
+        </g>
+        <!-- the barn, the silo, and the cat who lives there -->
+        <path d="M320 156 V141 H336 V156 M318 141 L325 132 H331 L338 141 M326 156 V146 H330 V156"></path>
+        <rect class="wm-winlit" x="325" y="136.5" width="6" height="4"></rect>
+        <path d="M340 156 V135 Q340 129 344 129 Q348 129 348 135 V156 M340 143 H348 M340 149 H348"></path>
+        <g class="wm-cat">
+          <path d="M342 129 Q342 125.6 344.2 125.6 Q346.5 125.6 346.5 129 Z"></path>
+          <path d="M342.6 126.2 L342.1 124.6 M345.9 126.2 L346.4 124.6"></path>
+          <path class="tail" d="M346.5 128.5 Q349 127 348.5 124.5"></path>
+        </g>
+        <!-- the noticeboard: three notices, one lit, changed on its own clock -->
+        <path class="nb-post" d="M351 156 V148 M359 156 V148"></path>
+        <path class="nb-frame" d="M348 137 H362 V149 H348 Z M350 139 H360 V147 H350 Z"></path>
+        <rect class="nb-paper" x="350.4" y="139.4" width="2.9" height="7.2"></rect>
+        <rect class="nb-paper" x="354.1" y="139.4" width="2.9" height="7.2"></rect>
+        <rect class="nb-paper" x="357.8" y="139.4" width="2.4" height="7.2"></rect>
+        <!-- the market, closed at this hour, awning lifting -->
+        <path d="M367 156 V146 M377 156 V146 M366 150 H378 M370 156 V152.5 H374 V156"></path>
+        <path class="wm-awning" d="M365 146 Q372 141.5 379 146 L379 148.5 Q372 144 365 148.5 Z"></path>
+        <!-- the level crossing: lamp, boards, the halt sign, rails -->
+        <path d="M386 156 V138 M383 138 L391 130 M383 130 L391 138 M392 156 V145"></path>
+        <circle class="wm-xlamp" cx="387" cy="127" r="1.1"></circle>
+        <path d="M392 145 H399 V141 H392 Z"></path>
+        <path d="M382 158 H400 M383 160 H400" stroke-width="0.8" opacity="0.7"></path>
         <!-- something small crossing the ground, taking its time -->
         <circle class="wm-crawler" cx="6" cy="153.4" r="1.5" fill="currentColor" stroke="none"></circle>
       </svg>
+
+      <!-- Depth band 3 · the street, in front of the village: a farmer to
+           market, a cyclist late for something, a cart that stopped mattering -->
+      <span class="st-farmer" aria-hidden="true">
+        <svg viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="10" cy="4" r="2.2"></circle>
+          <path d="M10 6.2 V14 M10 8 L6.5 12.5 M6 4.5 L5.5 16"></path>
+          <line class="lg-a" x1="10" y1="14" x2="8" y2="22"></line>
+          <line class="lg-b" x1="10" y1="14" x2="12" y2="22"></line>
+        </svg>
+      </span>
+      <span class="st-cycle" aria-hidden="true">
+        <svg viewBox="0 0 30 20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle class="wheel wheel--a" cx="7" cy="14" r="5"></circle>
+          <circle class="wheel wheel--b" cx="23" cy="14" r="5"></circle>
+          <path d="M7 14 L13 7 H18 L23 14 M13 7 L10 14 M18 7 L21 4 H24"></path>
+          <circle cx="16" cy="2.6" r="1.7"></circle>
+          <path d="M16.5 4.4 L18 7 M16.5 4.4 L14 6"></path>
+        </svg>
+      </span>
+      <span class="st-cart" aria-hidden="true">
+        <svg viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M0 12 Q3.5 9.5 7 11.5 L6.5 14 Q3 14.5 0.5 14 Z M1 13.5 L0.5 16.5 M5.5 13.5 L6 16.5"></path>
+          <path d="M9 10 H27 V15 H9 Z M10 10 V8 H13 V10 M15 10 V7.5 H18 V10"></path>
+          <path d="M8 12 L7 11.5"></path>
+          <circle class="wheel wheel--a" cx="13" cy="16" r="3"></circle>
+          <circle class="wheel wheel--b" cx="23" cy="16" r="3"></circle>
+          <circle cx="11" cy="6.5" r="1.4" class="cargo"></circle>
+        </svg>
+      </span>
 
       <!-- the dog: same horizon as the village, so passing panels can
            never blink it out of existence either -->
@@ -188,37 +296,58 @@
         </svg>
       </span>
 
-      <!-- FIG 02 · the wonders, archived: a ledger of coordinates that never
-           stopped being relevant, drifting past at walking pace -->
+      <!-- FIG 02 · the wonders, archived in the only honest order: the seven
+           that were ancient, and the lists that came after. Two friezes,
+           two directions, two speeds — never one blurred "wonders" soup. -->
       <div class="wonders-strip" aria-hidden="true">
-        <span class="wonders-cap">FIG 02 · Wonders, archived</span>
-        <div class="wonders-viewport">
-          <div class="wonders-track">
-            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M2 20 L11 6 L20 20 Z M11 6 L8 20"></path><path d="M18 20 L24 11 L30 20" transform="translate(-2 0)"></path></svg>GIZA</span>
-            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M4 20 V16 H24 V20 M6 16 V12 H22 V16 M9 12 V8 H19 V12 M12 8 V4 H16 V8"></path></svg>BABYLON</span>
-            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M3 20 H25 M5 20 V8 M23 20 V8 M5 8 L14 3 L23 8 M8 20 V11 M12 20 V11 M16 20 V11 M20 20 V11"></path></svg>OLYMPIA</span>
-            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M2 18 L8 12 L14 16 L20 9 L26 14 M2 20 L8 14 L14 18 L20 11 L26 16"></path></svg>GREAT WALL</span>
-            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M7 20 V7 H21 V20 M7 7 L14 3 L21 7 M12 20 V12 H16 V20 M9 9 H12 V11 H9 Z M16 9 H19 V11 H16 Z"></path></svg>PETRA</span>
-            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M3 20 H25 M6 20 V16 H22 V20 M8 16 V12 H20 V16 M10 12 V8 H18 V12 M12 8 V4 H16 V8"></path></svg>CHICHEN</span>
-            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M4 20 V9 M24 20 V9 M4 9 Q14 4 24 9 M4 20 H24 M8 20 V12 M12 20 V12 M16 20 V12 M20 20 V12 M4 9 V6 M24 9 V6"></path></svg>COLOSSEUM</span>
-            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M2 20 L9 8 L15 15 L20 6 L26 20 Z M9 20 V16 H15 V20"></path><path d="M20 20 V17"></path></svg>MACHU PICCHU</span>
-            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M6 20 V11 Q6 5 14 3 Q22 5 22 11 V20 Z M14 3 V0.5 M10 20 V13 Q10 10 14 9.5 Q18 10 18 13 V20 M3 20 V13 M25 20 V13"></path></svg>TAJ</span>
-            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M14 3 V9 M10 6 H18 M14 9 V15 M9 15 H19 M11 15 V20 M17 15 V20 M9 20 H19"></path></svg>REDEEMER</span>
-            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M14 2 L18 20 H10 Z M12.5 12 H15.5 M11.5 16 H16.5 M8 20 H20 M14 2 V0"></path></svg>EIFFEL</span>
-            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M10 20 V6 L14 2 L18 6 V20 M10 6 H18 M11.5 20 V10 H16.5 V20 M12.5 8 H16.5"></path><path d="M6 20 H22"></path></svg>BIG BEN</span>
-            <!-- duplicate pass, so the drift never shows its seam -->
-            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M2 20 L11 6 L20 20 Z M11 6 L8 20"></path><path d="M18 20 L24 11 L30 20" transform="translate(-2 0)"></path></svg>GIZA</span>
-            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M4 20 V16 H24 V20 M6 16 V12 H22 V16 M9 12 V8 H19 V12 M12 8 V4 H16 V8"></path></svg>BABYLON</span>
-            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M3 20 H25 M5 20 V8 M23 20 V8 M5 8 L14 3 L23 8 M8 20 V11 M12 20 V11 M16 20 V11 M20 20 V11"></path></svg>OLYMPIA</span>
-            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M2 18 L8 12 L14 16 L20 9 L26 14 M2 20 L8 14 L14 18 L20 11 L26 16"></path></svg>GREAT WALL</span>
-            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M7 20 V7 H21 V20 M7 7 L14 3 L21 7 M12 20 V12 H16 V20 M9 9 H12 V11 H9 Z M16 9 H19 V11 H16 Z"></path></svg>PETRA</span>
-            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M3 20 H25 M6 20 V16 H22 V20 M8 16 V12 H20 V16 M10 12 V8 H18 V12 M12 8 V4 H16 V8"></path></svg>CHICHEN</span>
-            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M4 20 V9 M24 20 V9 M4 9 Q14 4 24 9 M4 20 H24 M8 20 V12 M12 20 V12 M16 20 V12 M20 20 V12 M4 9 V6 M24 9 V6"></path></svg>COLOSSEUM</span>
-            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M2 20 L9 8 L15 15 L20 6 L26 20 Z M9 20 V16 H15 V20"></path><path d="M20 20 V17"></path></svg>MACHU PICCHU</span>
-            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M6 20 V11 Q6 5 14 3 Q22 5 22 11 V20 Z M14 3 V0.5 M10 20 V13 Q10 10 14 9.5 Q18 10 18 13 V20 M3 20 V13 M25 20 V13"></path></svg>TAJ</span>
-            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M14 3 V9 M10 6 H18 M14 9 V15 M9 15 H19 M11 15 V20 M17 15 V20 M9 20 H19"></path></svg>REDEEMER</span>
-            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M14 2 L18 20 H10 Z M12.5 12 H15.5 M11.5 16 H16.5 M8 20 H20 M14 2 V0"></path></svg>EIFFEL</span>
-            <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M10 20 V6 L14 2 L18 6 V20 M10 6 H18 M11.5 20 V10 H16.5 V20 M12.5 8 H16.5"></path><path d="M6 20 H22"></path></svg>BIG BEN</span>
+        <div class="wonders-rows">
+          <div class="wonders-row">
+            <span class="wonders-cap">FIG 02 · Seven ancient</span>
+            <div class="wonders-viewport">
+              <div class="wonders-track wonders-track--ancient">
+                <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M2 20 L11 6 L20 20 Z M11 6 L8 20"></path><path d="M18 20 L24 11 L30 20" transform="translate(-2 0)"></path></svg>GIZA</span>
+                <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M4 20 V16 H24 V20 M6 16 V12 H22 V16 M9 12 V8 H19 V12 M12 8 V4 H16 V8"></path></svg>BABYLON</span>
+                <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="15" cy="4" r="2"></circle><path d="M10 20 V9 H12 M20 20 V9 H18 M10 9 Q15 6 20 9 M12 13 H18 M13 20 V15 Q15 13.5 17 15 V20"></path></svg>OLYMPIA</span>
+                <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M3 20 H25 M4 20 V12 M8 20 V12 M12 20 V12 M16 20 V12 M20 20 V12 M24 20 V12 M3 12 H25 M5 12 L14 7 L23 12"></path></svg>ARTEMIS</span>
+                <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M6 20 V10 H22 V20 M6 10 L14 4 L22 10 M9 20 V14 M14 20 V14 M19 20 V14 M4 20 H24 M12 4 H16 V1.5 H12 Z"></path></svg>HALICARNASSUS</span>
+                <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M9 20 V11 Q13 7 17 11 M9 11 L4 15 M17 11 L22 6 M13 20 V14 M12 3.5 A1.5 1.5 0 1 1 14 3.5 M18 18 H26 L24 21 H20 Z"></path></svg>RHODES</span>
+                <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M10 20 L11 9 H15 L16 20 Z M11 9 V6 H15 V9 M9 20 H17 M6 20 L10 11 M18 20 L14 11"></path><circle class="wl-flash" cx="13" cy="4" r="1.3" fill="var(--signal)" stroke="none"></circle></svg>ALEXANDRIA</span>
+                <!-- duplicate pass -->
+                <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M2 20 L11 6 L20 20 Z M11 6 L8 20"></path><path d="M18 20 L24 11 L30 20" transform="translate(-2 0)"></path></svg>GIZA</span>
+                <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M4 20 V16 H24 V20 M6 16 V12 H22 V16 M9 12 V8 H19 V12 M12 8 V4 H16 V8"></path></svg>BABYLON</span>
+                <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="15" cy="4" r="2"></circle><path d="M10 20 V9 H12 M20 20 V9 H18 M10 9 Q15 6 20 9 M12 13 H18 M13 20 V15 Q15 13.5 17 15 V20"></path></svg>OLYMPIA</span>
+                <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M3 20 H25 M4 20 V12 M8 20 V12 M12 20 V12 M16 20 V12 M20 20 V12 M24 20 V12 M3 12 H25 M5 12 L14 7 L23 12"></path></svg>ARTEMIS</span>
+                <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M6 20 V10 H22 V20 M6 10 L14 4 L22 10 M9 20 V14 M14 20 V14 M19 20 V14 M4 20 H24 M12 4 H16 V1.5 H12 Z"></path></svg>HALICARNASSUS</span>
+                <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M9 20 V11 Q13 7 17 11 M9 11 L4 15 M17 11 L22 6 M13 20 V14 M12 3.5 A1.5 1.5 0 1 1 14 3.5 M18 18 H26 L24 21 H20 Z"></path></svg>RHODES</span>
+                <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M10 20 L11 9 H15 L16 20 Z M11 9 V6 H15 V9 M9 20 H17 M6 20 L10 11 M18 20 L14 11"></path><circle class="wl-flash" cx="13" cy="4" r="1.3" fill="var(--signal)" stroke="none"></circle></svg>ALEXANDRIA</span>
+              </div>
+            </div>
+          </div>
+          <div class="wonders-row">
+            <span class="wonders-cap">Fig 02b · Later lists</span>
+            <div class="wonders-viewport">
+              <div class="wonders-track wonders-track--modern">
+                <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M2 18 L8 12 L14 16 L20 9 L26 14 M2 20 L8 14 L14 18 L20 11 L26 16"></path></svg>GREAT WALL</span>
+                <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M7 20 V7 H21 V20 M7 7 L14 3 L21 7 M12 20 V12 H16 V20 M9 9 H12 V11 H9 Z M16 9 H19 V11 H16 Z"></path></svg>PETRA</span>
+                <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M4 20 V9 M24 20 V9 M4 9 Q14 4 24 9 M4 20 H24 M8 20 V12 M12 20 V12 M16 20 V12 M20 20 V12 M4 9 V6 M24 9 V6"></path></svg>COLOSSEUM</span>
+                <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M3 20 H25 M6 20 V16 H22 V20 M8 16 V12 H20 V16 M10 12 V8 H18 V12 M12 8 V4 H16 V8"></path></svg>CHICHEN</span>
+                <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M2 20 L9 8 L15 15 L20 6 L26 20 Z M9 20 V16 H15 V20"></path><path d="M20 20 V17"></path></svg>MACHU PICCHU</span>
+                <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M6 20 V11 Q6 5 14 3 Q22 5 22 11 V20 Z M14 3 V0.5 M10 20 V13 Q10 10 14 9.5 Q18 10 18 13 V20 M3 20 V13 M25 20 V13"></path></svg>TAJ</span>
+                <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M14 3 V9 M10 6 H18 M14 9 V15 M9 15 H19 M11 15 V20 M17 15 V20 M9 20 H19"></path></svg>REDEEMER</span>
+                <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M14 2 L18 20 H10 Z M12.5 12 H15.5 M11.5 16 H16.5 M8 20 H20 M14 2 V0"></path></svg>EIFFEL</span>
+                <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M10 20 V6 L14 2 L18 6 V20 M10 6 H18 M11.5 20 V10 H16.5 V20 M12.5 8 H16.5"></path><path d="M6 20 H22"></path></svg>BIG BEN</span>
+                <!-- duplicate pass -->
+                <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M2 18 L8 12 L14 16 L20 9 L26 14 M2 20 L8 14 L14 18 L20 11 L26 16"></path></svg>GREAT WALL</span>
+                <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M7 20 V7 H21 V20 M7 7 L14 3 L21 7 M12 20 V12 H16 V20 M9 9 H12 V11 H9 Z M16 9 H19 V11 H16 Z"></path></svg>PETRA</span>
+                <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M4 20 V9 M24 20 V9 M4 9 Q14 4 24 9 M4 20 H24 M8 20 V12 M12 20 V12 M16 20 V12 M20 20 V12 M4 9 V6 M24 9 V6"></path></svg>COLOSSEUM</span>
+                <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M3 20 H25 M6 20 V16 H22 V20 M8 16 V12 H20 V16 M10 12 V8 H18 V12 M12 8 V4 H16 V8"></path></svg>CHICHEN</span>
+                <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M2 20 L9 8 L15 15 L20 6 L26 20 Z M9 20 V16 H15 V20"></path><path d="M20 20 V17"></path></svg>MACHU PICCHU</span>
+                <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M6 20 V11 Q6 5 14 3 Q22 5 22 11 V20 Z M14 3 V0.5 M10 20 V13 Q10 10 14 9.5 Q18 10 18 13 V20 M3 20 V13 M25 20 V13"></path></svg>TAJ</span>
+                <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M14 3 V9 M10 6 H18 M14 9 V15 M9 15 H19 M11 15 V20 M17 15 V20 M9 20 H19"></path></svg>REDEEMER</span>
+                <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M14 2 L18 20 H10 Z M12.5 12 H15.5 M11.5 16 H16.5 M8 20 H20 M14 2 V0"></path></svg>EIFFEL</span>
+                <span class="wonder"><svg viewBox="0 0 28 22" fill="none" stroke="currentColor" stroke-width="1.1"><path d="M10 20 V6 L14 2 L18 6 V20 M10 6 H18 M11.5 20 V10 H16.5 V20 M12.5 8 H16.5"></path><path d="M6 20 H22"></path></svg>BIG BEN</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -296,12 +425,42 @@
             </g>
             <!-- the bat: on, off, on -->
             <path class="wm-bat" d="M495 46 Q498 39 503.5 42 Q505 37.5 506.5 42 Q512 39 515 46 Q508.5 43.5 505 48.5 Q501.5 43.5 495 46 Z" fill="currentColor" stroke="none"></path>
+            <!-- the Styx, ten metres under the gossip, with its ferrymaker -->
+            <path d="M16 205 Q52 201 88 205 T160 205 T232 205 T304 205" opacity="0.5" stroke-width="1"></path>
+            <g class="wm-charon">
+              <path class="boat" d="M52 200 L84 200 L78 205 H58 Z M68 200 V186"></path>
+              <circle class="wm-lantern-glow" cx="68" cy="184" r="2"></circle>
+            </g>
+            <!-- Icarus, crossing the whole plate, the whole way down -->
+            <g class="wm-icarus" stroke-width="0.9">
+              <circle cx="0" cy="3" r="1.5" fill="currentColor" stroke="none"></circle>
+              <path d="M0 5 L0 11 M0 11 L-2.4 15 M0 11 L2.4 15"></path>
+              <path class="wing" d="M-6 2 Q-3 6 0 6 Q3 6 6 2"></path>
+            </g>
+            <!-- a door in the sky that opens on a Tuesday: the sanctum portal -->
+            <g class="wm-portal">
+              <circle cx="452" cy="96" r="15" stroke-dasharray="3 4"></circle>
+              <circle cx="452" cy="96" r="10" stroke-dasharray="1 5"></circle>
+              <circle class="spark" cx="452" cy="81" r="1"></circle>
+              <circle class="spark" cx="467" cy="100" r="0.8"></circle>
+              <circle class="spark" cx="444" cy="106" r="1"></circle>
+            </g>
+            <!-- a web in the eave of the sky, and a spider with errands -->
+            <path class="wm-web" d="M546 0 Q550 14 560 18 M538 0 Q544 20 560 28 M560 4 L550 0 M560 14 L542 0 M560 24 L536 4" stroke-width="0.7"></path>
+            <g class="wm-spider">
+              <path d="M551 2 V10"></path>
+              <circle cx="551" cy="12" r="1.7" fill="currentColor" stroke="none"></circle>
+              <path d="M549 11 L547 9.5 M553 11 L555 9.5 M549 13 L547 14 M553 13 L555 14" stroke-width="0.7"></path>
+            </g>
+            <!-- quiet marks: things that only reward looking, never moving -->
+            <path class="wm-mjolnir" d="M24 184 H46 V193 H24 Z M35 193 V206 M33 206 H37"></path>
           </svg>
         </div>
       </div>
     </section>
 
     <section class="ways" data-section="S.03 · Five ways in">
+      <div class="ways-shadow" aria-hidden="true"></div>
       <div class="shell">
         <div class="ways-title">
           <h2>Five ways<br>in.</h2>
@@ -426,7 +585,20 @@
               </div>
             </div>
             <div class="way-coord"><span>REF: P.05</span><span>DATA: COMMON</span></div>
+            <!-- the terminal has a mouse, of the desk kind -->
+            <svg class="term-mouse" viewBox="0 0 16 8" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+              <path d="M3 6.5 Q1.5 6.5 2 4.5 Q2.8 2 6 2 Q9 2 10.5 3.8 L13.5 3"></path>
+              <path d="M13.5 3 Q15 2.4 14.6 4.2 Q14.4 5.6 12.6 5.6 L10.5 3.8 M10.5 6.5 H3"></path>
+              <circle cx="4.6" cy="4.2" r="0.45" fill="currentColor" stroke="none"></circle>
+            </svg>
           </article>
+          <span class="fly-bird" aria-hidden="true">
+            <svg viewBox="0 0 15 10" fill="none" stroke="currentColor" stroke-width="1.1">
+              <path d="M2 8 Q4 3.5 7.5 3.5 Q11 3.5 12.5 7 L14.2 5.6"></path>
+              <path class="wing" d="M6 3.8 Q4.4 0.4 8 1.4 M9 3.8 Q11 0.4 7.6 1.4"></path>
+              <circle cx="12.2" cy="4.6" r="0.7" fill="currentColor" stroke="none"></circle>
+            </svg>
+          </span>
         </div>
       </div>
     </section>
@@ -460,8 +632,8 @@
             <span class="ledger-cap">Cross-ref · Fiction ledger</span>
             <div class="ledger-viewport">
               <div class="ledger-track">
-                <span>OLYMPUS · TARTARUS · MINOS' LABYRINTH · THE TROJAN PLAINS · CAMP HALF-BLOOD · ATLANTIS · ASGARD · THE BIFROST · XAVIER'S SCHOOL · WAKANDA · TITAN · THE ARC REACTOR · GOTHAM · METROPOLIS · THE BAT-SIGNAL · THEMISCYRA · THE SILENT MAJORITY · HOGWARTS · DIAGON ALLEY · GODRIC'S HOLLOW · AZKABAN · THE SNITCH · KANTO · JOHTO · HOENN · SINNOH · VIRIDIAN FOREST · PAL TOWN · </span>
-                <span>OLYMPUS · TARTARUS · MINOS' LABYRINTH · THE TROJAN PLAINS · CAMP HALF-BLOOD · ATLANTIS · ASGARD · THE BIFROST · XAVIER'S SCHOOL · WAKANDA · TITAN · THE ARC REACTOR · GOTHAM · METROPOLIS · THE BAT-SIGNAL · THEMISCYRA · THE SILENT MAJORITY · HOGWARTS · DIAGON ALLEY · GODRIC'S HOLLOW · AZKABAN · THE SNITCH · KANTO · JOHTO · HOENN · SINNOH · VIRIDIAN FOREST · PAL TOWN · </span>
+                <span>OLYMPUS · TARTARUS · MINOS' LABYRINTH · THE TROJAN PLAINS · CAMP HALF-BLOOD · ATLANTIS · THE STYX · ORACLE AT DELPHI · ASGARD · THE BIFROST · XAVIER'S SCHOOL · WAKANDA · TITAN · THE ARC REACTOR · GOTHAM · METROPOLIS · THE BAT-SIGNAL · THEMISCYRA · HOGWARTS · DIAGON ALLEY · GODRIC'S HOLLOW · AZKABAN · PLATFORM 9¾ · THE SNITCH · KANTO · JOHTO · HOENN · SINNOH · VIRIDIAN FOREST · PAL TOWN · WILD ENCOUNTER · </span>
+                <span>OLYMPUS · TARTARUS · MINOS' LABYRINTH · THE TROJAN PLAINS · CAMP HALF-BLOOD · ATLANTIS · THE STYX · ORACLE AT DELPHI · ASGARD · THE BIFROST · XAVIER'S SCHOOL · WAKANDA · TITAN · THE ARC REACTOR · GOTHAM · METROPOLIS · THE BAT-SIGNAL · THEMISCYRA · HOGWARTS · DIAGON ALLEY · GODRIC'S HOLLOW · AZKABAN · PLATFORM 9¾ · THE SNITCH · KANTO · JOHTO · HOENN · SINNOH · VIRIDIAN FOREST · PAL TOWN · WILD ENCOUNTER · </span>
               </div>
             </div>
           </div>
@@ -472,6 +644,16 @@
         <svg viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.1">
           <circle cx="7" cy="6.5" r="2.6" fill="currentColor" stroke="none"></circle>
           <path class="wing" d="M4.8 5 Q3 1.5 5.6 2.2 M9.2 5 Q11 1.5 8.4 2.2"></path>
+        </svg>
+      </span>
+      <!-- the owl post, delivering to no address on file -->
+      <span class="lens-owl" aria-hidden="true">
+        <svg viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+          <path d="M8 6 Q11 3.4 14 6 L13.2 10 Q11 11.6 8.8 10 Z"></path>
+          <circle cx="9.8" cy="6" r="0.6" fill="currentColor" stroke="none"></circle>
+          <circle cx="12.2" cy="6" r="0.6" fill="currentColor" stroke="none"></circle>
+          <path class="wing" d="M8.4 6.6 Q4 5.4 3 8.6 M13.6 6.6 Q18 5.4 19 8.6"></path>
+          <path d="M10.3 11 H11.7 V13 H10.3 Z"></path>
         </svg>
       </span>
     </section>
@@ -558,52 +740,140 @@
     <section class="exit on-dark" data-section="S.07 · Return">
       <!-- the world outside the desk: wonders and a city, chalk on graphite,
            with windows going off one by one as the night gets old -->
-      <svg class="exit-skyline" viewBox="0 0 1200 96" preserveAspectRatio="xMidYMax slice" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <!-- eiffel -->
-        <path d="M40 96 L60 40 L80 96 M52 68 H68 M60 40 V28 M56 33 H64"></path>
-        <!-- block with lit windows -->
-        <path d="M100 96 V58 H150 V96 M125 58 V48"></path>
-        <rect class="win" style="--wd:0s" x="108" y="66" width="6" height="7" fill="currentColor" stroke="none"></rect>
-        <rect class="win" style="--wd:-4.1s" x="122" y="66" width="6" height="7" fill="currentColor" stroke="none"></rect>
-        <rect class="win" style="--wd:-1.8s" x="136" y="66" width="6" height="7" fill="currentColor" stroke="none"></rect>
-        <rect class="win" style="--wd:-6.3s" x="108" y="80" width="6" height="7" fill="currentColor" stroke="none"></rect>
-        <rect class="win" style="--wd:-2.9s" x="122" y="80" width="6" height="7" fill="currentColor" stroke="none"></rect>
-        <!-- pyramids, again, always -->
-        <path d="M180 96 L205 58 L230 96 M205 58 L196 96"></path>
-        <!-- taj -->
-        <path d="M285 96 V78 Q285 66 300 61 Q315 66 315 78 V96 M300 61 V55 M282 96 H318 M276 96 V74 M273 74 H279 M324 96 V74 M321 74 H327"></path>
-        <!-- parthenon -->
-        <path d="M380 96 V72 H430 V96 M376 72 L405 58 L434 72 M388 96 V74 M398 96 V74 M408 96 V74 M418 96 V74"></path>
-        <!-- colosseum, broken at the top -->
-        <path d="M475 96 V66 M525 96 V66 M475 66 Q500 56 525 66 M475 66 V57 M485 96 V82 Q490 76 495 82 V96 M505 96 V82 Q510 76 515 82 V96 M479 96 H521"></path>
-        <!-- chichen -->
-        <path d="M575 96 H625 M580 96 V88 H620 V96 M586 88 V80 H614 V88 M592 80 V72 H608 V80 M597 72 V64 H603 V72"></path>
-        <!-- big ben -->
-        <path d="M690 96 V36 L697 22 L704 36 V96 M692 42 H702 M697 22 V14 M690 96 H704"></path>
-        <circle cx="697" cy="47" r="3.4"></circle>
-        <!-- more blocks, more windows -->
-        <path d="M740 96 V54 H780 V96 M760 54 V46"></path>
-        <rect class="win" style="--wd:-5.2s" x="747" y="62" width="6" height="7" fill="currentColor" stroke="none"></rect>
-        <rect class="win" style="--wd:-1.1s" x="761" y="62" width="6" height="7" fill="currentColor" stroke="none"></rect>
-        <rect class="win" style="--wd:-3.6s" x="747" y="76" width="6" height="7" fill="currentColor" stroke="none"></rect>
-        <rect class="win" style="--wd:-7.4s" x="761" y="76" width="6" height="7" fill="currentColor" stroke="none"></rect>
-        <!-- the redeemer, arms open, on its pedestal -->
-        <path d="M844 96 V82 H856 V96 M850 82 V68 M840 72 H860"></path>
-        <circle cx="850" cy="64" r="3"></circle>
-        <!-- minaret -->
-        <path d="M908 96 V50 L920 36 L932 50 V96 M912 56 H928 M917 33 Q920 28 923 33"></path>
-        <!-- great wall, zigzagging out of frame -->
-        <path d="M960 96 L985 76 L1010 88 L1035 68 L1060 80 M960 92 L985 72 L1010 84 L1035 64 L1060 76"></path>
-        <!-- final block -->
-        <path d="M1080 96 V60 H1120 V96"></path>
-        <rect class="win" style="--wd:-2.4s" x="1088" y="68" width="6" height="7" fill="currentColor" stroke="none"></rect>
-        <rect class="win" style="--wd:-6.8s" x="1104" y="68" width="6" height="7" fill="currentColor" stroke="none"></rect>
-        <rect class="win" style="--wd:-0.7s" x="1088" y="82" width="6" height="7" fill="currentColor" stroke="none"></rect>
-        <!-- the moon, arriving late as always -->
+      <!-- S.07 opens on the city, not the exit: far band the old wonders
+           skyline, near band a dense dark district with its own traffic,
+           signal, neon, crane, factory smoke, a cat in one window who does
+           not move, and one amber second on the road that no one confirms. -->
+      <svg class="exit-skyline" viewBox="0 0 1200 150" preserveAspectRatio="xMidYMax slice" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <g class="city-far" transform="translate(0 -18)">
+          <!-- eiffel -->
+          <path d="M40 96 L60 40 L80 96 M52 68 H68 M60 40 V28 M56 33 H64"></path>
+          <!-- pyramids, again, always -->
+          <path d="M180 96 L205 58 L230 96 M205 58 L196 96"></path>
+          <!-- taj -->
+          <path d="M285 96 V78 Q285 66 300 61 Q315 66 315 78 V96 M300 61 V55 M282 96 H318 M276 96 V74 M273 74 H279 M324 96 V74 M321 74 H327"></path>
+          <!-- parthenon -->
+          <path d="M380 96 V72 H430 V96 M376 72 L405 58 L434 72 M388 96 V74 M398 96 V74 M408 96 V74 M418 96 V74"></path>
+          <!-- colosseum, broken at the top -->
+          <path d="M475 96 V66 M525 96 V66 M475 66 Q500 56 525 66 M475 66 V57 M485 96 V82 Q490 76 495 82 V96 M505 96 V82 Q510 76 515 82 V96 M479 96 H521"></path>
+          <!-- chichen -->
+          <path d="M575 96 H625 M580 96 V88 H620 V96 M586 88 V80 H614 V88 M592 80 V72 H608 V80 M597 72 V64 H603 V72"></path>
+          <!-- big ben -->
+          <path d="M690 96 V36 L697 22 L704 36 V96 M692 42 H702 M697 22 V14 M690 96 H704"></path>
+          <circle cx="697" cy="47" r="3.4"></circle>
+          <!-- the redeemer, arms open, on its pedestal -->
+          <path d="M844 96 V82 H856 V96 M850 82 V68 M840 72 H860"></path>
+          <circle cx="850" cy="64" r="3"></circle>
+          <!-- minaret -->
+          <path d="M908 96 V50 L920 36 L932 50 V96 M912 56 H928 M917 33 Q920 28 923 33"></path>
+          <!-- great wall, zigzagging out of frame -->
+          <path d="M960 96 L985 76 L1010 88 L1035 68 L1060 80 M960 92 L985 72 L1010 84 L1035 64 L1060 76"></path>
+        </g>
+        <g class="city-near">
+          <!-- the road everything stands on -->
+          <path d="M0 150 H1200" opacity="0.6"></path>
+          <path class="road" d="M0 146.5 H1200" stroke-dasharray="16 12"></path>
+          <!-- T1, antenna, the tall windows -->
+          <path class="tower" d="M24 150 V66 H70 V150 M32 66 V58 H46 V66 M39 58 V48"></path>
+          <circle class="cy-beacon" cx="39" cy="46" r="1.7"></circle>
+          <rect class="win" style="--wd:0s" x="32" y="76" width="6" height="7" fill="currentColor"></rect>
+          <rect class="win" style="--wd:-4.1s" x="46" y="76" width="6" height="7" fill="currentColor"></rect>
+          <rect class="win" style="--wd:-2.2s" x="58" y="90" width="6" height="7" fill="currentColor"></rect>
+          <rect class="win" style="--wd:-6.3s" x="32" y="104" width="6" height="7" fill="currentColor"></rect>
+          <rect class="win" style="--wd:-3s" x="46" y="118" width="6" height="7" fill="currentColor"></rect>
+          <!-- T2 with a rooftop water tank -->
+          <path class="tower" d="M88 150 V92 H130 V150 M96 92 V82 Q103 76 110 82 V92 M94 82 H112 M100 82 V76 M106 82 V76"></path>
+          <rect class="win" style="--wd:-1.4s" x="96" y="100" width="6" height="7" fill="currentColor"></rect>
+          <rect class="win" style="--wd:-5.6s" x="112" y="100" width="6" height="7" fill="currentColor"></rect>
+          <rect class="win" style="--wd:-7.1s" x="96" y="124" width="6" height="7" fill="currentColor"></rect>
+          <!-- the mid block -->
+          <path class="tower" d="M152 150 V108 H212 V150 M152 108 L162 98 H202 L212 108"></path>
+          <rect class="win" style="--wd:-2.8s" x="164" y="116" width="7" height="7" fill="currentColor"></rect>
+          <rect class="win" style="--wd:-6s" x="182" y="116" width="7" height="7" fill="currentColor"></rect>
+          <rect class="win" style="--wd:-0.9s" x="164" y="132" width="7" height="7" fill="currentColor"></rect>
+          <!-- the crane, slewing two degrees an hour -->
+          <path class="tower" d="M231 150 V70 H243 V150"></path>
+          <g class="cy-crane">
+            <path d="M237 68 H302 M237 68 L214 75 M262 68 V80 M258.5 80 H265.5 M262 80 V84"></path>
+          </g>
+          <!-- T4, the tall one, beacon on the spire -->
+          <path class="tower" d="M320 150 V38 H372 V150 M330 38 V26 H362 V38 M346 26 V12"></path>
+          <circle class="cy-beacon cy-beacon--b" cx="346" cy="10" r="1.5"></circle>
+          <rect class="win" style="--wd:-3.4s" x="330" y="52" width="6" height="7" fill="currentColor"></rect>
+          <rect class="win" style="--wd:-7.8s" x="352" y="52" width="6" height="7" fill="currentColor"></rect>
+          <rect class="win" style="--wd:-1.2s" x="330" y="80" width="6" height="7" fill="currentColor"></rect>
+          <rect class="win" style="--wd:-5.1s" x="352" y="96" width="6" height="7" fill="currentColor"></rect>
+          <rect class="win" style="--wd:-2.6s" x="330" y="120" width="6" height="7" fill="currentColor"></rect>
+          <!-- gothic spire with a gargoyle nobody commissioned -->
+          <path class="tower" d="M415 150 V96 L432 66 L449 96 V150 M419 96 V84 M445 96 V84 M428 150 V122 Q432 114 436 122 V150"></path>
+          <path d="M449 106 h6 q1.6 3 -1 5 l-5 -1" class="gargoyle"></path>
+          <rect class="win" style="--wd:-4.6s" x="424" y="104" width="5" height="6" fill="currentColor"></rect>
+          <!-- the window with the cat. the cat is not an animation -->
+          <rect class="win" style="--wd:-6.9s" x="428" y="130" width="12" height="14" fill="currentColor"></rect>
+          <path class="cy-cat" d="M431 142 Q431 137.5 433.6 137.5 Q436.2 137.5 436.2 142 Z M431.8 138.2 L431.2 136.4 M435.4 138.2 L436 136.4 M436.2 141 Q438.6 140 438.2 137.8"></path>
+          <!-- the long block, its windows going out one by one -->
+          <path class="tower" d="M470 150 V104 H545 V150"></path>
+          <rect class="win" style="--wd:-1.1s" x="478" y="112" width="6" height="7" fill="currentColor"></rect>
+          <rect class="win" style="--wd:-5.4s" x="494" y="112" width="6" height="7" fill="currentColor"></rect>
+          <rect class="win" style="--wd:-2.3s" x="510" y="112" width="6" height="7" fill="currentColor"></rect>
+          <rect class="win" style="--wd:-7.7s" x="528" y="112" width="6" height="7" fill="currentColor"></rect>
+          <rect class="win" style="--wd:-4.4s" x="478" y="128" width="6" height="7" fill="currentColor"></rect>
+          <rect class="win" style="--wd:-0.5s" x="510" y="128" width="6" height="7" fill="currentColor"></rect>
+          <!-- the intersection, keeping time for no one -->
+          <path d="M620 150 V116 M614 102 H626 V116 H614 Z"></path>
+          <g class="cy-tl">
+            <circle cx="620" cy="105.5" r="1.7"></circle>
+            <circle class="a" cx="620" cy="109.5" r="1.7"></circle>
+            <circle class="b" cx="620" cy="113.5" r="1.7"></circle>
+          </g>
+          <!-- T5, dishes on the roof -->
+          <path class="tower" d="M655 150 V70 H712 V150 M672 70 V58 H688 V70 M680 58 L674 50 M680 58 L686 50 M698 70 Q702 62 706 70"></path>
+          <rect class="win" style="--wd:-3.9s" x="664" y="84" width="6" height="7" fill="currentColor"></rect>
+          <rect class="win" style="--wd:-6.6s" x="698" y="84" width="6" height="7" fill="currentColor"></rect>
+          <rect class="win" style="--wd:-1.7s" x="680" y="110" width="6" height="7" fill="currentColor"></rect>
+          <!-- the block with the sign that has worked since 1984 -->
+          <path class="tower" d="M744 150 V96 H812 V150"></path>
+          <path class="cy-neon" d="M758 108 H798 V126 H758 Z"></path>
+          <path class="cy-neon-glyph" d="M766 117 H790 M772 112 V122 M782 112 V122"></path>
+          <rect class="win" style="--wd:-5.8s" x="752" y="134" width="6" height="7" fill="currentColor"></rect>
+          <rect class="win" style="--wd:-2.1s" x="796" y="134" width="6" height="7" fill="currentColor"></rect>
+          <!-- the twins, skybridge, second beacon -->
+          <path class="tower" d="M842 150 V60 H862 V150 M872 150 V72 H894 V150 M862 92 H872 M852 60 V50"></path>
+          <circle class="cy-beacon" cx="852" cy="48" r="1.4"></circle>
+          <rect class="win" style="--wd:-7.3s" x="848" y="76" width="5" height="6" fill="currentColor"></rect>
+          <rect class="win" style="--wd:-3.2s" x="880" y="88" width="5" height="6" fill="currentColor"></rect>
+          <rect class="win" style="--wd:-0.8s" x="848" y="112" width="5" height="6" fill="currentColor"></rect>
+          <!-- the industrial two, and their yard -->
+          <path d="M928 150 L932 72 H940 L944 150 M952 150 L955 84 H962 L965 150 M975 150 V138 H1005 V150 M981 138 V132 M989 138 V132 M997 138 V132"></path>
+          <circle class="cy-smoke" cx="936" cy="66" r="2"></circle>
+          <circle class="cy-smoke cy-smoke--2" cx="958" cy="78" r="1.7"></circle>
+          <!-- the last block, mostly dark -->
+          <path class="tower" d="M1015 150 V88 H1082 V150 M1030 88 V78 H1060 V88"></path>
+          <rect class="win" style="--wd:-6.1s" x="1026" y="98" width="6" height="7" fill="currentColor"></rect>
+          <rect class="win" style="--wd:-1.9s" x="1064" y="120" width="6" height="7" fill="currentColor"></rect>
+          <!-- the one pedestrian, committed -->
+          <g class="cy-ped">
+            <circle cx="0" cy="130" r="2"></circle>
+            <path d="M0 132 V140"></path>
+            <line class="leg-a" x1="0" y1="140" x2="-2" y2="148"></line>
+            <line class="leg-b" x1="0" y1="140" x2="2" y2="148"></line>
+          </g>
+          <!-- one car, later than it should be -->
+          <g class="cy-car">
+            <path d="M0 143 Q2 136.5 8 136.5 H16 Q21 136.5 23.5 143 Z"></path>
+            <circle cx="6" cy="143.5" r="1.6" fill="currentColor" stroke="none"></circle>
+            <circle cx="19" cy="143.5" r="1.6" fill="currentColor" stroke="none"></circle>
+            <circle class="head" cx="24" cy="140" r="1"></circle>
+            <path class="beam" d="M25 140 L38 136.5 L38 143.5 Z" stroke="none"></path>
+          </g>
+          <!-- the amber second. it was not a car -->
+          <path class="cy-streak" d="M300 141 H640"></path>
+        </g>
+        <!-- the moon, arriving late as always, over both bands -->
         <g class="moon">
-          <circle cx="1160" cy="30" r="11"></circle>
-          <circle cx="1156" cy="27" r="1.6" fill="currentColor" stroke="none"></circle>
-          <circle cx="1163" cy="34" r="1.1" fill="currentColor" stroke="none"></circle>
+          <circle cx="1150" cy="28" r="11"></circle>
+          <circle cx="1146" cy="25" r="1.6" fill="currentColor" stroke="none"></circle>
+          <circle cx="1153" cy="32" r="1.1" fill="currentColor" stroke="none"></circle>
         </g>
       </svg>
       <div class="shell exit-inner">
@@ -622,10 +892,14 @@
       <span>Swapnil S. Karki</span>
       <span>One archive · Five perspectives</span>
       <span class="desk-status">Desk status <span class="desk-live"><i></i>Manned</span></span>
+      <button class="amb-sound" type="button" aria-pressed="false" title="Synthesised wind, bells and trains. Off by default.">
+        <i aria-hidden="true"></i>Ambience
+      </button>
       <span>Orientation / 2026</span>
     </div>
   </footer>
 
-  <script src="assets/system.js?v=5" defer></script>
+  <script src="assets/system.js?v=6" defer></script>
+  <script src="assets/environment.js?v=6" defer></script>
 </body>
 </html>
