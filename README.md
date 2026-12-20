@@ -156,8 +156,10 @@ identity; no franchise artwork or interface is reproduced.
   (`--motion-ambient: 64s` and slower). Decorative layers are `aria-hidden`,
   pointer-transparent, and animate only transform/opacity/dashoffset/fill-in
   emergencies.
-- The access system has five entries: Editorial, Universe, Map, RPG,
+- The access system has five entries: Work, Universe, Map, RPG,
   Terminal. All five read `DATA: COMMON` — one archive, five interfaces.
+  (Work was earlier called Editorial; the front page sits at
+  `/portfolio`, the case-study index at `/work`.)
 
 ## Responsive rules
 
