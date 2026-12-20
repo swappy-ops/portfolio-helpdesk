@@ -307,12 +307,16 @@
 }
 @keyframes amb-drift { to { transform: translate(var(--dx, 40px), var(--dy, 26px)); } }
 
-/* --- Wonders frieze across the hero's hem — marquee, leftward ----------- */
+/* --- Wonders frieze on the hem between the central idea and the five ways --
+   marquee, leftward. It used to sit on the hero's hem; since the frieze
+   moved, it floats in the air after S.02: a zero-height anchor right after
+   the thesis section, the strip dropped into the whitespace below it. */
+.wonders-hem { position: relative; height: 0; }
 .wonders-strip {
   position: absolute;
   left: var(--shell-pad);
   right: 40vw;
-  bottom: 18px;
+  top: clamp(12px, 1.6vw, 26px);
   z-index: 0;
   display: flex;
   align-items: center;
