@@ -11,7 +11,7 @@ It is not a page you scroll through. It is a place you visit: a remote
 administrative outpost in a village that keeps living whether or not anyone is
 watching. The world exists; the interface observes it; the visitor discovers it.
 
-## Design system: Archive Language v0.4
+## Design system: Archive Language v0.4.1
 
 One archive with five interfaces. The styling is organised so another project
 (the portfolio, the gaming portfolio, developer docs) can inherit the system
@@ -32,7 +32,7 @@ materials, so the two sites read as one house. Signal is ember orange
 | `assets/helpdesk.css` | Compositions | Page-specific section layouts (hero, thesis, five ways in, lenses, start, faq, exit) |
 | `assets/ambient.css` | Atmosphere | The base weather: cloud-shadow sweeps, dust, occasional birds, the migrating flock, the running dog, the wonders marquee, the plate constellations (Zeus' bolt, trident, Hallows, snitch, six stones, bat sign), card signatures, ledger ticker, desk blinks |
 | `assets/world.css` | Environment | The inhabited world: the ridge (lighthouse beacon, drifting sail, Sisyphus, Olympus, the 09:40), the extended village (cottage, church bell, barn, silo, cat, market awning, noticeboard, level crossing, street people), the plate's deep sky (Styx ferryman, Icarus, sanctum portal, spider), the rebuilt city (two skyline bands, crane, signal, neon, car, pedestrian, speed trail), foreground bird and loose page, ambience switch styling |
-| `assets/environment.js` | Behaviour | The event scheduler: occasional and rare happenings, region-visibility gating, tab-hidden pause, reduced-motion silence, the opt-in WebAudio ambience, `window.__world.fire(name)` for testing |
+| `assets/environment.js` | Behaviour | The event scheduler: occasional and rare happenings chained as complements (storm→lights, bell→startled wire, door→notice→lamp, train→hurrying crossing), region-visibility gating, tab-hidden pause, reduced-motion silence, a rare-event lock, the opt-in WebAudio ambience, `window.__world.fire(name)` for testing |
 | `assets/system.js` | Behaviour | Header section tracker via IntersectionObserver |
 
 Typefaces: Space Grotesk (display), IBM Plex Sans (body), IBM Plex Mono
@@ -82,9 +82,38 @@ Not everything moves at once. Four manners of activity:
 | Manner | Examples | Driven by |
 |---|---|---|
 | Continuous | windmill, moth orbit, snitch orbit, stone counter-orbit, dust, ticker marquees, drip, awning, crossing lamp | CSS loops |
-| Periodic | dog (47 s), sheep bob, wire-bird flutters, perched-bird schedule, leaf drop, shooting star (34 s), neon buzz, Icarus (230 s), portal (96 s), spider (130 s), ferry (170 s), farmer (268 s), cyclist (176 s), cart (383 s), high bird (214 s), loose page (176 s), streak (137 s), car (58 s), pedestrian (118 s), traffic signal (16 s) | CSS long-idle plateaus, each its own cadence |
-| Occasional | church bell, hut door, lights going on in the cottages, noticeboard paper | `environment.js`, 22–140 s windows |
-| Rare | the 09:40 train, the cat appearing on the silo, the storm flash on Olympus, the bird landing on a random card | `environment.js`, 70–460 s windows |
+| Periodic | dog (49W/7), crossing lamp, awning, sheep bob, leaf drop, shooting star (35s), neon (11.2s), Icarus (33W), portal (14W), spider (19W), ferry (25W), farmer (38W), cyclist (24W), cart (56W), high bird (31W), loose page (25W), streak (20W), car (8W), pedestrian (16W), traffic signal (2W) | CSS long-idle plateaus, W = 7s world beat |
+| Occasional | church bell, hut door, lights going on in the cottages, noticeboard paper | `environment.js`, 3W–23W windows |
+| Rare | the 09:40 train, the cat appearing on the silo, the storm flash on Olympus, the bird landing on a random card | `environment.js`, 10W–63W windows, 7s anti-stacking lock |
+
+### The rhythm grid
+
+The village keeps time in sevens. Mechanical and urban loops land on exact
+multiples of the 7s world beat — the mill turns in 9W, the lighthouse beams
+in 1W, the drip is 1W, the signal cycles 2W, the car returns every 8W, the
+ferry every 25W, the cart every 56W. Organic life is deliberately detuned
+3–18% off the grid (flag 3.2 against 3.5, sheep 4.6/5.8, smoke 9/11/13,
+every star its own twinkle clock): machines keep time, living things only
+approximate it. The audible result, if you watch long enough, is polyrhythm
+rather than screensaver hum — cycles drift in and out of phase on purpose.
+
+### Events answer each other
+
+Discrete happenings are not independent dice rolls; they are conversations
+on the beat:
+
+- **storm → lights**: after Olympus flashes, the first cottage lamp surges
+  on two beats later, the barn loft one beat after that.
+- **bell → wire**: two beats after the church bell rings, all three perched
+  birds startle in a double flutter.
+- **door → notice → lamp**: the desk door hinges open; three beats later a
+  new paper lights on the noticeboard; seven beats later a window glows.
+- **train → crossing, cat**: when the 09:40 runs, the crossing lamp hurries
+  from a 4.2s double-blink to a 1.05s urgency for the whole pass — and if
+  the cat happens to be watching from the silo, it is gone before the
+  locomotive arrives.
+- **rare lock**: no two rare events may open within one beat of each other,
+  so the world always has one centre of attention, never a scramble.
 
 The scheduler runs on a coarse 2.5 s heartbeat: no rAF, no layout reads.
 Events only fire while their region is on screen (IntersectionObserver),

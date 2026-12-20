@@ -93,7 +93,7 @@
   --motion-fast: 120ms;
   --motion-base: 180ms;
   --motion-enter: 420ms;
-  --motion-ambient: 64s;               /* the village clock: one full turn */
+  --motion-ambient: 63s;               /* the village clock: 9 × the 7s world beat */
   --ease-structural: cubic-bezier(0.2, 0.6, 0.3, 1);
   --ease-sine: cubic-bezier(0.45, 0.05, 0.55, 0.95);   /* breathing, sway  */
   --ease-spring: cubic-bezier(0.3, 1.4, 0.55, 1);      /* tumble, hop      */

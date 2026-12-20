@@ -25,6 +25,9 @@
      fall     zigzag drop with rotation, --ease-fall
      scan     vertical band sweep across a surface
      marquee  seamless infinite track loop, opposite directions
+   From v0.4.1 every mechanical cadence is an exact multiple of the 7s
+   world beat (W); organic loops are deliberately detuned 3–18% off it.
+   The grid is documented in world.css.
    ============================================================ */
 
 .ambient {
@@ -49,7 +52,7 @@
     transparent
   );
   transform: translateX(-160%);
-  animation: amb-pass 96s linear 6s infinite;
+  animation: amb-pass 98s linear 7s infinite;
 }
 .amb-sweep--b {
   width: 30%;
@@ -60,8 +63,8 @@
     rgba(30, 24, 16, 0.04) 55%,
     transparent
   );
-  animation-duration: 152s;
-  animation-delay: 44s;
+  animation-duration: 154s;
+  animation-delay: 49s;
 }
 @keyframes amb-pass {
   from { transform: translateX(-160%); }
@@ -146,7 +149,7 @@
 .wm-bucket {
   transform-box: view-box;
   transform-origin: 96px 138px;
-  animation: amb-swing 5.5s var(--ease-fall) infinite alternate;
+  animation: amb-swing 5.6s var(--ease-fall) infinite alternate;
 }
 @keyframes amb-swing { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
 
@@ -216,8 +219,8 @@
   opacity: 0;
 }
 .amb-bird svg { animation: amb-flap 1.1s ease-in-out infinite alternate; }
-.amb-bird--a { top: 12%; animation: amb-cross-a 88s linear 12s infinite; }
-.amb-bird--b { top: 21%; width: 13px; animation: amb-cross-b 131s linear 40s infinite; }
+.amb-bird--a { top: 12%; animation: amb-cross-a 91s linear 14s infinite; }
+.amb-bird--b { top: 21%; width: 13px; animation: amb-cross-b 133s linear 42s infinite; }
 @keyframes amb-flap { from { transform: scaleY(1); } to { transform: scaleY(0.55); } }
 @keyframes amb-cross-a {
   0%   { transform: translate(-4vw, 0);     opacity: 0; }
@@ -243,7 +246,7 @@
   height: 32px;
   color: var(--graphite);
   opacity: 0;
-  animation: amb-migrate 160s linear 30s infinite;
+  animation: amb-migrate 161s linear 35s infinite;
 }
 .amb-flock svg {
   position: absolute;
@@ -273,7 +276,7 @@
   width: 40px;
   color: var(--text-secondary);
   opacity: 0;
-  animation: amb-dog-run 47s linear 4s infinite;
+  animation: amb-dog-run 49s linear 7s infinite;
 }
 .amb-dog svg { animation: dog-bob 0.34s ease-in-out infinite alternate; }
 .amb-dog .lg-a { transform-box: view-box; animation: dog-stride-a 0.34s linear infinite alternate; }
@@ -335,7 +338,7 @@
 .wonders-track {
   display: flex;
   width: max-content;
-  animation: amb-march 110s linear infinite;
+  animation: amb-march 119s linear infinite;
 }
 @keyframes amb-march { to { transform: translateX(-50%); } }
 .wonder {
@@ -372,7 +375,7 @@
 
 /* the shooting star: same march grammar, ten times faster */
 .wm-shooting {
-  animation: amb-shoot 34s linear infinite;
+  animation: amb-shoot 35s linear infinite;
   opacity: 0;
 }
 @keyframes amb-shoot {
@@ -443,13 +446,13 @@
 .wm-stones {
   transform-box: view-box;
   transform-origin: 120px 150px;
-  animation: amb-turn 30s linear infinite reverse;
+  animation: amb-turn 28s linear infinite reverse;
 }
 
 /* the bat sign comes on, stuttering — blink */
 .wm-bat {
   opacity: 0.15;
-  animation: amb-bat 6s linear infinite;
+  animation: amb-bat 7s linear infinite;
 }
 @keyframes amb-bat {
   0%, 30% { opacity: 0.15; }
@@ -574,7 +577,7 @@
   color: var(--structure);
   opacity: 0;
   pointer-events: none;
-  animation: amb-snitch-run 26s linear 8s infinite;
+  animation: amb-snitch-run 28s linear 7s infinite;
 }
 .lens-snitch svg { animation: amb-bob 0.55s var(--ease-sine) infinite alternate; }
 .lens-snitch .wing {
@@ -619,7 +622,7 @@
 .ledger-track {
   display: flex;
   width: max-content;
-  animation: amb-march-rev 80s linear infinite;
+  animation: amb-march-rev 84s linear infinite;
 }
 @keyframes amb-march-rev { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 .ledger-track span {
@@ -648,7 +651,7 @@
 .start-signal .bat {
   fill: var(--graphite);
   opacity: 0.5;
-  animation: amb-bat 6s linear -2s infinite;
+  animation: amb-bat 7s linear -2.1s infinite;
 }
 
 /* --- S.06 the glasses slide up the page's nose — wiggle ------------------ */
@@ -691,7 +694,7 @@
   61%, 100% { opacity: 0.55; }
 }
 .exit-skyline .moon {
-  animation: amb-moon 26s var(--ease-sine) infinite alternate;
+  animation: amb-moon 21s var(--ease-sine) infinite alternate;
 }
 @keyframes amb-moon { from { transform: translateY(10px); } to { transform: translateY(0); } }
 
@@ -701,7 +704,7 @@
 .site-header .tracker-dot { animation: amb-heartbeat 2.8s ease-in-out infinite; }
 @keyframes amb-heartbeat { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 
-.ways-descriptor::after { animation: amb-heartbeat 4.4s ease-in-out 0.9s infinite; }
+.ways-descriptor::after { animation: amb-heartbeat 4.9s ease-in-out 1.05s infinite; }
 
 .term-cursor {
   display: inline-block;

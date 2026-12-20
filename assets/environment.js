@@ -1,21 +1,27 @@
 /* ============================================================
-   ARCHIVE LANGUAGE · v0.4 — environment behaviour
+   ARCHIVE LANGUAGE · v0.4.1 — environment behaviour
    Continuous loops live in CSS. This file owns the DISCRETE
-   events: the bell, the door, the lights going on, the 09:40
-   train, the cat, the storm on Olympus, the noticeboard, and
-   the bird that lands on a random card. One scheduler, random
-   intervals per event, three manners of restraint:
-     · prefers-reduced-motion  → no scheduling at all, rest states
-     · tab hidden              → clock resyncs, nothing fires
-     · region off-screen       → that region's events hold their turn
-   Sound is opt-in only: the ambience button synthesises wind,
-   the bell and the train with WebAudio. No files, no autoplay,
-   no dependency — the world is fully voiced by its own silence
-   until a visitor asks otherwise.
+   events and the ways they ANSWER EACH OTHER. The village keeps
+   time in sevens (world beat W = 7s): every scheduling window
+   is a multiple of W, and chains fire on W-fraction offsets so
+   consequences land on the beat, not by accident:
+     storm      → 2W later the lights surge back on, 2W apart
+     bell       → 2W after the ring the whole wire startles
+     door       → 3W later a notice appears, 7W later a lamp lit
+     train      → the crossing lamp hurries for the whole pass,
+                  a startled cat leaves early
+     rare events never stack — a W lock keeps one centre of
+     attention on screen at a time
+   Three manners of restraint, unchanged: prefers-reduced-motion
+   silences the scheduler entirely (and live, if the setting
+   changes mid-visit); a hidden tab resyncs the clocks; a region
+   off-screen holds its turn. Sound is opt-in only, synthesised
+   with WebAudio: no files, no autoplay.
    ============================================================ */
 (function () {
   var doc = document;
   var root = doc.documentElement;
+  var W = 7000; /* the world beat */
   var RM = window.matchMedia
     ? window.matchMedia('(prefers-reduced-motion: reduce)')
     : { matches: false, addEventListener: function () {} };
@@ -23,6 +29,7 @@
   function $(sel) { return doc.querySelector(sel); }
   function $$(sel) { return Array.prototype.slice.call(doc.querySelectorAll(sel)); }
   function rand(a, b) { return a + Math.random() * (b - a); }
+  function quiet() { return doc.hidden || RM.matches; }
 
   /* --- what is on screen --------------------------------------------------- */
   var vis = {};
@@ -30,16 +37,14 @@
     ['.hero', 'hero'], ['.thesis', 'myth'], ['.ways', 'ways'],
     ['.lenses', 'lens'], ['.start', 'start'], ['.exit', 'city']
   ];
-  var anyVisible = false;
   function syncLive() {
-    anyVisible = vis.hero !== false && !doc.hidden && !RM.matches;
-    root.classList.toggle('world-live', anyVisible);
+    root.classList.toggle('world-live', vis.hero !== false && !quiet());
   }
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         var key = e.target.getAttribute('data-region');
-        if (key) { vis[key] = e.isIntersecting; }
+        if (key) vis[key] = e.isIntersecting;
       });
       syncLive();
     }, { threshold: 0.02 });
@@ -56,94 +61,122 @@
   /* --- the bus: events anyone may listen to (sound subscribes) ------------- */
   var listeners = {};
   function emit(name) {
-    (listeners[name] || []).forEach(function (fn) {
-      try { fn(); } catch (e) {}
-    });
+    (listeners[name] || []).forEach(function (fn) { try { fn(); } catch (e) {} });
   }
   function onEv(name, fn) { (listeners[name] = listeners[name] || []).push(fn); }
 
-  /* --- the scheduler --------------------------------------------------------
-     Every event is a (min, max) window in seconds. Ticks are coarse (2.5s):
-     nobody will notice a village running on a lazy clock, which is the point. */
+  /* --- the scheduler, on the seven-second grid ----------------------------- */
   var pulses = [];
-  function pulse(region, minS, maxS, fn) {
+  function pulse(region, wMin, wMax, fn, rare) {
     pulses.push({
-      region: region, min: minS * 1000, max: maxS * 1000, fn: fn,
-      next: performance.now() + rand(minS, maxS) * 1000
+      region: region, min: wMin * W, max: wMax * W, fn: fn, rare: !!rare,
+      next: performance.now() + rand(wMin, wMax) * W
     });
   }
+  var lastRare = 0;
+  function rareFree() {
+    var n = performance.now();
+    if (n - lastRare < W) return false;
+    lastRare = n;
+    return true;
+  }
   function fire(el, cls, ms, evt) {
-    if (!el || el.classList.contains(cls)) return;
+    if (!el || el.classList.contains(cls) || !el.isConnected) return false;
     el.classList.add(cls);
     setTimeout(function () { el.classList.remove(cls); }, ms);
     if (evt) emit(evt);
+    return true;
+  }
+  /* a consequence, arriving on the beat, only if the world is still awake */
+  function onBeat(ms, fn) {
+    setTimeout(function () { if (!quiet()) { try { fn(); } catch (e) {} } }, ms);
   }
   function tick() {
     var now = performance.now();
-    if (doc.hidden || RM.matches) {
-      /* the world keeps time without us: resync and hold */
+    if (quiet()) {
       pulses.forEach(function (p) { p.next = now + rand(p.min, p.max); });
     } else {
       pulses.forEach(function (p) {
         if (now < p.next) return;
         p.next = now + rand(p.min, p.max);
-        if (p.region && vis[p.region] === false) return; /* wait for its turn */
+        if (p.region && vis[p.region] === false) return;
+        if (p.rare && !rareFree()) { p.next = now + W; return; }
         try { p.fn(); } catch (e) {}
       });
     }
     setTimeout(tick, 2500);
   }
 
-  /* --- the village's diary ----------------------------------------------------
-     continuous: the mill, the sheep, the smoke (pure CSS)
-     periodic:   the crossing lamp, the awning, the drip (pure CSS)
-     occasional: door, bell, lights, notices (this file, 40–140s windows)
-     rare:       the train, the cat, the storm, the card bird (100–420s)      */
+  /* --- the village's diary, with its cross-references ---------------------- */
   var bell = $('.wm-bell');
   var door = $('.wm-door');
   var train = $('.rd-train');
   var cat = $('.wm-cat');
   var olympus = $('.rd-olympus');
+  var xlamp = $('.wm-xlamp');
+  var perches = $$('.wm-perch');
   var wins = $$('.wm-winlit');
   var papers = $$('.nb-paper');
   var paperAt = 0;
   if (papers.length) papers[0].classList.add('on');
 
-  pulse('hero', 46, 140, function () { fire(bell, 'ring', 3800, 'bell'); });
-  pulse('hero', 34, 110, function () { fire(door, 'open', 5400); });
-  pulse('hero', 22, 70, function () {
-    if (!wins.length) return;
-    fire(wins[Math.floor(Math.random() * wins.length)], 'lit', rand(9000, 19000));
-  });
-  pulse('hero', 95, 260, function () { fire(train, 'run', 23400, 'train'); });
-  pulse('hero', 120, 340, function () { fire(cat, 'show', 10200); });
-  pulse('hero', 150, 460, function () { fire(olympus, 'flash', 2600, 'storm'); });
-  pulse('hero', 11, 27, function () {
+  function ringNotice() {
     if (papers.length < 2) return;
     papers[paperAt].classList.remove('on');
     paperAt = (paperAt + 1) % papers.length;
     papers[paperAt].classList.add('on');
-  });
+  }
+  function startleWire() {
+    perches.forEach(function (p) { fire(p, 'startled', 1960); });
+  }
 
-  /* the card bird: lands on whichever entry is up, stays a moment, leaves */
+  /* occasional: 5W–20W windows */
+  pulse('hero', 7, 23, function () {
+    if (fire(bell, 'ring', 3800, 'bell')) onBeat(2 * W - 1200, startleWire); /* ring is 3.5s, startle lands on the beat after */
+  });
+  pulse('hero', 5, 16, function () {
+    if (!fire(door, 'open', 5800)) return;
+    onBeat(3 * W, ringNotice);          /* someone posted something */
+    onBeat(7 * W, function () { fire(wins[0], 'lit', 11.2 * 1000); }); /* they lit a lamp */
+  });
+  pulse('hero', 3, 10, function () {
+    if (!wins.length) return;
+    fire(wins[Math.floor(Math.random() * wins.length)], 'lit', rand(9800, 18200));
+  });
+  pulse('hero', 2, 4, ringNotice, true); /* the board also changes on its own */
+
+  /* rare: 14W–66W windows, never stacked */
+  pulse('hero', 14, 38, function () {
+    if (!fire(train, 'run', 21200, 'train')) return;
+    if (xlamp) {
+      xlamp.classList.add('hurry');
+      setTimeout(function () { xlamp.classList.remove('hurry'); }, 21000);
+    }
+    if (cat && cat.classList.contains('show')) cat.classList.remove('show'); /* gone before it arrived */
+  }, true);
+  pulse('hero', 16, 48, function () { fire(cat, 'show', 10700); }, true);
+  pulse('hero', 21, 63, function () {
+    if (!fire(olympus, 'flash', 2600, 'storm')) return;
+    onBeat(2 * W, function () { fire(wins[0], 'lit', 10500); });   /* power returns, first house */
+    onBeat(4 * W, function () { fire(wins[1], 'lit', 10500); });   /* then the second, on the next beat */
+  }, true);
+  pulse('ways', 10, 31, function () {
+    if (!cardbirdReady()) return;
+  }, true);
+
+  /* the card bird: lands on whichever entry is up, stays, leaves */
   var cardbird = $('.fly-bird');
   var cards = $$('.way');
-  pulse('ways', 70, 220, function () {
-    if (!cardbird || !cards.length) return;
-    if (cardbird.classList.contains('perch')) return;
+  function cardbirdReady() {
+    if (!cardbird || !cards.length || cardbird.classList.contains('perch')) return false;
     var host = cards[Math.floor(Math.random() * cards.length)];
     host.appendChild(cardbird);
     cardbird.style.top = '4px';
-    cardbird.style.left = Math.round(rand(14, 72)) + '%';
-    fire(cardbird, 'perch', 7600);
-  });
+    cardbird.style.left = Math.round(rand(2, 18) * 7 / 2) + '%';
+    return fire(cardbird, 'perch', 8000);
+  }
 
-  /* the terminal mouse: CSS-driven scurry, but only while S.03 is up */
-  var mouse = $('.term-mouse');
-
-  /* --- opt-in ambience ---------------------------------------------------------
-     A one-second noise buffer, a lowpass, three sine partials. That is the whole
-     instrument. Turning it off suspends the context; nothing lingers.            */
+  /* --- opt-in ambience: a one-second noise buffer and three partials ------- */
   var AC = null, wind = null, wet = false;
   function audio() {
     var Ctor = window.AudioContext || window.webkitAudioContext;
@@ -207,19 +240,18 @@
       });
       onEv('train', function () {
         if (!wet) return;
-        rumble(audio().currentTime + 0.4);
+        rumble(audio().currentTime + 0.7); /* arrives a beat into the pass */
       });
       onEv('storm', function () {
         if (!wet) return;
-        rumble(audio().currentTime);
-        tone(58, audio().currentTime, 1.9, 0.04, 'triangle');
+        rumble(audio().currentTime + 1.4); /* thunder follows the flash by two beats */
+        tone(58, audio().currentTime + 1.4, 1.9, 0.04, 'triangle');
       });
       return true;
     }
     if (AC && AC.state === 'running') AC.suspend();
     return false;
   }
-
   var btn = $('.amb-sound');
   if (btn) {
     btn.addEventListener('click', function () {
@@ -229,38 +261,60 @@
     });
   }
 
-  /* --- verification handle: __world.fire('bell') runs one event now ---------- */
+  /* reduced motion may flip mid-visit: stand the world down or up, live */
+  function onRM() {
+    if (RM.matches) {
+      root.classList.remove('world-live');
+      $$('.wm-bell,.wm-door,.rd-train,.wm-cat,.rd-olympus,.fly-bird,.wm-perch,.wm-xlamp,.wm-winlit').forEach(function (el) {
+        ['ring', 'open', 'run', 'show', 'flash', 'perch', 'startled', 'hurry', 'lit'].forEach(function (c) {
+          el.classList.remove(c);
+        });
+      });
+    }
+    syncLive();
+  }
+  if (RM.addEventListener) RM.addEventListener('change', onRM);
+  else if (RM.addListener) RM.addListener(onRM);
+
+  /* --- verification handle ------------------------------------------------- */
   window.__world = {
+    beat: W,
     fire: function (name) {
       var map = {
-        bell: function () { fire(bell, 'ring', 3800, 'bell'); },
-        door: function () { fire(door, 'open', 5400); },
-        train: function () { fire(train, 'run', 23400, 'train'); },
-        cat: function () { fire(cat, 'show', 10200); },
-        storm: function () { fire(olympus, 'flash', 2600, 'storm'); },
+        bell: function () {
+          if (fire(bell, 'ring', 3800, 'bell')) onBeat(2 * W - 1200, startleWire);
+        },
+        door: function () {
+          if (!fire(door, 'open', 5800)) return;
+          onBeat(3 * W, ringNotice);
+          onBeat(7 * W, function () { fire(wins[0], 'lit', 11200); });
+        },
+        train: function () {
+          if (!fire(train, 'run', 21200, 'train')) return;
+          if (xlamp) {
+            xlamp.classList.add('hurry');
+            setTimeout(function () { xlamp.classList.remove('hurry'); }, 21000);
+          }
+          if (cat && cat.classList.contains('show')) cat.classList.remove('show');
+        },
+        cat: function () { fire(cat, 'show', 10700); },
+        storm: function () {
+          if (!fire(olympus, 'flash', 2600, 'storm')) return;
+          onBeat(2 * W, function () { fire(wins[0], 'lit', 10500); });
+          onBeat(4 * W, function () { fire(wins[1], 'lit', 10500); });
+        },
         lights: function () {
           if (!wins.length) return;
           fire(wins[Math.floor(Math.random() * wins.length)], 'lit', 14000);
         },
-        bird: function () {
-          if (!cardbird || !cards.length) return;
-          cards[0].appendChild(cardbird);
-          cardbird.style.top = '4px';
-          cardbird.style.left = '30%';
-          fire(cardbird, 'perch', 7600);
-        }
+        notice: ringNotice,
+        startle: startleWire,
+        bird: cardbirdReady
       };
       if (map[name]) map[name]();
     },
     pulses: function () { return pulses.length; }
   };
 
-  if (mouse && cards.length) {
-    /* park the mouse with the terminal card it haunts */
-    var t5 = $('.way--05');
-    if (t5) t5.appendChild(mouse);
-  }
-
-  /* Reduced motion: the diary stays closed; everything rests at its page state */
-  if (!RM.matches) setTimeout(tick, 4000);
+  setTimeout(tick, 4000);
 })();
