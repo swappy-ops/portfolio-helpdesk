@@ -675,3 +675,82 @@ html:not(.world-live) .rd-boulder { animation-play-state: paused; }
   .exit-skyline { height: 118px; }
   .exit-inner { padding-top: max(clamp(96px, 10vw, 120px), 138px); }
 }
+
+/* --- v0.5 · the village keeps the sky's hours --------------------------------
+   worldtime.js publishes data-daytime, --world-light and the market flag on
+   the root. tokens.css re-points the page materials per phase; this block is
+   the village's answer: a sun and moon on their own paths, a nightfield that
+   belongs to the hero, lamps and windows that come on at dusk instead of by
+   chance, a lighthouse that only sweeps for shipping after dark, and a
+   market that actually opens at nine. The thesis plate and the exit city
+   keep their own night skies — they are nocturnal districts by design.      */
+
+/* the sun and the moon: two small plates crossing the hero sky */
+.amb-celestial {
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(120px, 16vw, 210px);
+  pointer-events: none;
+  z-index: 0;
+}
+.amb-sun, .amb-moon {
+  position: absolute;
+  left: 50%;
+  top: 24%;
+  width: 26px;
+  height: 26px;
+  opacity: 0;
+  transition: transform 2.6s var(--ease-sine), opacity 2.6s var(--ease-sine);
+}
+.amb-sun { color: var(--signal); transform: translate(-50%, 0); }
+[data-daytime="day"]  .amb-sun { opacity: .9; }
+[data-daytime="dawn"] .amb-sun { opacity: .85; transform: translate(-300%, 170%); }
+[data-daytime="dusk"] .amb-sun { opacity: .8;  transform: translate(80%, 210%); }
+.amb-moon { color: var(--mineral); transform: translate(-50%, 0); }
+[data-daytime="night"] .amb-moon { opacity: .95; }
+[data-daytime="dusk"]  .amb-moon { opacity: .45; transform: translate(-190%, 80%); }
+[data-daytime="dawn"]  .amb-moon { opacity: .3;  transform: translate(90%, 110%); }
+/* the crescent bite: worldtime.js sets how full the moon is, and from which side */
+.moon-bite { cx: calc(13px + var(--moon-shift, 6px) * var(--moon-dir, -1)); }
+
+/* the nightfield: quiet stars over the village, each on its own clock */
+.amb-nightfield {
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(150px, 20vw, 260px);
+  pointer-events: none;
+  z-index: 0;
+  color: var(--structure);
+  opacity: 0;
+  transition: opacity 3.2s var(--ease-sine);
+}
+[data-daytime="night"] .amb-nightfield { opacity: .6; }
+[data-daytime="dusk"] .amb-nightfield,
+[data-daytime="dawn"] .amb-nightfield { opacity: .16; }
+.amb-nightfield i {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: currentColor;
+  left: var(--x);
+  top: var(--y);
+  animation: amb-twinkle var(--tw, 5s) var(--ease-sine) var(--td, 0s) infinite alternate;
+}
+
+/* windows answer dusk, not chance — environment.js still surges them once */
+[data-daytime="dusk"] .wm-winlit,
+[data-daytime="night"] .wm-winlit { fill: var(--signal); opacity: .9; }
+
+/* the lighthouse sweeps for shipping after dark; at noon it rests, lit */
+[data-daytime="day"] .rd-beam,
+[data-daytime="dawn"] .rd-beam { animation: none; opacity: 0; }
+[data-daytime="day"] .rd-lamp,
+[data-daytime="dawn"] .rd-lamp { animation: none; opacity: .85; }
+
+/* the market keeps hours now: awning down and shuttered outside 09:00–17:00 */
+[data-market="closed"] .wm-awning {
+  animation: none;
+  transform: rotate(0) scaleY(0.9);
+  opacity: .55;
+}

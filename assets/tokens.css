@@ -107,3 +107,29 @@
   --text-label: var(--text-on-dark-label);
   --text-secondary: var(--text-on-dark-secondary);
 }
+
+/* --- v0.5 · the world clock ------------------------------------------------
+   worldtime.js stamps data-daytime on the root and these rules re-point
+   the semantic roles per phase. Structure never changes — same panels,
+   same type, same hairlines — only the materials respond. Night promotes
+   the dark-context roles the system already ships to page level; dawn and
+   dusk warm the paper without flipping it. The sky lives on --bg-page.  */
+[data-daytime="dawn"] {
+  --bg-page: #EFE3D2;                    /* first light on the paper          */
+  --rule-hairline: #D6C7AE;
+}
+[data-daytime="dusk"] {
+  --bg-page: #EADCCB;                    /* the day ends warm, not grey       */
+  --rule-hairline: #CEBEA6;
+}
+[data-daytime="night"] {
+  --bg-page: var(--graphite);
+  --bg-fill: var(--surface);
+  --text-primary: var(--text-on-dark);
+  --text-secondary: var(--text-on-dark-secondary);
+  --text-label: var(--text-on-dark-label);
+  --rule-hairline: var(--rule-hairline-dark);
+  --rule-on-fill: #4A3F2B;
+  --rule-strong: var(--chalk);
+  --focus-ring: var(--focus-ring-on-dark);
+}

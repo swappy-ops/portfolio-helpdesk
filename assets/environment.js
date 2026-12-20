@@ -12,6 +12,12 @@
                   a startled cat leaves early
      rare events never stack — a W lock keeps one centre of
      attention on screen at a time
+   Since v0.5 the diary also asks the hour: worldtime.js owns the
+   clock (real local time, four solar phases, a visitor dial). The
+   bell keeps office hours, the door waking ones, the cat is
+   nocturnal, Olympus is likelier after dark, the windows come on
+   at dusk together, and the 09:40 leaves at 09:40 — dial
+   crossings included.
    Three manners of restraint, unchanged: prefers-reduced-motion
    silences the scheduler entirely (and live, if the setting
    changes mid-visit); a hidden tab resyncs the clocks; a region
@@ -130,37 +136,78 @@
     perches.forEach(function (p) { fire(p, 'startled', 1960); });
   }
 
-  /* occasional: 5W–20W windows */
-  pulse('hero', 7, 23, function () {
-    if (fire(bell, 'ring', 3800, 'bell')) onBeat(2 * W - 1200, startleWire); /* ring is 3.5s, startle lands on the beat after */
-  });
-  pulse('hero', 5, 16, function () {
-    if (!fire(door, 'open', 5800)) return;
-    onBeat(3 * W, ringNotice);          /* someone posted something */
-    onBeat(7 * W, function () { fire(wins[0], 'lit', 11.2 * 1000); }); /* they lit a lamp */
-  });
-  pulse('hero', 3, 10, function () {
-    if (!wins.length) return;
-    fire(wins[Math.floor(Math.random() * wins.length)], 'lit', rand(9800, 18200));
-  });
-  pulse('hero', 2, 4, ringNotice, true); /* the board also changes on its own */
+  /* --- the hour (v0.5) ------------------------------------------------------
+     worldtime.js publishes the clock; the diary asks before it acts. peek()
+     reads without repainting, so scheduling never disturbs the sky. */
+  function hourNow() {
+    var w = window.__worldtime;
+    if (w && w.peek) return Math.floor((w.peek().minute % 1440) / 60);
+    return new Date().getHours();
+  }
+  function inHours(h, a, b) { return h >= a && h < b; }
+  function nightish(h) { return h >= 21 || h < 5; }
 
-  /* rare: 14W–66W windows, never stacked */
-  pulse('hero', 14, 38, function () {
-    if (!fire(train, 'run', 21200, 'train')) return;
+  /* the 09:40 — the whole chain, available to the timetable and the dial */
+  function runTrain() {
+    if (!fire(train, 'run', 21200, 'train')) return false;
     if (xlamp) {
       xlamp.classList.add('hurry');
       setTimeout(function () { xlamp.classList.remove('hurry'); }, 21000);
     }
     if (cat && cat.classList.contains('show')) cat.classList.remove('show'); /* gone before it arrived */
-  }, true);
-  pulse('hero', 16, 48, function () { fire(cat, 'show', 10700); }, true);
+    return true;
+  }
+  /* dusk: the village lights up, window by window, then the CSS holds them */
+  function lightsUp() {
+    if (quiet() || !wins.length) return;
+    wins.forEach(function (w, i) {
+      setTimeout(function () { if (!quiet()) fire(w, 'lit', 5600); }, i * 420 + rand(0, 300));
+    });
+  }
+  var lastPhase = null;
+  doc.addEventListener('world:time', function (e) {
+    var d = e.detail || {};
+    /* the timetable: the 09:40 leaves at 09:40, dial crossings included */
+    if (d.crossed && d.crossed.indexOf(9 * 60 + 40) !== -1 && !quiet()) runTrain();
+    if (d.phase && d.phase !== lastPhase) {
+      if ((d.phase === 'dusk' || d.phase === 'night') &&
+          (lastPhase === 'day' || lastPhase === 'dawn')) lightsUp();
+      lastPhase = d.phase;
+    }
+  });
+
+  /* occasional: 5W–20W windows, each obeying the hour */
+  pulse('hero', 7, 23, function () {
+    var h = hourNow();
+    if (inHours(h, 5, 10) || inHours(h, 17, 21)) {
+      if (fire(bell, 'ring', 3800, 'bell')) onBeat(2 * W - 1200, startleWire); /* ring is 3.5s, startle lands on the beat after */
+    }
+  });
+  pulse('hero', 5, 16, function () {
+    if (!inHours(hourNow(), 7, 23)) return;
+    if (!fire(door, 'open', 5800)) return;
+    onBeat(3 * W, ringNotice);          /* someone posted something */
+    onBeat(7 * W, function () { fire(wins[0], 'lit', 11.2 * 1000); }); /* they lit a lamp */
+  });
+  pulse('hero', 3, 10, function () {
+    if (!wins.length || !inHours(hourNow(), 6, 21)) return;
+    fire(wins[Math.floor(Math.random() * wins.length)], 'lit', rand(9800, 18200));
+  });
+  pulse('hero', 2, 4, ringNotice, true); /* the board also changes on its own */
+
+  /* rare: 14W–66W windows, never stacked */
   pulse('hero', 21, 63, function () {
+    if (!nightish(hourNow()) && Math.random() > 0.35) return; /* storms worsen after dark */
     if (!fire(olympus, 'flash', 2600, 'storm')) return;
     onBeat(2 * W, function () { fire(wins[0], 'lit', 10500); });   /* power returns, first house */
     onBeat(4 * W, function () { fire(wins[1], 'lit', 10500); });   /* then the second, on the next beat */
   }, true);
+  pulse('hero', 16, 48, function () {
+    if (!nightish(hourNow())) return; /* the cat keeps night hours */
+    fire(cat, 'show', 10700);
+  }, true);
   pulse('ways', 10, 31, function () {
+    if (!inHours(hourNow(), 6, 19)) return; /* the bird works days */
     if (!cardbirdReady()) return;
   }, true);
 
@@ -289,14 +336,7 @@
           onBeat(3 * W, ringNotice);
           onBeat(7 * W, function () { fire(wins[0], 'lit', 11200); });
         },
-        train: function () {
-          if (!fire(train, 'run', 21200, 'train')) return;
-          if (xlamp) {
-            xlamp.classList.add('hurry');
-            setTimeout(function () { xlamp.classList.remove('hurry'); }, 21000);
-          }
-          if (cat && cat.classList.contains('show')) cat.classList.remove('show');
-        },
+        train: runTrain,
         cat: function () { fire(cat, 'show', 10700); },
         storm: function () {
           if (!fire(olympus, 'flash', 2600, 'storm')) return;
@@ -313,7 +353,12 @@
       };
       if (map[name]) map[name]();
     },
-    pulses: function () { return pulses.length; }
+    pulses: function () { return pulses.length; },
+    /* the dial: time(9.66) is 09:40, time('now') returns to the real hour */
+    time: function (h) {
+      if (!window.__worldtime) return null;
+      return h === 'now' ? window.__worldtime.live() : window.__worldtime.set(h * 60);
+    }
   };
 
   setTimeout(tick, 4000);

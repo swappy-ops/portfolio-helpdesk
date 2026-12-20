@@ -296,6 +296,41 @@
         </svg>
       </span>
 
+      <!-- the sky (v0.5): a sun and moon that keep their own hours, stars that
+           belong to the night. worldtime.js sets the phase; the sky answers. -->
+      <div class="amb-celestial" aria-hidden="true">
+        <svg class="amb-sun" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+          <circle cx="13" cy="13" r="5.5"></circle>
+          <path d="M13 1.5 V4.2 M13 21.8 V24.5 M1.5 13 H4.2 M21.8 13 H24.5 M5.2 5.2 L7 7 M19 19 L20.8 20.8 M20.8 5.2 L19 7 M7 19 L5.2 20.8"></path>
+        </svg>
+        <svg class="amb-moon" viewBox="0 0 26 26" fill="none">
+          <defs>
+            <mask id="moon-bite">
+              <rect width="26" height="26" fill="#fff"></rect>
+              <circle class="moon-bite" cx="8" cy="9" r="6.2" fill="#000"></circle>
+            </mask>
+          </defs>
+          <circle cx="13" cy="13" r="6" fill="currentColor" stroke="none" mask="url(#moon-bite)"></circle>
+        </svg>
+      </div>
+      <div class="amb-nightfield" aria-hidden="true">
+        <i style="--x:4%;--y:22%;--tw:5.6s;--td:-1.2s"></i>
+        <i style="--x:11%;--y:9%;--tw:4.2s;--td:-3.1s"></i>
+        <i style="--x:18%;--y:31%;--tw:6.1s;--td:-0.4s"></i>
+        <i style="--x:24%;--y:14%;--tw:4.8s;--td:-2.6s"></i>
+        <i style="--x:31%;--y:6%;--tw:5.2s;--td:-4s"></i>
+        <i style="--x:37%;--y:26%;--tw:4.4s;--td:-1.8s"></i>
+        <i style="--x:44%;--y:11%;--tw:6.4s;--td:-3.6s"></i>
+        <i style="--x:52%;--y:19%;--tw:4.6s;--td:-0.9s"></i>
+        <i style="--x:59%;--y:4%;--tw:5.8s;--td:-2.2s"></i>
+        <i style="--x:66%;--y:29%;--tw:4.2s;--td:-5s"></i>
+        <i style="--x:73%;--y:12%;--tw:6s;--td:-1.5s"></i>
+        <i style="--x:79%;--y:24%;--tw:5s;--td:-3.9s"></i>
+        <i style="--x:86%;--y:8%;--tw:4.6s;--td:-0.6s"></i>
+        <i style="--x:92%;--y:20%;--tw:5.4s;--td:-2.9s"></i>
+        <i style="--x:97%;--y:33%;--tw:6.2s;--td:-4.4s"></i>
+      </div>
+
       <!-- FIG 02 · the wonders, archived in the only honest order: the seven
            that were ancient, and the lists that came after. Two friezes,
            two directions, two speeds — never one blurred "wonders" soup. -->
@@ -903,11 +938,17 @@
       <button class="amb-sound" type="button" aria-pressed="false" title="Synthesised wind, bells and trains. Off by default.">
         <i aria-hidden="true"></i>Ambience
       </button>
+      <div class="world-clock" role="group" aria-label="The village clock: scrub the hour, or return to now">
+        <span class="wc-time" id="worldTimeLabel">--:--</span>
+        <input class="wc-dial" id="worldTimeDial" type="range" min="0" max="1439" step="5" aria-label="Scrub the village hour">
+        <button class="wc-now" id="worldTimeNow" type="button">Now</button>
+      </div>
       <span>Orientation / 2026</span>
     </div>
   </footer>
 
-  <script src="assets/system.js?v=7" defer></script>
-  <script src="assets/environment.js?v=7" defer></script>
+  <script src="assets/system.js?v=8" defer></script>
+  <script src="assets/environment.js?v=8" defer></script>
+  <script src="assets/worldtime.js?v=8" defer></script>
 </body>
 </html>

@@ -11,7 +11,7 @@ It is not a page you scroll through. It is a place you visit: a remote
 administrative outpost in a village that keeps living whether or not anyone is
 watching. The world exists; the interface observes it; the visitor discovers it.
 
-## Design system: Archive Language v0.4.1
+## Design system: Archive Language v0.5.1
 
 One archive with five interfaces. The styling is organised so another project
 (the portfolio, the gaming portfolio, developer docs) can inherit the system
@@ -32,7 +32,8 @@ materials, so the two sites read as one house. Signal is ember orange
 | `assets/helpdesk.css` | Compositions | Page-specific section layouts (hero, thesis, five ways in, lenses, start, faq, exit) |
 | `assets/ambient.css` | Atmosphere | The base weather: cloud-shadow sweeps, dust, occasional birds, the migrating flock, the running dog, the wonders marquee, the plate constellations (Zeus' bolt, trident, Hallows, snitch, six stones, bat sign), card signatures, ledger ticker, desk blinks |
 | `assets/world.css` | Environment | The inhabited world: the ridge (lighthouse beacon, drifting sail, Sisyphus, Olympus, the 09:40), the extended village (cottage, church bell, barn, silo, cat, market awning, noticeboard, level crossing, street people), the plate's deep sky (Styx ferryman, Icarus, sanctum portal, spider), the rebuilt city (two skyline bands, crane, signal, neon, car, pedestrian, speed trail), foreground bird and loose page, ambience switch styling |
-| `assets/environment.js` | Behaviour | The event scheduler: occasional and rare happenings chained as complements (storm→lights, bell→startled wire, door→notice→lamp, train→hurrying crossing), region-visibility gating, tab-hidden pause, reduced-motion silence, a rare-event lock, the opt-in WebAudio ambience, `window.__world.fire(name)` for testing |
+| `assets/environment.js` | Behaviour | The event scheduler: occasional and rare happenings chained as complements (storm→lights, bell→startled wire, door→notice→lamp, train→hurrying crossing), every event asking the hour first, region-visibility gating, tab-hidden pause, reduced-motion silence, a rare-event lock, the opt-in WebAudio ambience, `window.__world.fire(name)` for testing |
+| `assets/worldtime.js` | Behaviour | The world clock (v0.5): real local time, four solar phases, the sky light value, the moon, the market flag, and the dial in the footer that scrubs the village's hour. `window.__world.time(h)` for testing |
 | `assets/system.js` | Behaviour | Header section tracker via IntersectionObserver |
 
 Typefaces: Space Grotesk (display), IBM Plex Sans (body), IBM Plex Mono
@@ -84,7 +85,8 @@ Not everything moves at once. Four manners of activity:
 | Continuous | windmill, moth orbit, snitch orbit, stone counter-orbit, dust, ticker marquees, drip, awning, crossing lamp | CSS loops |
 | Periodic | dog (49W/7), crossing lamp, awning, sheep bob, leaf drop, shooting star (35s), neon (11.2s), Icarus (33W), portal (14W), spider (19W), ferry (25W), farmer (38W), cyclist (24W), cart (56W), high bird (31W), loose page (25W), streak (20W), car (8W), pedestrian (16W), traffic signal (2W) | CSS long-idle plateaus, W = 7s world beat |
 | Occasional | church bell, hut door, lights going on in the cottages, noticeboard paper | `environment.js`, 3W–23W windows |
-| Rare | the 09:40 train, the cat appearing on the silo, the storm flash on Olympus, the bird landing on a random card | `environment.js`, 10W–63W windows, 7s anti-stacking lock |
+| Rare | the cat appearing on the silo, the storm flash on Olympus, the bird landing on a random card | `environment.js`, 10W–63W windows, 7s anti-stacking lock, hour-gated |
+| Timetable | the 09:40 train, with the hurrying crossing lamp and a cat that bolts early | `worldtime.js` detects the crossing, `environment.js` fires the chain; dial scrubbing past 09:40 counts |
 
 ### The rhythm grid
 
